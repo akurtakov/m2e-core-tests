@@ -3,6 +3,7 @@ package org.eclipse.m2e.tests.discovery;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -333,8 +334,8 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingJupit
     assertEquals(1, request.getRequirements().size(), "Unexpected requirements number");
 
     ILifecycleMappingRequirement req = request.getRequirements().iterator().next();
-    assertTrue(req instanceof LifecycleStrategyMappingRequirement);
-    LifecycleStrategyMappingRequirement packagingType = (LifecycleStrategyMappingRequirement) req;
+    LifecycleStrategyMappingRequirement packagingType = assertInstanceOf(LifecycleStrategyMappingRequirement.class,
+        req);
     assertEquals("lifecycleId", packagingType.getLifecycleMappingId());
 
     MavenDiscoveryService srv = new MavenDiscoveryService();

@@ -3,6 +3,7 @@ package org.eclipse.m2e.tests.discovery;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -96,7 +97,7 @@ public class MavenDiscoveryMarkerResolutionGeneratorTest extends AbstractLifecyc
     assertEquals(2, errorMarkers.size(), "Error markers");
 
     List<MojoExecutionKey> notCoveredMojoExecutions = getNotCoveredMojoExecutions(facade);
-    assertTrue(notCoveredMojoExecutions.size() > 0);
+    assertFalse(notCoveredMojoExecutions.isEmpty());
 
     String expectedErrorMessage = "Plugin execution not covered by lifecycle configuration: org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-1 (execution: default-test-goal-1, phase: process-resources)";
     IMarker marker = WorkspaceHelpers.assertMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, -1, expectedErrorMessage,
@@ -122,9 +123,7 @@ public class MavenDiscoveryMarkerResolutionGeneratorTest extends AbstractLifecyc
 
     IMarkerResolution m = generator.getResolutions(errorMarkers.get(0))[0];
 
-    assertTrue(m instanceof WorkbenchMarkerResolution);
-
-    IMarker[] resolvable = ((WorkbenchMarkerResolution) m).findOtherMarkers(errorMarkers
+    IMarker[] resolvable = assertInstanceOf(WorkbenchMarkerResolution.class, m).findOtherMarkers(errorMarkers
         .toArray(new IMarker[errorMarkers.size()]));
     //Two fewer marker than the total otherwise the marker used to generate the resolution will be shown twice
     //we have a MavenDiscoveryMarkerResolution instance per resource because of 335299, 335490

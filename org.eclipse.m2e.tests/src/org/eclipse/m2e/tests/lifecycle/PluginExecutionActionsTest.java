@@ -2,8 +2,8 @@
 package org.eclipse.m2e.tests.lifecycle;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.Map;
@@ -91,7 +91,7 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingJupiterT
         facade, monitor);
     assertEquals(1, buildParticipants.size(), buildParticipants.keySet().toString()); // only one mojo execution
     assertEquals(1, buildParticipants.values().iterator().next().size()); // one 
-    assertTrue(buildParticipants.values().iterator().next().get(0) instanceof MojoExecutionBuildParticipant);
+    assertInstanceOf(MojoExecutionBuildParticipant.class, buildParticipants.values().iterator().next().get(0));
   }
 
   @Test
@@ -113,7 +113,7 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingJupiterT
         facade, monitor);
     assertEquals(1, buildParticipants.size(), buildParticipants.keySet().toString()); // only one mojo execution
     assertEquals(1, buildParticipants.values().iterator().next().size()); // one 
-    assertTrue(buildParticipants.values().iterator().next().get(0) instanceof MojoExecutionBuildParticipant);
+    assertInstanceOf(MojoExecutionBuildParticipant.class, buildParticipants.values().iterator().next().get(0));
 
     WorkspaceHelpers.assertWarningMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID,
         "Execute plugin execution test message", 18 /*lineNumber*/, "pom.xml", project);
@@ -134,7 +134,7 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingJupiterT
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
     assertEquals(1, configurators.size(), configurators.toString());
-    assertTrue(configurators.get(0) instanceof TestProjectConfigurator);
+    assertInstanceOf(TestProjectConfigurator.class, configurators.get(0));
   }
 
   @Test

@@ -17,6 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -259,12 +260,9 @@ public class MavenImplTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testMissingArtifact() throws Exception {
-    try {
-      maven.resolve("missing", "missing", "0", "unknown", null, null, monitor);
-      fail();
-    } catch(CoreException e) {
-      assertFalse(e.getStatus().isOK());
-    }
+    CoreException e = assertThrows(CoreException.class,
+        () -> maven.resolve("missing", "missing", "0", "unknown", null, null, monitor));
+    assertFalse(e.getStatus().isOK());
   }
 
 

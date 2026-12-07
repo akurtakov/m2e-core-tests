@@ -441,9 +441,7 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectJupiterT
       }
     }
 
-    if(exclusionModel == null) {
-      fail("Exclusion point is not present in project parent hierarchy");
-    }
+    assertNotNull(exclusionModel, "Exclusion point is not present in project parent hierarchy");
 
     refactoring.setExclusionPoint(exclusionModel);
     return refactoring;

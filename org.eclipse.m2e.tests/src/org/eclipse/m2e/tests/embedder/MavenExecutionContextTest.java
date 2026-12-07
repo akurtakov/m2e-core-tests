@@ -17,8 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import java.net.URL;
 import java.net.URLClassLoader;
@@ -112,32 +112,13 @@ public class MavenExecutionContextTest extends AbstractMavenProjectJupiterTestCa
   public void testIllegalState() throws Exception {
     final MavenExecutionContext context = maven.createExecutionContext();
 
-    try {
-      context.getLocalRepository();
-      fail();
-    } catch(IllegalStateException expected) {
-    }
-
-    try {
-      context.getRepositorySession();
-      fail();
-    } catch(IllegalStateException expected) {
-    }
-
-    try {
-      context.getSession();
-      fail();
-    } catch(IllegalStateException expected) {
-    }
-
-    try {
-      context.execute((context1, monitor) -> {
-        context1.getExecutionRequest().addActiveProfile("profile");
-        return null;
-      }, monitor);
-      fail();
-    } catch(IllegalStateException expected) {
-    }
+    assertThrows(IllegalStateException.class, () -> context.getLocalRepository());
+    assertThrows(IllegalStateException.class, () -> context.getRepositorySession());
+    assertThrows(IllegalStateException.class, () -> context.getSession());
+    assertThrows(IllegalStateException.class, () -> context.execute((context1, monitor) -> {
+      context1.getExecutionRequest().addActiveProfile("profile");
+      return null;
+    }, monitor));
   }
 
   @Test

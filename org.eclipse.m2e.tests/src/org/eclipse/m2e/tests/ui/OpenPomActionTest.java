@@ -13,9 +13,9 @@
 
 package org.eclipse.m2e.tests.ui;
 
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -53,7 +53,7 @@ public class OpenPomActionTest extends AbstractMavenProjectJupiterTestCase {
 
     editor = action.openPomEditor("test", "b", "1.0", mavenProject, monitor);
     assertNotNull(editor);
-    assertTrue(editor instanceof MavenPomEditor);
+    assertInstanceOf(MavenPomEditor.class, editor);
   }
 
 }

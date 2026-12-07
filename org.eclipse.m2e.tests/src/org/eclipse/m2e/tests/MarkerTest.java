@@ -14,7 +14,6 @@
 package org.eclipse.m2e.tests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -156,7 +155,7 @@ public class MarkerTest extends AbstractMavenProjectJupiterTestCase {
     waitForJobsToComplete();
     IMarker newMarker = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_BUILD_ID, expectedErrorMessage,
         56 /*lineNumber*/, project);
-    assertFalse(marker.getId() == newMarker.getId());
+    assertNotEquals(marker.getId(), newMarker.getId());
   }
 
   @Test
@@ -242,8 +241,8 @@ public class MarkerTest extends AbstractMavenProjectJupiterTestCase {
     newWarningMarker = WorkspaceHelpers.assertWarningMarker(IMavenConstants.MARKER_BUILD_PARTICIPANT_ID,
         AddMarkersProjectConfiguratorFoo.WARNING_MESSAGE, AddMarkersProjectConfiguratorFoo.WARNING_LINE_NUMBER,
         AddMarkersProjectConfiguratorFoo.FILE_NAME, project);
-    assertFalse(errorMarker.getId() == newErrorMarker.getId());
-    assertFalse(warningMarker.getId() == newWarningMarker.getId());
+    assertNotEquals(errorMarker.getId(), newErrorMarker.getId());
+    assertNotEquals(warningMarker.getId(), newWarningMarker.getId());
 
     // An incremental build with interesting changes should remove the old markers
     errorMarker = newErrorMarker;
@@ -257,8 +256,8 @@ public class MarkerTest extends AbstractMavenProjectJupiterTestCase {
     newWarningMarker = WorkspaceHelpers.assertWarningMarker(IMavenConstants.MARKER_BUILD_PARTICIPANT_ID,
         AddMarkersProjectConfiguratorFoo.WARNING_MESSAGE, AddMarkersProjectConfiguratorFoo.WARNING_LINE_NUMBER,
         AddMarkersProjectConfiguratorFoo.FILE_NAME, project);
-    assertFalse(errorMarker.getId() == newErrorMarker.getId());
-    assertFalse(warningMarker.getId() == newWarningMarker.getId());
+    assertNotEquals(errorMarker.getId(), newErrorMarker.getId());
+    assertNotEquals(warningMarker.getId(), newWarningMarker.getId());
 
     // A clean build should remove the markers
     project.build(IncrementalProjectBuilder.CLEAN_BUILD, monitor);
@@ -373,8 +372,8 @@ public class MarkerTest extends AbstractMavenProjectJupiterTestCase {
 
     assertEquals(errorMarker0.getId(), newErrorMarker0.getId());
     assertEquals(warningMarker0.getId(), newWarningMarker0.getId());
-    assertFalse(errorMarker1.getId() == newErrorMarker1.getId());
-    assertFalse(warningMarker1.getId() == newWarningMarker1.getId());
+    assertNotEquals(errorMarker1.getId(), newErrorMarker1.getId());
+    assertNotEquals(warningMarker1.getId(), newWarningMarker1.getId());
   }
 
   @Test

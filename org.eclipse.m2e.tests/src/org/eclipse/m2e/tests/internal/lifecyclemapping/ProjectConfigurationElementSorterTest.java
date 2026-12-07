@@ -16,8 +16,8 @@ package org.eclipse.m2e.tests.internal.lifecyclemapping;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -82,12 +82,7 @@ public class ProjectConfigurationElementSorterTest {
       configElements.put(c.id, c);
     }
 
-    try {
-      new ProjectConfigurationElementSorter(configElements);
-      fail("Should have failed with CycleDetectedException");
-    } catch(CycleDetectedException e) {
-      //expected
-    }
+    assertThrows(CycleDetectedException.class, () -> new ProjectConfigurationElementSorter(configElements));
   }
 
   @Test

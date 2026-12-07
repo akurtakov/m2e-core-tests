@@ -15,8 +15,10 @@ package org.eclipse.m2e.tests.lifecycle;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -100,7 +102,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
     assertNotNull(lifecycleMapping);
-    assertTrue(lifecycleMapping instanceof JarLifecycleMapping, lifecycleMapping.getClass().getCanonicalName());
+    assertInstanceOf(JarLifecycleMapping.class, lifecycleMapping, lifecycleMapping.getClass().getCanonicalName());
   }
 
   @Test
@@ -121,7 +123,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
     WorkspaceHelpers.assertMarkerLocation(new SourceLocation(17, 11, 25), marker);
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
-    assertTrue(lifecycleMapping instanceof InvalidLifecycleMapping);
+    assertInstanceOf(InvalidLifecycleMapping.class, lifecycleMapping);
   }
 
   private LifecycleMappingMetadata getLifecycleMappingMetadata(
@@ -324,7 +326,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
     AbstractCustomizableLifecycleMapping lifecycleMapping = (AbstractCustomizableLifecycleMapping) projectConfigurationManager
         .getLifecycleMapping(facade);
 
-    assertTrue(lifecycleMapping instanceof JarLifecycleMapping);
+    assertInstanceOf(JarLifecycleMapping.class, lifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
     assertHasJavaConfigurator(configurators);
@@ -370,7 +372,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
     AbstractCustomizableLifecycleMapping lifecycleMapping = (AbstractCustomizableLifecycleMapping) projectConfigurationManager
         .getLifecycleMapping(facade);
 
-    assertTrue(lifecycleMapping instanceof TestLifecycleMapping, "Unexpected lifecycle mapping type:" + lifecycleMapping.getClass().getName());
+    assertInstanceOf(TestLifecycleMapping.class, lifecycleMapping, "Unexpected lifecycle mapping type:" + lifecycleMapping.getClass().getName());
     assertNotNull(lifecycleMapping, "Expected not null lifecycle mapping");
     List<MojoExecutionKey> notCoveredMojoExecutions = getNotCoveredMojoExecutions(facade);
     assertEquals(2, notCoveredMojoExecutions.size(), notCoveredMojoExecutions.toString());
@@ -409,7 +411,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
     WorkspaceHelpers.assertLifecycleIdErrorMarkerAttributes(marker, "unknown-or-missing");
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
-    assertTrue(lifecycleMapping instanceof InvalidLifecycleMapping);
+    assertInstanceOf(InvalidLifecycleMapping.class, lifecycleMapping);
 
     project.build(IncrementalProjectBuilder.FULL_BUILD, monitor);
     waitForJobsToComplete();
@@ -429,7 +431,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
     WorkspaceHelpers.assertNoErrors(project);
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
-    assertTrue(lifecycleMapping instanceof DefaultLifecycleMapping);
+    assertInstanceOf(DefaultLifecycleMapping.class, lifecycleMapping);
 
     project.build(IncrementalProjectBuilder.FULL_BUILD, monitor);
     waitForJobsToComplete();
@@ -451,7 +453,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
     assertEquals("package", executionKey.lifecyclePhase());
     assertEquals("test-lifecyclemapping-plugin", executionKey.artifactId());
     assertEquals(1, buildParticipants.get(executionKey).size());
-    assertTrue(buildParticipants.get(executionKey).get(0) instanceof MojoExecutionBuildParticipant);
+    assertInstanceOf(MojoExecutionBuildParticipant.class, buildParticipants.get(executionKey).get(0));
   }
 
   @Test
@@ -560,7 +562,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
     assertNotNull(lifecycleMapping);
-    assertTrue(lifecycleMapping instanceof JarLifecycleMapping, lifecycleMapping.getClass().getCanonicalName());
+    assertInstanceOf(JarLifecycleMapping.class, lifecycleMapping, lifecycleMapping.getClass().getCanonicalName());
   }
 
   @Test
@@ -579,7 +581,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
     WorkspaceHelpers.assertMarkerLocation(new SourceLocation(14, 11, 19), marker);
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
-    assertTrue(lifecycleMapping instanceof InvalidLifecycleMapping);
+    assertInstanceOf(InvalidLifecycleMapping.class, lifecycleMapping);
   }
 
   @Test
@@ -605,7 +607,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
     WorkspaceHelpers.assertMarkerLocation(new SourceLocation(25, 11, 25), marker);
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
-    assertTrue(lifecycleMapping instanceof InvalidLifecycleMapping);
+    assertInstanceOf(InvalidLifecycleMapping.class, lifecycleMapping);
   }
 
   @Test
@@ -622,7 +624,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
     assertEquals(1, configurators.size(), configurators.toString());
-    assertTrue(configurators.get(0) instanceof TestProjectConfigurator);
+    assertInstanceOf(TestProjectConfigurator.class, configurators.get(0));
 
     Map<MojoExecutionKey, List<AbstractBuildParticipant>> buildParticipants = lifecycleMapping.getBuildParticipants(
         facade, monitor);
@@ -632,8 +634,8 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
       assertNotNull(buildParticipantList, mojoExecutionKey.toString());
       assertEquals(1, buildParticipantList.size(), mojoExecutionKey.toString());
       AbstractBuildParticipant buildParticipant = buildParticipantList.get(0);
-      assertTrue(buildParticipant instanceof TestBuildParticipant, mojoExecutionKey.toString());
-      assertEquals(mojoExecutionKey, ((TestBuildParticipant) buildParticipant).mojoExecutionKey);
+      assertEquals(mojoExecutionKey,
+          assertInstanceOf(TestBuildParticipant.class, buildParticipant, mojoExecutionKey.toString()).mojoExecutionKey);
     }
   }
 
@@ -645,7 +647,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
     assertNotNull(facade, "Expected not null MavenProjectFacade");
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
-    assertTrue(lifecycleMapping instanceof JarLifecycleMapping);
+    assertInstanceOf(JarLifecycleMapping.class, lifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
     assertEquals(0, configurators.size(), configurators.toString());
@@ -671,8 +673,8 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
     assertEquals(2, configurators.size());
-    assertTrue(configurators.get(0) instanceof TestProjectConfigurator);
-    assertTrue(configurators.get(1) instanceof TestProjectConfigurator2);
+    assertInstanceOf(TestProjectConfigurator.class, configurators.get(0));
+    assertInstanceOf(TestProjectConfigurator2.class, configurators.get(1));
 
     // assert non-default lifecycle mojos are not included in execution plan
     assertEquals(2, facade.getExecutionPlan(ProjectRegistryManager.LIFECYCLE_CLEAN, null).size());
@@ -692,7 +694,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
 
-    assertTrue(lifecycleMapping instanceof NoopLifecycleMapping);
+    assertInstanceOf(NoopLifecycleMapping.class, lifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
     assertNotNull(configurators, "Expected not null configurators");
@@ -741,13 +743,13 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
 
     assertEquals(NoopLifecycleMapping.LIFECYCLE_MAPPING_ID, facade.getLifecycleMappingId());
 
-    assertTrue(LifecycleMappingFactory.getLifecycleMapping(facade) instanceof NoopLifecycleMapping);
+    assertInstanceOf(NoopLifecycleMapping.class, LifecycleMappingFactory.getLifecycleMapping(facade));
     assertTrue(LifecycleMappingFactory.getProjectConfigurators(facade).isEmpty());
 
     // force reload and check again
     facade.setSessionProperty(MavenProjectFacade.PROP_LIFECYCLE_MAPPING, null);
     facade.setSessionProperty(MavenProjectFacade.PROP_CONFIGURATORS, null);
-    assertTrue(LifecycleMappingFactory.getLifecycleMapping(facade) instanceof NoopLifecycleMapping);
+    assertInstanceOf(NoopLifecycleMapping.class, LifecycleMappingFactory.getLifecycleMapping(facade));
     assertTrue(LifecycleMappingFactory.getProjectConfigurators(facade).isEmpty());
   }
 
@@ -763,24 +765,21 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
 
     assertEquals(TestLifecycleMapping.LIFECYCLE_MAPPING_ID, facade.getLifecycleMappingId());
 
-    assertTrue(LifecycleMappingFactory.getLifecycleMapping(facade) instanceof TestLifecycleMapping);
+    assertInstanceOf(TestLifecycleMapping.class, LifecycleMappingFactory.getLifecycleMapping(facade));
     assertFalse(LifecycleMappingFactory.getProjectConfigurators(facade).isEmpty());
 
     // force reload and check again
     facade.setSessionProperty(MavenProjectFacade.PROP_LIFECYCLE_MAPPING, null);
     facade.setSessionProperty(MavenProjectFacade.PROP_CONFIGURATORS, null);
-    assertTrue(LifecycleMappingFactory.getLifecycleMapping(facade) instanceof TestLifecycleMapping);
+    assertInstanceOf(TestLifecycleMapping.class, LifecycleMappingFactory.getLifecycleMapping(facade));
     assertFalse(LifecycleMappingFactory.getProjectConfigurators(facade).isEmpty());
   }
 
   @Test
   public void testMissingVersionRangeInPluginExecutionFilter() throws Exception {
-    try {
-      importMavenProject("projects/lifecyclemapping", "testMissingVersionRangeInPluginExecutionFilter/pom.xml");
-      fail("Expected exception not thrown.");
-    } catch(IllegalArgumentException e) {
-      assertTrue(e.getMessage().contains("Missing parameter for pluginExecutionFilter"));
-    }
+    IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+        () -> importMavenProject("projects/lifecyclemapping", "testMissingVersionRangeInPluginExecutionFilter/pom.xml"));
+    assertTrue(e.getMessage().contains("Missing parameter for pluginExecutionFilter"));
   }
 
   @Test

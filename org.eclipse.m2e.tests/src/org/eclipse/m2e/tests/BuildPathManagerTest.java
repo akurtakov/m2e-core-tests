@@ -18,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -470,12 +471,12 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
     assertEquals(javaDocUrl, buildpathManager.getJavadocLocation(entry2));
 
     File file = buildpathManager.getSourceAttachmentPropertiesFile(project);
-    assertEquals(true, file.canRead());
+    assertTrue(file.canRead());
 
     // check project delete
     deleteProject(project);
     waitForJobsToComplete();
-    assertEquals(false, file.canRead());
+    assertFalse(file.canRead());
   }
 
   @Test
@@ -1012,13 +1013,11 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
     File existingFolder = new File(tmp, projectName2);
     existingFolder.mkdirs();
     new File(existingFolder, IMavenConstants.POM_FILE_NAME).createNewFile();
-    try {
-      createSimpleProject(projectName2, IPath.fromOSString(tmp.getAbsolutePath()).append(projectName2));
-      fail("Project creation should fail if the POM exists in the target folder");
-    } catch(CoreException e) {
-      final String msg = IMavenConstants.POM_FILE_NAME + " already exists";
-      assertTrue(e.getMessage().indexOf(msg) > 0, "Project creation should throw a \"" + msg + "\" exception if the POM exists in the target folder");
-    }
+    CoreException e = assertThrows(CoreException.class,
+        () -> createSimpleProject(projectName2, IPath.fromOSString(tmp.getAbsolutePath()).append(projectName2)),
+        "Project creation should fail if the POM exists in the target folder");
+    final String msg = IMavenConstants.POM_FILE_NAME + " already exists";
+    assertTrue(e.getMessage().indexOf(msg) > 0, "Project creation should throw a \"" + msg + "\" exception if the POM exists in the target folder");
 
     tmp.delete();
   }
@@ -1055,12 +1054,10 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
     File existingFolder = new File(tmp, projectName2);
     existingFolder.mkdirs();
     new File(existingFolder, IMavenConstants.POM_FILE_NAME).createNewFile();
-    try {
-      createArchetypeProject(projectName2, IPath.fromOSString(tmp.getAbsolutePath()).append(projectName2), quickStart);
-      fail("Project creation should fail if the POM exists in the target folder");
-    } catch(CoreException e) {
-      // this is supposed to happen
-    }
+    assertThrows(CoreException.class,
+        () -> createArchetypeProject(projectName2, IPath.fromOSString(tmp.getAbsolutePath()).append(projectName2),
+            quickStart),
+        "Project creation should fail if the POM exists in the target folder");
 
     tmp.delete();
   }

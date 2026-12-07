@@ -2,9 +2,9 @@
 package org.eclipse.m2e.tests.lifecycle;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.io.StringReader;
@@ -78,7 +78,7 @@ public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMapp
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
     assertNotNull(lifecycleMapping);
-    assertTrue(lifecycleMapping instanceof TestLifecycleMapping, lifecycleMapping.getClass().getCanonicalName());
+    assertInstanceOf(TestLifecycleMapping.class, lifecycleMapping, lifecycleMapping.getClass().getCanonicalName());
   }
 
   // Referenced metadata has priority over eclipse extensions

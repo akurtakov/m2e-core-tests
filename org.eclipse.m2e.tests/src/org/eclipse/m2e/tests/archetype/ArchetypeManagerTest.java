@@ -169,7 +169,7 @@ public class ArchetypeManagerTest {
     assertEquals(".", M2EUIPluginActivator.getDefault().getArchetypePlugin()
         .newRemoteCatalogFactory("./", null, true, true).getRepositoryUrl());
 
-    assertEquals(null, M2EUIPluginActivator.getDefault().getArchetypePlugin()
+    assertNull(M2EUIPluginActivator.getDefault().getArchetypePlugin()
         .newRemoteCatalogFactory(null, null, true, true).getRepositoryUrl());
   }
 

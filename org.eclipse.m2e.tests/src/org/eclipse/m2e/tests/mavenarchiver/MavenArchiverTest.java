@@ -2,6 +2,7 @@ package org.eclipse.m2e.tests.mavenarchiver;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -91,8 +92,8 @@ public class MavenArchiverTest
 
       project.build(IncrementalProjectBuilder.FULL_BUILD, monitor);
       waitForJobsToComplete();
-      assertFalse(pomTimestamp == workspace.getRoot().getFile(pomPath).getModificationStamp(), pomPath + " hasn't been changed");
-      assertFalse(pomPropertiesTimestamp == workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp(), pomPropertiesPath + " hasn't been changed");
+      assertNotEquals(pomTimestamp, workspace.getRoot().getFile(pomPath).getModificationStamp(), pomPath + " hasn't been changed");
+      assertNotEquals(pomPropertiesTimestamp, workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp(), pomPropertiesPath + " hasn't been changed");
 
       pomTimestamp = workspace.getRoot().getFile(pomPath).getModificationStamp();
       pomPropertiesTimestamp = workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp();
@@ -111,14 +112,14 @@ public class MavenArchiverTest
         file.create(is, true, monitor);
         project.build(IncrementalProjectBuilder.INCREMENTAL_BUILD, monitor);
         waitForJobsToComplete();
-        assertTrue(pomTimestamp == workspace.getRoot().getFile(pomPath).getModificationStamp(), pomPath + " has been changed");
-        assertTrue(pomPropertiesTimestamp == workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp(), pomPropertiesPath + " has been changed");
+        assertEquals(pomTimestamp, workspace.getRoot().getFile(pomPath).getModificationStamp(), pomPath + " has been changed");
+        assertEquals(pomPropertiesTimestamp, workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp(), pomPropertiesPath + " has been changed");
 
         project.getFile(IMavenConstants.POM_FILE_NAME).touch(monitor);
         project.build(IncrementalProjectBuilder.INCREMENTAL_BUILD, monitor);
         waitForJobsToComplete();
-        assertFalse(pomTimestamp == workspace.getRoot().getFile(pomPath).getModificationStamp(), pomPath + " hasn't been changed");
-        assertFalse(pomPropertiesTimestamp == workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp(), pomPropertiesPath + " hasn't been changed");
+        assertNotEquals(pomTimestamp, workspace.getRoot().getFile(pomPath).getModificationStamp(), pomPath + " hasn't been changed");
+        assertNotEquals(pomPropertiesTimestamp, workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp(), pomPropertiesPath + " hasn't been changed");
       } finally {
         if(is != null) {
           try {

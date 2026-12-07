@@ -15,6 +15,7 @@ package org.eclipse.m2e.tests.archetype;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -71,7 +72,7 @@ public class ArchetypeUtilTest {
     assertEquals(ArchetypeUtil.getHashCode(one), ArchetypeUtil.getHashCode(another));
 
     another.setVersion("2");
-    assertFalse(ArchetypeUtil.getHashCode(one) == ArchetypeUtil.getHashCode(another));
+    assertNotEquals(ArchetypeUtil.getHashCode(one), ArchetypeUtil.getHashCode(another));
   }
 
 }

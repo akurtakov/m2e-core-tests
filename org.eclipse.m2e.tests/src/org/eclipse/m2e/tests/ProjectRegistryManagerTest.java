@@ -303,7 +303,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
     Set<Artifact> artifacts = getMavenProjectArtifacts(f1);
     assertEquals(1, artifacts.size());
     Artifact a1 = artifacts.iterator().next();
-    assertEquals(true, a1.isResolved());
+    assertTrue(a1.isResolved());
     assertEquals(p2.getFile(IMavenConstants.POM_FILE_NAME).getLocation().toFile(), a1.getFile());
 
     IMavenProjectFacade f2 = manager.create(p2, monitor);
@@ -324,7 +324,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
       Set<Artifact> artifacts = getMavenProjectArtifacts(f);
       assertEquals(1, artifacts.size());
       Artifact a = artifacts.iterator().next();
-      assertEquals(true, a.isResolved());
+      assertTrue(a.isResolved());
       assertEquals(p2.getFolder("target/classes").getLocation().toFile(), a.getFile());
     }
 
@@ -336,7 +336,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
       Set<Artifact> artifacts1 = getMavenProjectArtifacts(f);
       assertEquals(1, artifacts1.size());
       Artifact a = artifacts1.iterator().next();
-      assertEquals(true, a.isResolved());
+      assertTrue(a.isResolved());
       // assertTrue(a.getFile().getAbsolutePath().startsWith(repo.getAbsolutePath()));
       assertStartWith(repo.getAbsolutePath(), a.getFile().getAbsolutePath());
     }
@@ -352,7 +352,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
       Set<Artifact> artifacts = getMavenProjectArtifacts(f);
       assertEquals(1, artifacts.size());
       Artifact a = artifacts.iterator().next();
-      assertEquals(true, a.isResolved());
+      assertTrue(a.isResolved());
       // assertTrue(a.getFile().getAbsolutePath().startsWith(repo.getAbsolutePath()));
       assertStartWith(repo.getAbsolutePath(), a.getFile().getAbsolutePath());
     }
@@ -365,7 +365,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
       Set<Artifact> artifacts = getMavenProjectArtifacts(f);
       assertEquals(1, artifacts.size());
       Artifact a = artifacts.iterator().next();
-      assertEquals(true, a.isResolved());
+      assertTrue(a.isResolved());
       assertEquals(p2.getFile(IMavenConstants.POM_FILE_NAME).getLocation().toFile(), a.getFile());
     }
   }
@@ -659,7 +659,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
       Artifact[] a1 = getMavenProjectArtifacts(f1).toArray(new Artifact[0]);
       // assertTrue(a1[0].getFile().getAbsolutePath().startsWith(repo.getAbsolutePath()));
       assertStartWith(repo.getAbsolutePath(), a1[0].getFile().getAbsolutePath());
-      assertEquals(false, a1[1].isResolved());
+      assertFalse(a1[1].isResolved());
     }
 
     events = getEvents();
@@ -745,21 +745,21 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
     assertTrue(!file.exists() || file.delete(), "Can't delete file " + file.getAbsolutePath());
 
     manager.refresh(getPomFiles(p1), monitor);
-    assertEquals(false, file.exists());
+    assertFalse(file.exists());
 
     {
       IMavenProjectFacade f1 = manager.create(p1, monitor);
       List<Artifact> a1 = new ArrayList<>(getMavenProjectArtifacts(f1));
-      assertEquals(false, a1.get(0).isResolved());
+      assertFalse(a1.get(0).isResolved());
     }
 
     manager.refresh(getPomFiles(p1), monitor);
-    assertEquals(true, file.exists());
+    assertTrue(file.exists());
 
     {
       IMavenProjectFacade f1 = manager.create(p1, monitor);
       List<Artifact> a1 = new ArrayList<>(getMavenProjectArtifacts(f1));
-      assertEquals(true, a1.get(0).isResolved());
+      assertTrue(a1.get(0).isResolved());
     }
   }
 

@@ -14,6 +14,8 @@
 package org.eclipse.m2e.tests.jdt.internal;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -75,8 +77,8 @@ public class MavenClasspathContainerSaveHelperTest {
       IClasspathEntry entry = classpathEntries[0];
       assertEquals(IClasspathEntry.CPE_PROJECT, entry.getEntryKind());
       assertEquals("/foo", entry.getPath().toString());
-      assertEquals(false, entry.isExported());
-      assertEquals(true, entry.combineAccessRules());
+      assertFalse(entry.isExported());
+      assertTrue(entry.combineAccessRules());
 
       IAccessRule[] accessRules = entry.getAccessRules();
       assertEquals(1, accessRules.length);
@@ -95,7 +97,7 @@ public class MavenClasspathContainerSaveHelperTest {
       IClasspathEntry entry = classpathEntries[1];
       assertEquals(IClasspathEntry.CPE_LIBRARY, entry.getEntryKind());
       assertEquals("/foo/moo.jar", entry.getPath().toString());
-      assertEquals(false, entry.isExported());
+      assertFalse(entry.isExported());
 
       IAccessRule[] accessRules = entry.getAccessRules();
       assertEquals(1, accessRules.length);

@@ -14,6 +14,7 @@
 package org.eclipse.m2e.tests.builder;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -142,7 +143,7 @@ public class MavenBuilderTest extends AbstractMavenProjectJupiterTestCase {
     IFolder outputFolder = project.getFolder("target/classes"); // XXX
     IFile a = outputFolder.getFile("a.properties");
 
-    assertEquals(false, a.isAccessible());
+    assertFalse(a.isAccessible());
 
     copyContent(project, "pom_changed.xml", "pom.xml");
 

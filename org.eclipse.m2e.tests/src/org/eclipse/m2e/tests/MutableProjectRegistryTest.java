@@ -17,8 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 import java.util.Collection;
@@ -181,12 +181,7 @@ public class MutableProjectRegistryTest extends AbstractMavenProjectJupiterTestC
 
     state.apply(delta);
 
-    try {
-      state.apply(delta);
-      fail("IllegalStateException is expected");
-    } catch(IllegalStateException expected) {
-      //
-    }
+    assertThrows(IllegalStateException.class, () -> state.apply(delta));
   }
 
   @Test

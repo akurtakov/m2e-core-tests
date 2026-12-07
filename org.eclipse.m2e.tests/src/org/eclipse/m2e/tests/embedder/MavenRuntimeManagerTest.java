@@ -17,6 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
@@ -96,7 +97,7 @@ public class MavenRuntimeManagerTest {
     } finally {
       MavenPlugin.getMavenConfiguration().setGlobalSettingsFile(null);
     }
-    assertEquals(null, runtime.getSettings());
+    assertNull(runtime.getSettings());
 
     assertNotNull(runtime);
     assertNotEquals(0, runtime.hashCode());
@@ -106,8 +107,8 @@ public class MavenRuntimeManagerTest {
 
     assertNotNull(m2conf.mainRealm);
     assertNotNull(m2conf.mainType);
-    assertTrue(m2conf.realms.get(m2conf.mainRealm).size() > 0);
-    assertTrue(m2conf.realms.get(IMavenLauncherConfiguration.LAUNCHER_REALM).size() > 0);
+    assertFalse(m2conf.realms.get(m2conf.mainRealm).isEmpty());
+    assertFalse(m2conf.realms.get(IMavenLauncherConfiguration.LAUNCHER_REALM).isEmpty());
     List<String> classpathEntries = m2conf.realms.get(MavenEmbeddedRuntime.PLEXUS_CLASSWORLD_NAME);
     assertNotNull(classpathEntries, "Realm " + MavenEmbeddedRuntime.PLEXUS_CLASSWORLD_NAME + " does not exist");
     assertFalse(classpathEntries.isEmpty());
@@ -131,7 +132,7 @@ public class MavenRuntimeManagerTest {
     } finally {
       MavenPlugin.getMavenConfiguration().setGlobalSettingsFile(null);
     }
-    assertEquals(null, runtime.getSettings());
+    assertNull(runtime.getSettings());
 
     DummyLauncherConfig m2conf = new DummyLauncherConfig();
     runtime.createLauncherConfiguration(m2conf, null);

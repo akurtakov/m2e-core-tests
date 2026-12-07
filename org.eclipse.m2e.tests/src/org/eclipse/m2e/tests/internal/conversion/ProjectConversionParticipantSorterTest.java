@@ -16,7 +16,7 @@ package org.eclipse.m2e.tests.internal.conversion;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Arrays;
 import java.util.List;
@@ -111,12 +111,8 @@ public class ProjectConversionParticipantSorterTest {
     AbstractProjectConversionParticipant c1 = new MockConverter("c1");
     AbstractProjectConversionParticipant c2 = new MockConverter("c2", "c0");
 
-    try {
-      new ProjectConversionParticipantSorter(Arrays.asList(c0, c1, c2));
-      fail("A cycle should have been detected");
-    } catch(CycleDetectedException ex) {
-      //expected
-    }
+    assertThrows(CycleDetectedException.class, () -> new ProjectConversionParticipantSorter(Arrays.asList(c0, c1, c2)),
+        "A cycle should have been detected");
   }
 
   @Test
@@ -125,12 +121,8 @@ public class ProjectConversionParticipantSorterTest {
     AbstractProjectConversionParticipant c0 = new MockConverter("c0", null, "c1");
     AbstractProjectConversionParticipant c1 = new MockConverter("c1", null, "c0");
 
-    try {
-      new ProjectConversionParticipantSorter(Arrays.asList(c0, c1));
-      fail("A cycle should have been detected");
-    } catch(CycleDetectedException ex) {
-      //expected
-    }
+    assertThrows(CycleDetectedException.class, () -> new ProjectConversionParticipantSorter(Arrays.asList(c0, c1)),
+        "A cycle should have been detected");
   }
 
   @Test
@@ -139,12 +131,8 @@ public class ProjectConversionParticipantSorterTest {
     AbstractProjectConversionParticipant c0 = new MockConverter("c0");
     AbstractProjectConversionParticipant c1 = new MockConverter(c0.getId());
 
-    try {
-      new ProjectConversionParticipantSorter(Arrays.asList(c0, c1));
-      fail("Duplicate ConversionParticipant should have been detected");
-    } catch(DuplicateConversionParticipantException ex) {
-      //expected
-    }
+    assertThrows(DuplicateConversionParticipantException.class, () -> new ProjectConversionParticipantSorter(Arrays.asList(c0, c1)),
+        "Duplicate ConversionParticipant should have been detected");
   }
 
   private static class MockConverter extends AbstractProjectConversionParticipant {
