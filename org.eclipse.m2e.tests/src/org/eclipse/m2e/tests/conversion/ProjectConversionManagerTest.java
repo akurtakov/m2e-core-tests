@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2012 Red Hat, Inc.
+ * Copyright (c) 2012, 2026 Red Hat, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,12 +13,12 @@
 
 package org.eclipse.m2e.tests.conversion;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 
@@ -44,13 +44,13 @@ public class ProjectConversionManagerTest extends AbstractProjectConversionTestC
 
     String packaging = "jar";
     participants = manager.getConversionParticipants(p1, packaging);
-    assertEquals("Participants found for " + p1.getName() + " : " + participants.toString(), 1, participants.size());
+    assertEquals(1, participants.size(), "Participants found for " + p1.getName() + " : " + participants.toString());
 
     participants = manager.getConversionParticipants(p2, packaging);
-    assertEquals("Participants found for " + p2.getName() + " : " + participants.toString(), 2, participants.size());
+    assertEquals(2, participants.size(), "Participants found for " + p2.getName() + " : " + participants.toString());
 
     participants = manager.getConversionParticipants(p3, packaging);
-    assertEquals("Participants found for " + p3.getName() + " : " + participants.toString(), 0, participants.size());
+    assertEquals(0, participants.size(), "Participants found for " + p3.getName() + " : " + participants.toString());
 
   }
 
@@ -98,18 +98,18 @@ public class ProjectConversionManagerTest extends AbstractProjectConversionTestC
 
     String packaging = "jar";
     participants = manager.getConversionParticipants(project, packaging);
-    assertEquals("Participants found for " + project.getName() + " : " + participants.toString(), 4,
-        participants.size());
+    assertEquals(4,
+        participants.size(), "Participants found for " + project.getName() + " : " + participants.toString());
     int i = 0;
     String msg = "Participants found for " + project.getName() + " : " + participants.toString();
-    assertEquals(msg, "org.eclipse.m2e.tests.conversion.testProjectConversionParticipant2", participants.get(i++ )
-        .getId());
-    assertEquals(msg, "org.eclipse.m2e.jdt.javaProjectConversionParticipant", participants.get(i++ ).getId());
-    assertEquals(msg, "org.eclipse.m2e.tests.conversion.testProjectConversionParticipant4", participants.get(i++ )
-        .getId());
-    assertEquals(msg, "org.eclipse.m2e.tests.conversion.testProjectConversionParticipant3",
+    assertEquals("org.eclipse.m2e.tests.conversion.testProjectConversionParticipant2", participants.get(i++ )
+        .getId(), msg);
+    assertEquals("org.eclipse.m2e.jdt.javaProjectConversionParticipant", participants.get(i++ ).getId(), msg);
+    assertEquals("org.eclipse.m2e.tests.conversion.testProjectConversionParticipant4", participants.get(i++ )
+        .getId(), msg);
+    assertEquals("org.eclipse.m2e.tests.conversion.testProjectConversionParticipant3",
         participants.get(i++ )
-        .getId());
+        .getId(), msg);
   }
 
 }

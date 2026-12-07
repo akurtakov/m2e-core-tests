@@ -1,16 +1,16 @@
 
 package org.eclipse.m2e.tests.lifecycle;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.io.StringReader;
 
-import org.junit.After;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IMarker;
 import org.eclipse.core.resources.IProject;
@@ -25,14 +25,14 @@ import org.eclipse.m2e.core.internal.lifecyclemapping.model.io.xpp3.LifecycleMap
 import org.eclipse.m2e.core.internal.markers.SourceLocation;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.configurator.ILifecycleMapping;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingTest;
+import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 import org.eclipse.m2e.tests.configurators.TestLifecycleMapping;
 
 
-public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMappingTest {
+public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMappingJupiterTest {
   @Override
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     super.tearDown();
     // ensure there is no workspace lifecycle mapping
@@ -47,11 +47,11 @@ public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMapp
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionMetadataPrioritiesTest",
         "testDefaultMetadataSource/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     IMarker[] markers = project.findMarkers(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, true, IResource.DEPTH_INFINITE);
     assertNotEquals(0, markers.length);
-    assertEquals(WorkspaceHelpers.toString(markers), 1, markers.length);
+    assertEquals(1, markers.length, WorkspaceHelpers.toString(markers));
 
     String expectedErrorMessage = "Project configurator \"missing default project configurator id for test-lifecyclemapping-plugin:test-goal-1\" required by plugin execution \"org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-1 (execution: default-test-goal-1, phase: process-resources)\" is not available. To enable full functionality, install the project configurator and run Maven->Update Project Configuration.";
     IMarker marker = WorkspaceHelpers.assertMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, -1, expectedErrorMessage,
@@ -72,13 +72,13 @@ public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMapp
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionMetadataPrioritiesTest",
         "testEclipseExtension/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
     assertNotNull(lifecycleMapping);
-    assertTrue(lifecycleMapping.getClass().getCanonicalName(), lifecycleMapping instanceof TestLifecycleMapping);
+    assertTrue(lifecycleMapping instanceof TestLifecycleMapping, lifecycleMapping.getClass().getCanonicalName());
   }
 
   // Referenced metadata has priority over eclipse extensions
@@ -90,12 +90,12 @@ public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMapp
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionMetadataPrioritiesTest",
         "testReferencedFromPom/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     IMarker[] errorMarkers = project.findMarkers(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, true,
         IResource.DEPTH_INFINITE);
     assertNotNull(errorMarkers);
-    assertEquals(WorkspaceHelpers.toString(errorMarkers), 1, errorMarkers.length);
+    assertEquals(1, errorMarkers.length, WorkspaceHelpers.toString(errorMarkers));
 
     String expectedErrorMessage = "Project configurator \"no such project configurator id for test-lifecyclemapping-plugin:test-goal-for-eclipse-extension2 - referenced from pom\" required by plugin execution \"org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-for-eclipse-extension2 (execution: default-test-goal-for-eclipse-extension2, phase: compile)\" is not available. To enable full functionality, install the project configurator and run Maven->Update Project Configuration.";
     IMarker marker = WorkspaceHelpers.assertMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, -1, expectedErrorMessage,
@@ -115,11 +115,11 @@ public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMapp
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionMetadataPrioritiesTest",
         "testEmbeddedInPom/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     IMarker[] errorMarkers = project.findMarkers(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, true,
         IResource.DEPTH_INFINITE);
-    assertEquals(WorkspaceHelpers.toString(errorMarkers), 1, errorMarkers.length);
+    assertEquals(1, errorMarkers.length, WorkspaceHelpers.toString(errorMarkers));
 
     String expectedErrorMessage = "Project configurator \"no such project configurator id for test-lifecyclemapping-plugin:test-goal-for-eclipse-extension2 - embedded from pom\" required by plugin execution \"org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-for-eclipse-extension2 (execution: default-test-goal-for-eclipse-extension2, phase: compile)\" is not available. To enable full functionality, install the project configurator and run Maven->Update Project Configuration.";
     IMarker marker = WorkspaceHelpers.assertMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, -1, expectedErrorMessage,
@@ -134,18 +134,18 @@ public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMapp
     IMavenProjectFacade parentFacade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionMetadataPrioritiesTest",
         "testParent/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", parentFacade);
+    assertNotNull(parentFacade, "Expected not null MavenProjectFacade");
     IProject project = parentFacade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionMetadataPrioritiesTest",
         "testParent/useParent/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     project = facade.getProject();
     IMarker[] errorMarkers = project.findMarkers(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, true,
         IResource.DEPTH_INFINITE);
-    assertEquals(WorkspaceHelpers.toString(errorMarkers), 1, errorMarkers.length);
+    assertEquals(1, errorMarkers.length, WorkspaceHelpers.toString(errorMarkers));
     String expectedErrorMessage = "Project configurator \"no such project configurator id for test-lifecyclemapping-plugin:test-goal-1 - parent\" required by plugin execution \"org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-1 (execution: default-test-goal-1, phase: process-resources)\" is not available. To enable full functionality, install the project configurator and run Maven->Update Project Configuration.";
     IMarker marker = WorkspaceHelpers.assertMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, -1, expectedErrorMessage,
         null /*lineNumber*/, "pom.xml", project);
@@ -157,10 +157,10 @@ public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMapp
     facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionMetadataPrioritiesTest",
         "testParent/overrideParent/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     project = facade.getProject();
     errorMarkers = project.findMarkers(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, true, IResource.DEPTH_INFINITE);
-    assertEquals(WorkspaceHelpers.toString(errorMarkers), 1, errorMarkers.length);
+    assertEquals(1, errorMarkers.length, WorkspaceHelpers.toString(errorMarkers));
     expectedErrorMessage = "Project configurator \"no such project configurator id for test-lifecyclemapping-plugin:test-goal-1 - override\" required by plugin execution \"org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-1 (execution: default-test-goal-1, phase: process-resources)\" is not available. To enable full functionality, install the project configurator and run Maven->Update Project Configuration.";
     WorkspaceHelpers.assertMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, -1, expectedErrorMessage,
         null /*lineNumber*/, "pom.xml", project);
@@ -186,11 +186,11 @@ public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMapp
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionMetadataPrioritiesTest",
         "testDefaultMetadataSource/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     IMarker[] errorMarkers = project.findMarkers(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, true,
         IResource.DEPTH_INFINITE);
-    assertEquals(WorkspaceHelpers.toString(errorMarkers), 1, errorMarkers.length);
+    assertEquals(1, errorMarkers.length, WorkspaceHelpers.toString(errorMarkers));
     String expectedErrorMessage = "Project configurator \"missing default project configurator id for test-lifecyclemapping-plugin:test-goal-1\" required by plugin execution \"org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-1 (execution: default-test-goal-1, phase: process-resources)\" is not available. To enable full functionality, install the project configurator and run Maven->Update Project Configuration.";
     WorkspaceHelpers.assertMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, -1, expectedErrorMessage,
         null /*lineNumber*/, "pom.xml", project);
@@ -222,7 +222,7 @@ public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMapp
     IMavenProjectFacade parentFacade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionMetadataPrioritiesTest",
         "testParent/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", parentFacade);
+    assertNotNull(parentFacade, "Expected not null MavenProjectFacade");
     IProject project = parentFacade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
@@ -230,12 +230,12 @@ public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMapp
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionMetadataPrioritiesTest",
         "testParent/useParent/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     project = facade.getProject();
     IMarker[] errorMarkers = project.findMarkers(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, true,
         IResource.DEPTH_INFINITE);
     assertNotNull(errorMarkers);
-    assertEquals(WorkspaceHelpers.toString(errorMarkers), 1, errorMarkers.length);
+    assertEquals(1, errorMarkers.length, WorkspaceHelpers.toString(errorMarkers));
     String expectedErrorMessage = "Project configurator \"no such project configurator id for test-lifecyclemapping-plugin:test-goal-1 - parent\" required by plugin execution \"org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-1 (execution: default-test-goal-1, phase: process-resources)\" is not available. To enable full functionality, install the project configurator and run Maven->Update Project Configuration.";
     IMarker marker = WorkspaceHelpers.assertMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, -1, expectedErrorMessage,
         null /*lineNumber*/, "pom.xml", project);
@@ -272,7 +272,7 @@ public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMapp
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionMetadataPrioritiesTest",
         "testEclipseExtension/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
 
     // should have an error since workspace overrides with bad lifecycle data

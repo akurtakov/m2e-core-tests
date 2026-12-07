@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2015 Igor Fedorenko
+ * Copyright (c) 2015, 2026 Igor Fedorenko
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,16 +13,16 @@
 
 package org.eclipse.m2e.tests.jdt;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 
 import org.eclipse.m2e.core.MavenPlugin;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.ClasspathHelpers;
 
 
-public class ProjectLayoutTest extends AbstractMavenProjectTestCase {
+public class ProjectLayoutTest extends AbstractMavenProjectJupiterTestCase {
   @Test
   public void test472726_basedirResources() throws Exception {
     IProject project = importProject("projects/472726_basedirResources/pom.xml");

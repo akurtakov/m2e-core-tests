@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2013 Igor Fedorenko
+ * Copyright (c) 2013, 2026 Igor Fedorenko
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,18 +13,18 @@
 
 package org.eclipse.m2e.tests.internal.wizard;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.jface.wizard.Wizard;
@@ -35,10 +35,10 @@ import org.eclipse.ui.PlatformUI;
 import org.eclipse.m2e.core.project.ProjectImportConfiguration;
 import org.eclipse.m2e.core.ui.internal.WorkingSets;
 import org.eclipse.m2e.core.ui.internal.wizards.MavenImportWizardPage;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 
 
-public class MavenImportWizardPageTest extends AbstractMavenProjectTestCase {
+public class MavenImportWizardPageTest extends AbstractMavenProjectJupiterTestCase {
 
   private WizardDialog dialog;
 
@@ -47,7 +47,7 @@ public class MavenImportWizardPageTest extends AbstractMavenProjectTestCase {
   private MavenImportWizardPage page;
 
   @Override
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
 
@@ -67,7 +67,7 @@ public class MavenImportWizardPageTest extends AbstractMavenProjectTestCase {
   }
 
   @Override
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     dialog.close();
     super.tearDown();

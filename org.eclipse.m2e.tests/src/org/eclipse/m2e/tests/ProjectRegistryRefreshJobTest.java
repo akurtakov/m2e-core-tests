@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011 Sonatype, Inc.
+ * Copyright (c) 2011, 2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,18 +13,18 @@
 
 package org.eclipse.m2e.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Set;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.internal.events.ResourceChangeEvent;
 import org.eclipse.core.resources.IFile;
@@ -42,7 +42,7 @@ import org.eclipse.m2e.core.project.IMavenProjectChangedListener;
 import org.eclipse.m2e.core.project.MavenProjectChangedEvent;
 import org.eclipse.m2e.core.project.MavenUpdateRequest;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 import org.eclipse.m2e.tests.mocks.ResourceDeltaStub;
 
@@ -53,7 +53,7 @@ import org.eclipse.m2e.tests.mocks.ResourceDeltaStub;
  * should be reworked to "deploy" new artifact versions to the "remote" repository, in order to properly simulate
  * desired test scenario.
  */
-public class ProjectRegistryRefreshJobTest extends AbstractMavenProjectTestCase {
+public class ProjectRegistryRefreshJobTest extends AbstractMavenProjectJupiterTestCase {
 
   private static final String SETTINGS_ONE = "settings_updateRepo.xml";
 
@@ -73,7 +73,7 @@ public class ProjectRegistryRefreshJobTest extends AbstractMavenProjectTestCase 
   IMavenProjectChangedListener listener = (event, monitor) -> events.addAll(event);
 
   @Override
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
     // clear local repo
@@ -87,7 +87,7 @@ public class ProjectRegistryRefreshJobTest extends AbstractMavenProjectTestCase 
   }
 
   @Override
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     try {
       manager.removeMavenProjectChangedListener(listener);

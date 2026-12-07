@@ -1,10 +1,10 @@
 
 package org.eclipse.m2e.tests.lifecycle;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.runtime.CoreException;
@@ -13,10 +13,10 @@ import org.eclipse.m2e.core.internal.lifecyclemapping.LifecycleMappingFactory;
 import org.eclipse.m2e.core.internal.lifecyclemapping.LifecycleMappingResult;
 import org.eclipse.m2e.core.internal.project.LifecycleMappingConfiguration;
 import org.eclipse.m2e.core.internal.project.registry.MavenProjectFacade;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingTest;
+import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
 
 
-public class LifecycleComparisonTest extends AbstractLifecycleMappingTest {
+public class LifecycleComparisonTest extends AbstractLifecycleMappingJupiterTest {
   @Test
   public void testSameProject() throws Exception {
     IProject project = createExisting("LifecycleComparisonTest", "projects/lifecyclemapping/lifecyclecomparison");
@@ -50,7 +50,7 @@ public class LifecycleComparisonTest extends AbstractLifecycleMappingTest {
   protected MavenProjectFacade newMavenProjectFacade(IProject project, String path) throws CoreException {
     MavenProjectFacade facade = super.newMavenProjectFacade(project.getFile(path));
     LifecycleMappingResult mappingResult = calculateLifecycleMapping(facade);
-    assertFalse(mappingResult.getProblems().toString(), mappingResult.hasProblems());
+    assertFalse(mappingResult.hasProblems(), mappingResult.getProblems().toString());
     facade.setLifecycleMappingId(mappingResult.getLifecycleMappingId());
     facade.setMojoExecutionMapping(mappingResult.getMojoExecutionMapping());
     return facade;

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008-2010 Sonatype, Inc.
+ * Copyright (c) 2008-2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,12 +13,12 @@
 
 package org.eclipse.m2e.tests.embedder;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -29,8 +29,8 @@ import java.util.Properties;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
@@ -58,12 +58,12 @@ import org.eclipse.m2e.core.internal.MavenPluginActivator;
 import org.eclipse.m2e.core.internal.embedder.MavenExecutionContext;
 import org.eclipse.m2e.core.internal.embedder.MavenImpl;
 import org.eclipse.m2e.core.internal.repository.RepositoryRegistry;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.FileHelpers;
 import org.eclipse.m2e.tests.common.HttpServer;
 
 
-public class MavenImplTest extends AbstractMavenProjectTestCase {
+public class MavenImplTest extends AbstractMavenProjectJupiterTestCase {
 
   private IProgressMonitor monitor = new NullProgressMonitor();
 
@@ -290,13 +290,13 @@ public class MavenImplTest extends AbstractMavenProjectTestCase {
           .getCanonicalPath());
       assertFalse(maven.getSettings().getMirrors().isEmpty());
       MavenExecutionResult result = readMavenProject(new File("projects/dependencies/pom.xml"), true);
-      assertFalse(result.getExceptions().toString(), result.hasExceptions());
-      assertTrue(result.getDependencyResolutionResult().getUnresolvedDependencies().toString(), result
-          .getDependencyResolutionResult().getUnresolvedDependencies().isEmpty());
+      assertFalse(result.hasExceptions(), result.getExceptions().toString());
+      assertTrue(result
+          .getDependencyResolutionResult().getUnresolvedDependencies().isEmpty(), result.getDependencyResolutionResult().getUnresolvedDependencies().toString());
       assertTrue(result.getDependencyResolutionResult().getCollectionErrors().isEmpty());
       assertNotNull(result.getProject());
       assertNotNull(result.getProject().getArtifacts());
-      assertEquals(result.getProject().getArtifacts().toString(), 2, result.getProject().getArtifacts().size());
+      assertEquals(2, result.getProject().getArtifacts().size(), result.getProject().getArtifacts().toString());
     } finally {
       configuration.setUserSettingsFile(origSettings);
     }
@@ -324,17 +324,17 @@ public class MavenImplTest extends AbstractMavenProjectTestCase {
       MavenExecutionResult result = readMavenProject(new File("projects/MNGECLIPSE-2126/pom.xml"), true);
 
       assertFalse(httpServer.getRecordedRequests().isEmpty());
-      assertFalse(result.getExceptions().toString(), result.hasExceptions());
-      assertTrue(result.getDependencyResolutionResult().getUnresolvedDependencies().toString(), result
-          .getDependencyResolutionResult().getUnresolvedDependencies().isEmpty());
+      assertFalse(result.hasExceptions(), result.getExceptions().toString());
+      assertTrue(result
+          .getDependencyResolutionResult().getUnresolvedDependencies().isEmpty(), result.getDependencyResolutionResult().getUnresolvedDependencies().toString());
       assertTrue(result.getDependencyResolutionResult().getCollectionErrors().isEmpty());
       assertNotNull(result.getProject());
       assertNotNull(result.getProject().getArtifacts());
-      assertEquals(result.getProject().getArtifacts().toString(), 1, result.getProject().getArtifacts().size());
+      assertEquals(1, result.getProject().getArtifacts().size(), result.getProject().getArtifacts().toString());
 
       MavenExecutionPlan plan = calculateExecutionPlan(result.getProject(), Arrays.asList("verify"), true,
           monitor);
-      assertEquals(plan.getMojoExecutions().toString(), 2, plan.getMojoExecutions().size());
+      assertEquals(2, plan.getMojoExecutions().size(), plan.getMojoExecutions().toString());
     } finally {
       configuration.setUserSettingsFile(origSettings);
       httpServer.stop();
@@ -347,7 +347,7 @@ public class MavenImplTest extends AbstractMavenProjectTestCase {
   // automated test failures, but we can still run the test manually if there are any concerns about
   // javax.net.ssl.keyStore/trustStore system properties support.
   @Test
-  @Ignore
+  @Disabled
   public void DISABLED_testSslWithMutualHandshake() throws Exception {
     FileHelpers.deleteDirectory(new File("target/localrepo/org/eclipse/m2e/its/mngeclipse-2149"));
 
@@ -379,13 +379,13 @@ public class MavenImplTest extends AbstractMavenProjectTestCase {
       MavenExecutionResult result = readMavenProject(new File("projects/MNGECLIPSE-2149/pom.xml"), true);
 
       assertFalse(httpServer.getRecordedRequests().isEmpty());
-      assertFalse(result.getExceptions().toString(), result.hasExceptions());
-      assertTrue(result.getDependencyResolutionResult().getUnresolvedDependencies().toString(), result
-          .getDependencyResolutionResult().getUnresolvedDependencies().isEmpty());
+      assertFalse(result.hasExceptions(), result.getExceptions().toString());
+      assertTrue(result
+          .getDependencyResolutionResult().getUnresolvedDependencies().isEmpty(), result.getDependencyResolutionResult().getUnresolvedDependencies().toString());
       assertTrue(result.getDependencyResolutionResult().getCollectionErrors().isEmpty());
       assertNotNull(result.getProject());
       assertNotNull(result.getProject().getArtifacts());
-      assertEquals(result.getProject().getArtifacts().toString(), 1, result.getProject().getArtifacts().size());
+      assertEquals(1, result.getProject().getArtifacts().size(), result.getProject().getArtifacts().toString());
     } finally {
       System.setProperties(props);
       configuration.setUserSettingsFile(origSettings);
@@ -411,8 +411,8 @@ public class MavenImplTest extends AbstractMavenProjectTestCase {
 
     MavenProject parent = maven.resolveParentProject(project, monitor);
     assertEquals("remote-parent", parent.getArtifactId());
-    assertNotNull("remote-parent.file", parent.getFile());
-    assertNotNull("remote-parent.artifact.file", parent.getArtifact().getFile());
+    assertNotNull(parent.getFile(), "remote-parent.file");
+    assertNotNull(parent.getArtifact().getFile(), "remote-parent.artifact.file");
   }
 
   @Test
@@ -531,7 +531,7 @@ public class MavenImplTest extends AbstractMavenProjectTestCase {
         Matcher m = pattern.matcher(name);
         if(m.find()) {
           String progress = m.group(1);
-          assertFalse("Unexpected progress value :" + name, Integer.parseInt(progress) > 100);
+          assertFalse(Integer.parseInt(progress) > 100, "Unexpected progress value :" + name);
         }
       }
     };
@@ -568,7 +568,7 @@ public class MavenImplTest extends AbstractMavenProjectTestCase {
       return session.getResult();
     }, monitor);
 
-    assertFalse(result.getExceptions().toString(), result.hasExceptions());
+    assertFalse(result.hasExceptions(), result.getExceptions().toString());
   }
 
   private MavenExecutionPlan calculateExecutionPlan(MavenSession session, List<String> goals, boolean setup)

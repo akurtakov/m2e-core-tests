@@ -1,15 +1,15 @@
 
 package org.eclipse.m2e.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.util.List;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.aether.graph.Dependency;
 import org.eclipse.aether.util.artifact.DefaultArtifactTypeRegistry;
@@ -28,16 +28,16 @@ import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.IMavenProjectRegistry;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.core.project.configurator.MojoExecutionKey;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
-public class SourceLocationHelperTest extends AbstractMavenProjectTestCase {
+public class SourceLocationHelperTest extends AbstractMavenProjectJupiterTestCase {
   private IMavenProjectRegistry mavenProjectManager;
 
   @Override
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
 
@@ -46,7 +46,7 @@ public class SourceLocationHelperTest extends AbstractMavenProjectTestCase {
   }
 
   @Override
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     try {
       //projectConfigurationManager = null;
@@ -60,7 +60,7 @@ public class SourceLocationHelperTest extends AbstractMavenProjectTestCase {
   public void testPackagingLocation() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/markers/SourceLocationHelperTest/testPackagingLocation",
         "pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
     MavenProject mavenProject = facade.getMavenProject(monitor);
@@ -72,7 +72,7 @@ public class SourceLocationHelperTest extends AbstractMavenProjectTestCase {
   public void testPluginAttributeLocation() throws Exception {
     IMavenProjectFacade facade = importMavenProject(
         "projects/markers/SourceLocationHelperTest/testPluginAttributeLocation", "pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
     MavenProject mavenProject = facade.getMavenProject(monitor);
@@ -90,20 +90,20 @@ public class SourceLocationHelperTest extends AbstractMavenProjectTestCase {
   public void testMojoExecutionLocationWithExecutions() throws Exception {
     IMavenProjectFacade facade = importMavenProject(
         "projects/markers/SourceLocationHelperTest/testMojoExecutionLocationWithExecutions", "parent1/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
     facade = importMavenProject("projects/markers/SourceLocationHelperTest/testMojoExecutionLocationWithExecutions",
         "parent1/parent2/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
     MavenProject parent2MavenProject = facade.getMavenProject(monitor);
 
     facade = importMavenProject("projects/markers/SourceLocationHelperTest/testMojoExecutionLocationWithExecutions",
         "parent1/parent2/child/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
     MavenProject childMavenProject = facade.getMavenProject(monitor);
@@ -133,7 +133,7 @@ public class SourceLocationHelperTest extends AbstractMavenProjectTestCase {
   public void testMojoExecutionLocation() throws Exception {
     IMavenProjectFacade facade = importMavenProject(
         "projects/markers/SourceLocationHelperTest/testMojoExecutionLocation", "parent/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
     MavenProject parentMavenProject = facade.getMavenProject(monitor);
@@ -150,7 +150,7 @@ public class SourceLocationHelperTest extends AbstractMavenProjectTestCase {
 
     facade = importMavenProject("projects/markers/SourceLocationHelperTest/testMojoExecutionLocation",
         "parent/child/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
     MavenProject mavenProject = facade.getMavenProject(monitor);
@@ -177,7 +177,7 @@ public class SourceLocationHelperTest extends AbstractMavenProjectTestCase {
   public void testDependencyLocation() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/markers/SourceLocationHelperTest/testDependencyLocation",
         "parent/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     MavenProject parentMavenProject = facade.getMavenProject(monitor);
     // Dependency from current pom
     Dependency dependency = getDependency("missing", "missing-parent1", parentMavenProject);
@@ -189,7 +189,7 @@ public class SourceLocationHelperTest extends AbstractMavenProjectTestCase {
 
     facade = importMavenProject("projects/markers/SourceLocationHelperTest/testDependencyLocation",
         "parent/child/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     MavenProject mavenProject = facade.getMavenProject(monitor);
     // Dependency from current pom
     dependency = getDependency("missing", "missing-parent2", mavenProject);
@@ -207,14 +207,14 @@ public class SourceLocationHelperTest extends AbstractMavenProjectTestCase {
   }
 
   private void assertSourceLocation(SourceLocation expected, SourceLocation actual) {
-    assertNotNull("Expected not null SourceLocation", actual);
-    assertEquals("Wrong SourceLocation.resourcePath", expected.getResourcePath(), actual.getResourcePath());
-    assertEquals("Wrong SourceLocation.lineNumber", expected.getLineNumber(), actual.getLineNumber());
-    assertEquals("Wrong SourceLocation.columnStart", expected.getColumnStart(), actual.getColumnStart());
-    assertEquals("Wrong SourceLocation.columnEnd", expected.getColumnEnd(), actual.getColumnEnd());
+    assertNotNull(actual, "Expected not null SourceLocation");
+    assertEquals(expected.getResourcePath(), actual.getResourcePath(), "Wrong SourceLocation.resourcePath");
+    assertEquals(expected.getLineNumber(), actual.getLineNumber(), "Wrong SourceLocation.lineNumber");
+    assertEquals(expected.getColumnStart(), actual.getColumnStart(), "Wrong SourceLocation.columnStart");
+    assertEquals(expected.getColumnEnd(), actual.getColumnEnd(), "Wrong SourceLocation.columnEnd");
 
     if(expected.getLinkedLocation() == null) {
-      assertNull("Expected null cause location", actual.getLinkedLocation());
+      assertNull(actual.getLinkedLocation(), "Expected null cause location");
     } else {
       assertSourceLocation(expected.getLinkedLocation(), actual.getLinkedLocation());
     }

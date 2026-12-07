@@ -1,16 +1,17 @@
 
 package org.eclipse.m2e.tests.discovery;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IMarker;
 import org.eclipse.core.resources.IProject;
@@ -26,15 +27,16 @@ import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.core.project.configurator.MojoExecutionKey;
 import org.eclipse.m2e.internal.discovery.markers.MavenDiscoveryMarkerResolutionGenerator;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingTest;
+import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
-public class MavenDiscoveryMarkerResolutionGeneratorTest extends AbstractLifecycleMappingTest {
+public class MavenDiscoveryMarkerResolutionGeneratorTest extends AbstractLifecycleMappingJupiterTest {
 
   IMarkerResolutionGenerator2 generator;
 
   @Override
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
     generator = new MavenDiscoveryMarkerResolutionGenerator();
@@ -46,12 +48,12 @@ public class MavenDiscoveryMarkerResolutionGeneratorTest extends AbstractLifecyc
     LifecycleMappingFactory.setDefaultLifecycleMappingMetadataSource(defaultMetadata);
 
     IMavenProjectFacade facade = importMavenProject("projects/discovery", "configurator/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
 
     IMarker[] errorMarkers = project.findMarkers(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, true,
         IResource.DEPTH_INFINITE);
-    assertEquals("Error markers : " + toString(errorMarkers), 1, errorMarkers.length);
+    assertEquals(1, errorMarkers.length, "Error markers : " + toString(errorMarkers));
 
     String expectedErrorMessage = "Project configurator \"no such project configurator id for test-lifecyclemapping-plugin:test-goal-for-eclipse-extension2 - embedded from pom\" required by plugin execution \"org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-for-eclipse-extension2 (execution: default-test-goal-for-eclipse-extension2, phase: compile)\" is not available. To enable full functionality, install the project configurator and run Maven->Update Project Configuration.";
     IMarker marker = WorkspaceHelpers.assertMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, -1, expectedErrorMessage,
@@ -59,7 +61,7 @@ public class MavenDiscoveryMarkerResolutionGeneratorTest extends AbstractLifecyc
     WorkspaceHelpers
         .assertConfiguratorErrorMarkerAttributes(marker,
             "no such project configurator id for test-lifecyclemapping-plugin:test-goal-for-eclipse-extension2 - embedded from pom");
-    assertTrue("Resolve configurator marker", generator.hasResolutions(marker));
+    assertTrue(generator.hasResolutions(marker), "Resolve configurator marker");
     IMarkerResolution[] resolutions = generator.getResolutions(marker);
     assertEquals(1, resolutions.length);
   }
@@ -70,28 +72,28 @@ public class MavenDiscoveryMarkerResolutionGeneratorTest extends AbstractLifecyc
     LifecycleMappingFactory.setDefaultLifecycleMappingMetadataSource(defaultMetadata);
 
     IMavenProjectFacade facade = importMavenProject("projects/discovery", "lifecycleId/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
 
     List<IMarker> errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals("Error markers :" + toString(errorMarkers), 1, errorMarkers.size());
+    assertEquals(1, errorMarkers.size(), "Error markers :" + toString(errorMarkers));
 
     String expectedErrorMessage = "Lifecycle mapping \"lifecycleId\" is not available. To enable full functionality, install the lifecycle mapping and run Maven->Update Project Configuration.";
     IMarker marker = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID,
         expectedErrorMessage, null /*lineNumber*/, project);
     WorkspaceHelpers.assertLifecycleIdErrorMarkerAttributes(marker, "lifecycleId");
-    assertTrue("Resolve packaging marker", generator.hasResolutions(marker));
+    assertTrue(generator.hasResolutions(marker), "Resolve packaging marker");
   }
 
   @Test
   public void testCanResolveMojoExecutionMarker() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/discovery", "mojoExecutions/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
 
     List<IMarker> errorMarkers = List
         .of(project.findMarkers(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, true, IResource.DEPTH_INFINITE));
-    assertEquals("Error markers", 2, errorMarkers.size());
+    assertEquals(2, errorMarkers.size(), "Error markers");
 
     List<MojoExecutionKey> notCoveredMojoExecutions = getNotCoveredMojoExecutions(facade);
     assertTrue(notCoveredMojoExecutions.size() > 0);
@@ -100,7 +102,7 @@ public class MavenDiscoveryMarkerResolutionGeneratorTest extends AbstractLifecyc
     IMarker marker = WorkspaceHelpers.assertMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, -1, expectedErrorMessage,
         null /*lineNumber*/, "pom.xml", project);
     WorkspaceHelpers.assertErrorMarkerAttributes(marker, notCoveredMojoExecutions.get(0));
-    assertTrue("Resolve MojoExecution marker", generator.hasResolutions(marker));
+    assertTrue(generator.hasResolutions(marker), "Resolve MojoExecution marker");
   }
 
   @Test

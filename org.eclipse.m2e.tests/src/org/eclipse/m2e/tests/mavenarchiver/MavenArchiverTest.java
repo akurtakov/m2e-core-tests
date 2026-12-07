@@ -1,17 +1,17 @@
 package org.eclipse.m2e.tests.mavenarchiver;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IFolder;
@@ -25,11 +25,11 @@ import org.eclipse.m2e.core.embedder.ArtifactKey;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.conversion.AbstractProjectConversionTestCase;
 
 public class MavenArchiverTest
-    extends AbstractMavenProjectTestCase
+    extends AbstractMavenProjectJupiterTestCase
 {
   @Test
     public void test001_pomProperties()
@@ -55,7 +55,7 @@ public class MavenArchiverTest
         project.build( IncrementalProjectBuilder.FULL_BUILD, monitor );
 
         // pom.xml
-        assertTrue( pomPath + " is not accessible", workspace.getRoot().getFile( pomPath ).isAccessible() );
+        assertTrue(workspace.getRoot().getFile( pomPath ).isAccessible() , pomPath + " is not accessible");
 
         // standard maven properties
         Properties properties = loadProperties( pomPropertiesPath );
@@ -69,7 +69,7 @@ public class MavenArchiverTest
     }
     
     @Test
-    @Ignore("nedds to be adjusted")
+    @Disabled("nedds to be adjusted")
     public void testIncrementalBuild() throws Exception {
       IProject project = importProject("projects/pomproperties/pomproperties-p001/pom.xml",
           new ResolverConfiguration());
@@ -91,10 +91,8 @@ public class MavenArchiverTest
 
       project.build(IncrementalProjectBuilder.FULL_BUILD, monitor);
       waitForJobsToComplete();
-      assertFalse(pomPath + " hasn't been changed",
-          pomTimestamp == workspace.getRoot().getFile(pomPath).getModificationStamp());
-      assertFalse(pomPropertiesPath + " hasn't been changed",
-          pomPropertiesTimestamp == workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp());
+      assertFalse(pomTimestamp == workspace.getRoot().getFile(pomPath).getModificationStamp(), pomPath + " hasn't been changed");
+      assertFalse(pomPropertiesTimestamp == workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp(), pomPropertiesPath + " hasn't been changed");
 
       pomTimestamp = workspace.getRoot().getFile(pomPath).getModificationStamp();
       pomPropertiesTimestamp = workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp();
@@ -113,18 +111,14 @@ public class MavenArchiverTest
         file.create(is, true, monitor);
         project.build(IncrementalProjectBuilder.INCREMENTAL_BUILD, monitor);
         waitForJobsToComplete();
-        assertTrue(pomPath + " has been changed",
-            pomTimestamp == workspace.getRoot().getFile(pomPath).getModificationStamp());
-        assertTrue(pomPropertiesPath + " has been changed",
-            pomPropertiesTimestamp == workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp());
+        assertTrue(pomTimestamp == workspace.getRoot().getFile(pomPath).getModificationStamp(), pomPath + " has been changed");
+        assertTrue(pomPropertiesTimestamp == workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp(), pomPropertiesPath + " has been changed");
 
         project.getFile(IMavenConstants.POM_FILE_NAME).touch(monitor);
         project.build(IncrementalProjectBuilder.INCREMENTAL_BUILD, monitor);
         waitForJobsToComplete();
-        assertFalse(pomPath + " hasn't been changed",
-            pomTimestamp == workspace.getRoot().getFile(pomPath).getModificationStamp());
-        assertFalse(pomPropertiesPath + " hasn't been changed",
-            pomPropertiesTimestamp == workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp());
+        assertFalse(pomTimestamp == workspace.getRoot().getFile(pomPath).getModificationStamp(), pomPath + " hasn't been changed");
+        assertFalse(pomPropertiesTimestamp == workspace.getRoot().getFile(pomPropertiesPath).getModificationStamp(), pomPropertiesPath + " hasn't been changed");
       } finally {
         if(is != null) {
           try {
@@ -156,7 +150,7 @@ public class MavenArchiverTest
         
         IFile manifestFile = project.getFile( "target/classes/META-INF/MANIFEST.MF");
         IPath manifestPath = manifestFile.getFullPath();
-        assertTrue( manifestFile + " is not accessible", manifestFile.isAccessible() );
+        assertTrue(manifestFile.isAccessible() , manifestFile + " is not accessible");
 
         String manifestContent = getAsString(manifestPath);
         /* We expect something like : 
@@ -170,23 +164,18 @@ public class MavenArchiverTest
         Created-By: Maven Integration for Eclipse
         */
 
-        assertTrue("Specification-Version is missing : "+manifestContent, 
-        		manifestContent.contains("Specification-Version: "));
-        assertTrue("Specification-Title is missing : "+manifestContent, 
-            manifestContent.contains("Specification-Title: " + key.artifactId()));
-        assertTrue("Implementation-Title is missing : "+manifestContent, 
-            manifestContent.contains("Implementation-Title: " + key.artifactId()));
-        assertTrue("Implementation-Version is missing : "+manifestContent, 
-            manifestContent.contains("Implementation-Version: " + key.version()));
-        assertTrue("Created-By is missing", 
-        		manifestContent.contains("Created-By: Maven Integration for Eclipse"));
-        assertFalse("Classpath: should be missing", manifestContent.contains("Class-Path:"));
+        assertTrue(manifestContent.contains("Specification-Version: "), "Specification-Version is missing : "+manifestContent);
+        assertTrue(manifestContent.contains("Specification-Title: " + key.artifactId()), "Specification-Title is missing : "+manifestContent);
+        assertTrue(manifestContent.contains("Implementation-Title: " + key.artifactId()), "Implementation-Title is missing : "+manifestContent);
+        assertTrue(manifestContent.contains("Implementation-Version: " + key.version()), "Implementation-Version is missing : "+manifestContent);
+        assertTrue(manifestContent.contains("Created-By: Maven Integration for Eclipse"), "Created-By is missing");
+        assertFalse(manifestContent.contains("Class-Path:"), "Classpath: should be missing");
         
         manifestFile.delete(true, monitor);
         project.build( IncrementalProjectBuilder.FULL_BUILD, monitor );
 
         // Check the manifest is recreated
-        assertTrue( manifestPath + " is not accessible", workspace.getRoot().getFile( manifestPath ).isAccessible() );
+        assertTrue(workspace.getRoot().getFile( manifestPath ).isAccessible() , manifestPath + " is not accessible");
     }
 
     @Test
@@ -212,18 +201,14 @@ public class MavenArchiverTest
         
         IFile manifestFile = project.getFile( "target/classes/META-INF/MANIFEST.MF");
         IPath manifestPath = manifestFile.getFullPath();
-        assertTrue( manifestFile + " is not accessible", manifestFile.isAccessible() );
+        assertTrue(manifestFile.isAccessible() , manifestFile + " is not accessible");
 
         String manifestContent = getAsString(manifestPath);
 
-        assertFalse("Specification-Version should be missing : "+manifestContent, 
-        		manifestContent.contains("Specification-Version"));
-        assertFalse("Implementation-Version should be missing : "+manifestContent, 
-        		manifestContent.contains("Implementation-Version"));
-        assertTrue("Created-By is missing", 
-        		manifestContent.contains("Created-By: Maven Integration for Eclipse"));
-        assertFalse("Invalid Classpath: "+manifestContent, 
-        		manifestContent.contains("Class-Path:"));
+        assertFalse(manifestContent.contains("Specification-Version"), "Specification-Version should be missing : "+manifestContent);
+        assertFalse(manifestContent.contains("Implementation-Version"), "Implementation-Version should be missing : "+manifestContent);
+        assertTrue(manifestContent.contains("Created-By: Maven Integration for Eclipse"), "Created-By is missing");
+        assertFalse(manifestContent.contains("Class-Path:"), "Invalid Classpath: "+manifestContent);
                 
         copyContent(project, "pom2.xml", "pom.xml", true);
         project.build( IncrementalProjectBuilder.INCREMENTAL_BUILD, monitor );
@@ -231,11 +216,9 @@ public class MavenArchiverTest
         
         // Check the manifest is updated
         manifestContent = getAsString(manifestPath);
-        assertTrue("Invalid Classpath in manifest : " + manifestContent, 
-        		manifestContent.contains("Class-Path: junit-3.8.1.jar mavenarchiver-p001-0.0.1-SNAPSHOT.jar"));
+        assertTrue(manifestContent.contains("Class-Path: junit-3.8.1.jar mavenarchiver-p001-0.0.1-SNAPSHOT.jar"), "Invalid Classpath in manifest : " + manifestContent);
 
-        assertTrue("Created-By is invalid", 
-        		manifestContent.contains("Created-By: My beloved IDE"));
+        assertTrue(manifestContent.contains("Created-By: My beloved IDE"), "Created-By is invalid");
 
     }
     
@@ -280,19 +263,18 @@ public class MavenArchiverTest
         waitForJobsToComplete();
         
         IFile manifestFile = project.getFile("src/main/resources/META-INF/MANIFEST.MF");
-        assertTrue("The manifest was deleted", manifestFile.exists());
+        assertTrue(manifestFile.exists(), "The manifest was deleted");
         
         IFile generatedManifestFile = project.getFile("target/classes/META-INF/MANIFEST.MF");
-        assertTrue("The generated manifest is missing", generatedManifestFile.exists());
+        assertTrue(generatedManifestFile.exists(), "The generated manifest is missing");
         
         IMavenProjectFacade facade = MavenPlugin.getMavenProjectRegistry().create( project, monitor );
         ArtifactKey key = facade.getArtifactKey();
         
         String manifest = AbstractProjectConversionTestCase.getAsString(generatedManifestFile);
-        assertTrue("Built-By is invalid :"+manifest, manifest.contains("You know who"));
-        assertTrue("Implementation-Title is invalid :" + manifest,
-            manifest.contains("Implementation-Title: " + key.artifactId()));
-        assertTrue("Invalid Classpath in manifest : " + manifest, manifest.contains("Class-Path: custom.jar"));
+        assertTrue(manifest.contains("You know who"), "Built-By is invalid :"+manifest);
+        assertTrue(manifest.contains("Implementation-Title: " + key.artifactId()), "Implementation-Title is invalid :" + manifest);
+        assertTrue(manifest.contains("Class-Path: custom.jar"), "Invalid Classpath in manifest : " + manifest);
     }
     
     @Test
@@ -309,13 +291,13 @@ public class MavenArchiverTest
         assertNoErrors(child);
         
         IFile generatedManifestFile = child.getFile("target/classes/META-INF/MANIFEST.MF");
-        assertTrue("The generated manifest is missing", generatedManifestFile.exists());
+        assertTrue(generatedManifestFile.exists(), "The generated manifest is missing");
 
         IMavenProjectFacade parentFacade = MavenPlugin.getMavenProjectRegistry().create( parent, monitor );
         String parentUrl = parentFacade.getMavenProject( monitor ).getModel().getUrl();
 
         String manifest = AbstractProjectConversionTestCase.getAsString(generatedManifestFile);
-        assertTrue("Implementation-Url is invalid :"+manifest, manifest.contains("Implementation-URL: "+parentUrl));
+        assertTrue(manifest.contains("Implementation-URL: "+parentUrl), "Implementation-Url is invalid :"+manifest);
     }
     
     @Test
@@ -341,12 +323,11 @@ public class MavenArchiverTest
         
         IFile manifestFile = project.getFile( "target/classes/META-INF/MANIFEST.MF");
         IPath manifestPath = manifestFile.getFullPath();
-        assertTrue( manifestFile + " is not accessible", manifestFile.isAccessible() );
+        assertTrue(manifestFile.isAccessible() , manifestFile + " is not accessible");
 
         String manifestContent = getAsString(manifestPath);
 
-        assertTrue("Invalid Classpath in manifest : " + manifestContent, 
-        		manifestContent.contains("Class-Path: mavenarchiver-p001-0.0.1-SNAPSHOT.jar"));
+        assertTrue(manifestContent.contains("Class-Path: mavenarchiver-p001-0.0.1-SNAPSHOT.jar"), "Invalid Classpath in manifest : " + manifestContent);
     }
 
     private Properties loadProperties(IPath aPath) throws CoreException, IOException {

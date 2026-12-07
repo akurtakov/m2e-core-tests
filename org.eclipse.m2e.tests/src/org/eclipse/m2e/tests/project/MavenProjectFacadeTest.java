@@ -1,16 +1,16 @@
 
 package org.eclipse.m2e.tests.project;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertSame;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.runtime.IPath;
@@ -26,12 +26,12 @@ import org.eclipse.m2e.core.project.configurator.AbstractProjectConfigurator;
 import org.eclipse.m2e.core.project.configurator.ILifecycleMapping;
 import org.eclipse.m2e.core.project.configurator.MojoExecutionKey;
 import org.eclipse.m2e.jdt.internal.JavaProjectConfigurator;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 
 
 @RequireMavenExecutionContext
-public class MavenProjectFacadeTest extends AbstractMavenProjectTestCase {
+public class MavenProjectFacadeTest extends AbstractMavenProjectJupiterTestCase {
   @Test
   public void testGetMojoExecution() throws Exception {
     IProject project = importProject("projects/getmojoexecution/pom.xml");
@@ -86,7 +86,7 @@ public class MavenProjectFacadeTest extends AbstractMavenProjectTestCase {
 
     List<MojoExecution> executions = facade.getMojoExecutions("org.apache.maven.plugins", "maven-compiler-plugin",
         monitor, "compile");
-    assertEquals(executions.toString(), 1, executions.size());
+    assertEquals(1, executions.size(), executions.toString());
 
     assertEquals("1.5", facade.getMojoParameterValue(executions.get(0), "source", String.class, monitor));
     assertEquals("1.6", facade.getMojoParameterValue(executions.get(0), "target", String.class, monitor));
@@ -102,7 +102,7 @@ public class MavenProjectFacadeTest extends AbstractMavenProjectTestCase {
 
     List<MojoExecution> executions = facade.getMojoExecutions("org.apache.maven.plugins", "maven-compiler-plugin",
         monitor, "compile");
-    assertEquals(executions.toString(), 1, executions.size());
+    assertEquals(1, executions.size(), executions.toString());
 
     // in backward compat mode MavenProject is not disposed
     assertSame(facade.getMavenProject(monitor), facade.getMavenProject(monitor));
@@ -118,7 +118,7 @@ public class MavenProjectFacadeTest extends AbstractMavenProjectTestCase {
 
     List<MojoExecution> executions = facade.getMojoExecutions("org.apache.maven.plugins", "maven-compiler-plugin",
         monitor, "compile");
-    assertEquals(executions.toString(), 1, executions.size());
+    assertEquals(1, executions.size(), executions.toString());
 
     assertEquals("1.5", facade.getMojoParameterValue(executions.get(0), "source", String.class, monitor));
     assertEquals("1.6", facade.getMojoParameterValue(executions.get(0), "target", String.class, monitor));
@@ -130,12 +130,12 @@ public class MavenProjectFacadeTest extends AbstractMavenProjectTestCase {
     assertNoErrors(project);
 
     IMavenProjectFacade facade = MavenPlugin.getMavenProjectRegistry().create(project, monitor);
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     ILifecycleMapping lifecycleMapping = MavenPlugin.getProjectConfigurationManager().getLifecycleMapping(facade);
-    assertNotNull("Expected not null LifecycleMapping", lifecycleMapping);
+    assertNotNull(lifecycleMapping, "Expected not null LifecycleMapping");
 
     List<AbstractProjectConfigurator> projectConfigurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
-    assertNotNull("Expected not null projectConfigurators", projectConfigurators);
+    assertNotNull(projectConfigurators, "Expected not null projectConfigurators");
     assertHasJavaConfiguratior(projectConfigurators);
   }
 
@@ -158,14 +158,14 @@ public class MavenProjectFacadeTest extends AbstractMavenProjectTestCase {
     assertNoErrors(project);
 
     IMavenProjectFacade facade = MavenPlugin.getMavenProjectRegistry().create(project, monitor);
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     deserializeFromWorkspaceState(facade);
 
     ILifecycleMapping lifecycleMapping = MavenPlugin.getProjectConfigurationManager().getLifecycleMapping(facade);
-    assertNotNull("Expected not null LifecycleMapping", lifecycleMapping);
+    assertNotNull(lifecycleMapping, "Expected not null LifecycleMapping");
 
     List<AbstractProjectConfigurator> projectConfigurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
-    assertNotNull("Expected not null projectConfigurators", projectConfigurators);
+    assertNotNull(projectConfigurators, "Expected not null projectConfigurators");
     assertHasJavaConfiguratior(projectConfigurators);
   }
 
@@ -207,15 +207,13 @@ public class MavenProjectFacadeTest extends AbstractMavenProjectTestCase {
 
   private void testStale(IProject project, String filename, boolean staleIfFileModified) throws Exception {
     IMavenProjectFacade projectFacade = MavenPlugin.getMavenProjectRegistry().create(project, monitor);
-    assertFalse("Expected not stale MavenProjectFacade before changing the " + filename + " file",
-        projectFacade.isStale());
+    assertFalse(projectFacade.isStale(), "Expected not stale MavenProjectFacade before changing the " + filename + " file");
 
     project.getFile(filename).touch(monitor);
     if(staleIfFileModified) {
-      assertTrue("Expected stale MavenProjectFacade after changing the " + filename + " file", projectFacade.isStale());
+      assertTrue(projectFacade.isStale(), "Expected stale MavenProjectFacade after changing the " + filename + " file");
     } else {
-      assertFalse("Expected not stale MavenProjectFacade after changing the " + filename + " file",
-          projectFacade.isStale());
+      assertFalse(projectFacade.isStale(), "Expected not stale MavenProjectFacade after changing the " + filename + " file");
     }
   }
 }

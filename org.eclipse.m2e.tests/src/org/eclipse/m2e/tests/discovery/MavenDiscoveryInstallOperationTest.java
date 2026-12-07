@@ -1,15 +1,15 @@
 
 package org.eclipse.m2e.tests.discovery;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.Collections;
 
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
@@ -29,7 +29,7 @@ public class MavenDiscoveryInstallOperationTest extends AbstractDiscoveryTest {
 
   private static final IProgressMonitor monitor = new NullProgressMonitor();
 
-  @BeforeClass
+  @BeforeAll
   public static void prep() throws Exception {
     httpServer = new HttpServer();
     httpServer.addResources("/", "resources/p2discoveryRepo");
@@ -38,13 +38,13 @@ public class MavenDiscoveryInstallOperationTest extends AbstractDiscoveryTest {
   }
 
   @Override
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
     updateMavenCatalog();
   }
 
-  @AfterClass
+  @AfterAll
   public static void tear() throws Exception {
       if(httpServer != null) {
         httpServer.stop();
@@ -56,9 +56,9 @@ public class MavenDiscoveryInstallOperationTest extends AbstractDiscoveryTest {
     MavenDiscoveryInstallOperation operation = new MavenDiscoveryInstallOperation(
         Collections.singletonList(getCatalogItem("iu.with.no.version")), null, false, true, null);
     IInstallableUnit[] ius = operation.computeInstallableUnits(monitor);
-    assertEquals("# IUs", 1, ius.length);
-    assertEquals("IU id", "test.iu", ius[0].getId());
-    assertEquals("IU version", Version.parseVersion("2.0.0.201102231450"), ius[0].getVersion());
+    assertEquals(1, ius.length, "# IUs");
+    assertEquals("test.iu", ius[0].getId(), "IU id");
+    assertEquals(Version.parseVersion("2.0.0.201102231450"), ius[0].getVersion(), "IU version");
   }
 
   @Test
@@ -66,9 +66,9 @@ public class MavenDiscoveryInstallOperationTest extends AbstractDiscoveryTest {
     MavenDiscoveryInstallOperation operation = new MavenDiscoveryInstallOperation(
         Collections.singletonList(getCatalogItem("iu.with.highest.version")), null, false, true, null);
     IInstallableUnit[] ius = operation.computeInstallableUnits(monitor);
-    assertEquals("# IUs", 1, ius.length);
-    assertEquals("IU id", "test.iu", ius[0].getId());
-    assertEquals("IU version", Version.parseVersion("2.0.0.201102231450"), ius[0].getVersion());
+    assertEquals(1, ius.length, "# IUs");
+    assertEquals("test.iu", ius[0].getId(), "IU id");
+    assertEquals(Version.parseVersion("2.0.0.201102231450"), ius[0].getVersion(), "IU version");
   }
 
   @Test
@@ -76,9 +76,9 @@ public class MavenDiscoveryInstallOperationTest extends AbstractDiscoveryTest {
     MavenDiscoveryInstallOperation operation = new MavenDiscoveryInstallOperation(
         Collections.singletonList(getCatalogItem("iu.with.lowest.version")), null, false, true, null);
     IInstallableUnit[] ius = operation.computeInstallableUnits(monitor);
-    assertEquals("# IUs", 1, ius.length);
-    assertEquals("IU id", "test.iu", ius[0].getId());
-    assertEquals("IU version", Version.parseVersion("1.0.0.201102231450"), ius[0].getVersion());
+    assertEquals(1, ius.length, "# IUs");
+    assertEquals("test.iu", ius[0].getId(), "IU id");
+    assertEquals(Version.parseVersion("1.0.0.201102231450"), ius[0].getVersion(), "IU version");
   }
 
   @Test
@@ -89,13 +89,12 @@ public class MavenDiscoveryInstallOperationTest extends AbstractDiscoveryTest {
       operation.computeInstallableUnits(monitor);
     } catch(CoreException e) {
       IStatus status = e.getStatus();
-      assertEquals("Status Message", "Error(s) occurred gathering items for installation", status.getMessage());
-      assertEquals("Children Status", 2, status.getChildren().length);
-      assertEquals("Child Status Message", "No repository found at http://localhost:10123/missingrepository/.",
-          status.getChildren()[0].getMessage());
-      assertEquals("Child Status Message",
-          "Error installing MissingRepository contacting repository http://localhost:10123/missingrepository/",
-          status.getChildren()[1].getMessage());
+      assertEquals("Error(s) occurred gathering items for installation", status.getMessage(), "Status Message");
+      assertEquals(2, status.getChildren().length, "Children Status");
+      assertEquals("No repository found at http://localhost:10123/missingrepository/.",
+          status.getChildren()[0].getMessage(), "Child Status Message");
+      assertEquals("Error installing MissingRepository contacting repository http://localhost:10123/missingrepository/",
+          status.getChildren()[1].getMessage(), "Child Status Message");
       return;
     }
     fail("Expected CoreException");
@@ -109,11 +108,10 @@ public class MavenDiscoveryInstallOperationTest extends AbstractDiscoveryTest {
       operation.computeInstallableUnits(monitor);
     } catch(CoreException e) {
       IStatus status = e.getStatus();
-      assertEquals("Status Message", "Error(s) occurred gathering items for installation", status.getMessage());
-      assertEquals("Children Status", 1, status.getChildren().length);
-      assertEquals("Child Status Message",
-          "Error installing MissingIU unable to locate installable unit missing.iu/1.0.0.201102231450",
-          status.getChildren()[0].getMessage());
+      assertEquals("Error(s) occurred gathering items for installation", status.getMessage(), "Status Message");
+      assertEquals(1, status.getChildren().length, "Children Status");
+      assertEquals("Error installing MissingIU unable to locate installable unit missing.iu/1.0.0.201102231450",
+          status.getChildren()[0].getMessage(), "Child Status Message");
       return;
     }
     fail("Expected CoreException");

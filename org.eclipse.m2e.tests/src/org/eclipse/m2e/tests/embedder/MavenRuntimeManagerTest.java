@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008-2010 Sonatype, Inc.
+ * Copyright (c) 2008-2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,11 +13,11 @@
 
 package org.eclipse.m2e.tests.embedder;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -26,8 +26,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.internal.MavenPluginActivator;
@@ -46,7 +46,7 @@ public class MavenRuntimeManagerTest {
 
   private MavenRuntimeManagerImpl runtimeManager;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     runtimeManager = MavenPluginActivator.getDefault().getMavenRuntimeManager();
     runtimeManager.reset();
@@ -109,14 +109,12 @@ public class MavenRuntimeManagerTest {
     assertTrue(m2conf.realms.get(m2conf.mainRealm).size() > 0);
     assertTrue(m2conf.realms.get(IMavenLauncherConfiguration.LAUNCHER_REALM).size() > 0);
     List<String> classpathEntries = m2conf.realms.get(MavenEmbeddedRuntime.PLEXUS_CLASSWORLD_NAME);
-    assertNotNull("Realm " + MavenEmbeddedRuntime.PLEXUS_CLASSWORLD_NAME + " does not exist", classpathEntries);
+    assertNotNull(classpathEntries, "Realm " + MavenEmbeddedRuntime.PLEXUS_CLASSWORLD_NAME + " does not exist");
     assertFalse(classpathEntries.isEmpty());
-    assertFalse("plexus-build-api jar is in classpath",
-        classpathEntries.stream().anyMatch(e -> e.contains("plexus-build-api")));
-    assertTrue("slf4j-api bundle is missing from the classpath",
-        classpathEntries.stream().anyMatch(e -> e.contains("slf4j.api") || e.contains("slf4j-api")
+    assertFalse(classpathEntries.stream().anyMatch(e -> e.contains("plexus-build-api")), "plexus-build-api jar is in classpath");
+    assertTrue(classpathEntries.stream().anyMatch(e -> e.contains("slf4j.api") || e.contains("slf4j-api")
         //or in Dev mode:
-            || Files.isRegularFile(Path.of(e, "org", "slf4j", "Logger.class"))));
+            || Files.isRegularFile(Path.of(e, "org", "slf4j", "Logger.class"))), "slf4j-api bundle is missing from the classpath");
   }
 
   @Test

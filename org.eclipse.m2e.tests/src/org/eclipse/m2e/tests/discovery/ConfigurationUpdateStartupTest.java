@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011 Sonatype, Inc.
+ * Copyright (c) 2011, 2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,17 +13,17 @@
 
 package org.eclipse.m2e.tests.discovery;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IWorkspaceRoot;
@@ -32,15 +32,15 @@ import org.eclipse.ui.internal.Workbench;
 
 import org.eclipse.m2e.internal.discovery.DiscoveryActivator;
 import org.eclipse.m2e.internal.discovery.startup.UpdateConfigurationStartup;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingTest;
+import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
 
 
-public class ConfigurationUpdateStartupTest extends AbstractLifecycleMappingTest {
+public class ConfigurationUpdateStartupTest extends AbstractLifecycleMappingJupiterTest {
 
   private static final String BASE_DIR = "projects/updateConfigurationStartupTest/";
 
   @Override
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
     UpdateConfigurationStartup.enableStartup();
@@ -48,7 +48,7 @@ public class ConfigurationUpdateStartupTest extends AbstractLifecycleMappingTest
   }
 
   @Override
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     super.tearDown();
     UpdateConfigurationStartup.clearSavedProjects();
@@ -57,9 +57,9 @@ public class ConfigurationUpdateStartupTest extends AbstractLifecycleMappingTest
 
   @Test
   public void testEmptyWorkspace() {
-    assertEquals("Expected no projects", 0, UpdateConfigurationStartup.getSavedProjects().size());
+    assertEquals(0, UpdateConfigurationStartup.getSavedProjects().size(), "Expected no projects");
     UpdateConfigurationStartup.saveMarkedProjects();
-    assertEquals("Expected no projects", 0, UpdateConfigurationStartup.getSavedProjects().size());
+    assertEquals(0, UpdateConfigurationStartup.getSavedProjects().size(), "Expected no projects");
   }
 
   @Test
@@ -70,9 +70,9 @@ public class ConfigurationUpdateStartupTest extends AbstractLifecycleMappingTest
     importProject("javaNoError", BASE_DIR);
     waitForJobsToComplete();
 
-    assertEquals("Expected no projects", 0, UpdateConfigurationStartup.getSavedProjects().size());
+    assertEquals(0, UpdateConfigurationStartup.getSavedProjects().size(), "Expected no projects");
     UpdateConfigurationStartup.saveMarkedProjects();
-    assertEquals("Expected no projects", 0, UpdateConfigurationStartup.getSavedProjects().size());
+    assertEquals(0, UpdateConfigurationStartup.getSavedProjects().size(), "Expected no projects");
   }
 
   @Test
@@ -85,14 +85,14 @@ public class ConfigurationUpdateStartupTest extends AbstractLifecycleMappingTest
     importProject("javaNoError", BASE_DIR);
     waitForJobsToComplete();
 
-    assertEquals("Expected no projects", 0, UpdateConfigurationStartup.getSavedProjects().size());
+    assertEquals(0, UpdateConfigurationStartup.getSavedProjects().size(), "Expected no projects");
     UpdateConfigurationStartup.saveMarkedProjects();
-    assertEquals("Expected no projects", 0, UpdateConfigurationStartup.getSavedProjects().size());
+    assertEquals(0, UpdateConfigurationStartup.getSavedProjects().size(), "Expected no projects");
   }
 
   @Test
   public void testMavenProjectsErrors() throws Exception {
-    assertEquals("Expected no projects", 0, UpdateConfigurationStartup.getSavedProjects().size());
+    assertEquals(0, UpdateConfigurationStartup.getSavedProjects().size(), "Expected no projects");
 
     // Simple maven
     importMavenProject(BASE_DIR, "simple-pom/pom.xml");
@@ -108,31 +108,31 @@ public class ConfigurationUpdateStartupTest extends AbstractLifecycleMappingTest
     waitForJobsToComplete();
 
     UpdateConfigurationStartup.saveMarkedProjects();
-    assertEquals("Expected no projects", 1, UpdateConfigurationStartup.getSavedProjects().size());
+    assertEquals(1, UpdateConfigurationStartup.getSavedProjects().size(), "Expected no projects");
   }
 
   @Test
   public void testConfigureSpecifiedProjects() throws Exception {
-    assertEquals("Expected no projects", 0, UpdateConfigurationStartup.getSavedProjects().size());
+    assertEquals(0, UpdateConfigurationStartup.getSavedProjects().size(), "Expected no projects");
 
     String[] projects = new String[] {"projectA", "projectB", "projectC"};
     UpdateConfigurationStartup.enableStartup(Arrays.asList(projects));
 
     List<IProject> persisted = UpdateConfigurationStartup.getSavedProjects();
-    assertEquals("Expected no projects", projects.length, persisted.size());
+    assertEquals(projects.length, persisted.size(), "Expected no projects");
 
     for(String projectName : projects) {
-      assertTrue("Missing Project:" + projectName, hasProject(persisted, projectName));
+      assertTrue(hasProject(persisted, projectName), "Missing Project:" + projectName);
     }
   }
 
   @Test
   public void testToggleEarlyStartup() {
-    assertFalse("Plugin Disabled", pluginDisabled());
+    assertFalse(pluginDisabled(), "Plugin Disabled");
     UpdateConfigurationStartup.disableStartup();
-    assertTrue("Plugin Enabled", pluginDisabled());
+    assertTrue(pluginDisabled(), "Plugin Enabled");
     UpdateConfigurationStartup.enableStartup();
-    assertFalse("Plugin Disabled", pluginDisabled());
+    assertFalse(pluginDisabled(), "Plugin Disabled");
   }
 
   private static boolean hasProject(List<IProject> projects, String name) {

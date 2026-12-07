@@ -13,15 +13,15 @@
 
 package org.eclipse.m2e.tests.embedder;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.io.StringWriter;
 import java.util.List;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.aether.graph.DependencyNode;
 import org.eclipse.aether.util.artifact.JavaScopes;
@@ -43,12 +43,12 @@ import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.embedder.MavenModelManager;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 
 
 @RequireMavenExecutionContext
-public class MavenModelManagerTest extends AbstractMavenProjectTestCase {
+public class MavenModelManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   private static final String TEST_PROJECT_NAME = "editor-tests";
 
@@ -57,7 +57,7 @@ public class MavenModelManagerTest extends AbstractMavenProjectTestCase {
   private IProject project;
 
   @Override
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
 

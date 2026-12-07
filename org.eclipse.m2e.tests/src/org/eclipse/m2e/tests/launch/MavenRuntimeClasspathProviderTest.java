@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2020 Till Brychcy
+ * Copyright (c) 2020, 2026 Till Brychcy
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,15 +13,15 @@
 
 package org.eclipse.m2e.tests.launch;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import org.eclipse.core.runtime.CoreException;
@@ -33,10 +33,10 @@ import org.eclipse.jdt.launching.IRuntimeClasspathEntry;
 import org.eclipse.m2e.actions.MavenLaunchConstants;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.jdt.internal.launch.MavenRuntimeClasspathProvider;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 
 
-public class MavenRuntimeClasspathProviderTest extends AbstractMavenProjectTestCase {
+public class MavenRuntimeClasspathProviderTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testAddJUnit5DependenciesAggregator() throws Exception {
@@ -153,7 +153,7 @@ public class MavenRuntimeClasspathProviderTest extends AbstractMavenProjectTestC
     for(int j = 0; j < expectedBinFolders.length; j++ ) {
       String location = classpathEntries[j + delta].getLocation();
       String binFolder = expectedBinFolders[j].replace('/', File.separatorChar);
-      assertTrue("got " + location + " but expected something ending with " + binFolder, location.endsWith(binFolder));
+      assertTrue(location.endsWith(binFolder), "got " + location + " but expected something ending with " + binFolder);
     }
   }
 
@@ -185,7 +185,7 @@ public class MavenRuntimeClasspathProviderTest extends AbstractMavenProjectTestC
     for(int j = 0; j < Math.min(jars.length, resolveClasspath.length - i); j++ ) {
       String location = resolveClasspath[j + i].getLocation();
       String jar = jars[j];
-      assertTrue("got " + location + " but expected something ending with " + jar, location.endsWith(jar));
+      assertTrue(location.endsWith(jar), "got " + location + " but expected something ending with " + jar);
     }
     assertEquals(jars.length, resolveClasspath.length - i);
   }

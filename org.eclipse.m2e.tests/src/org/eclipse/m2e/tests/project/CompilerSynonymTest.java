@@ -1,18 +1,18 @@
 
 package org.eclipse.m2e.tests.project;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.jdt.core.IJavaProject;
 import org.eclipse.jdt.core.JavaCore;
 
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 
 
-public class CompilerSynonymTest extends AbstractMavenProjectTestCase {
+public class CompilerSynonymTest extends AbstractMavenProjectJupiterTestCase {
   @Test
   public void testSynonym() throws Exception {
     IProject project = importProject("projects/compilersynonym/pom.xml");

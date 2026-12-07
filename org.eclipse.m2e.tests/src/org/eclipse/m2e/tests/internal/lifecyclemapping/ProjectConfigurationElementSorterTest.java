@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2015 Red Hat, Inc.
+ * Copyright (c) 2015, 2026 Red Hat, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,11 +13,11 @@
 
 package org.eclipse.m2e.tests.internal.lifecyclemapping;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import org.eclipse.core.runtime.IConfigurationElement;
@@ -60,11 +60,11 @@ public class ProjectConfigurationElementSorterTest {
     assertNotNull(sortedConfigurators);
     assertEquals(configElements.size(), sortedConfigurators.size());
     String msg = "invalid configurator position in " + sortedConfigurators.toString();
-    assertEquals(msg, c2.id, sortedConfigurators.get(0));
-    assertEquals(msg, c3.id, sortedConfigurators.get(1));
-    assertEquals(msg, c1.id, sortedConfigurators.get(2));
-    assertEquals(msg, c0.id, sortedConfigurators.get(3));
-    assertEquals(msg, c4.id, sortedConfigurators.get(4));
+    assertEquals(c2.id, sortedConfigurators.get(0), msg);
+    assertEquals(c3.id, sortedConfigurators.get(1), msg);
+    assertEquals(c1.id, sortedConfigurators.get(2), msg);
+    assertEquals(c0.id, sortedConfigurators.get(3), msg);
+    assertEquals(c4.id, sortedConfigurators.get(4), msg);
 
     assertEquals(0, sorter.getIncompleteConfigurators().size());
   }
@@ -106,9 +106,9 @@ public class ProjectConfigurationElementSorterTest {
     List<String> sortedConfigurators = sorter.getSortedConfigurators();
 
     assertNotNull(sortedConfigurators);
-    assertEquals(sortedConfigurators + " has an unexpected size", 1, sortedConfigurators.size());
+    assertEquals(1, sortedConfigurators.size(), sortedConfigurators + " has an unexpected size");
     String msg = "invalid configurator position in " + sortedConfigurators;
-    assertEquals(msg, c0.id, sortedConfigurators.get(0));
+    assertEquals(c0.id, sortedConfigurators.get(0), msg);
 
     Set<String> missingConfigurators = sorter.getMissingConfigurators();
     assertEquals(1, missingConfigurators.size());
@@ -117,9 +117,9 @@ public class ProjectConfigurationElementSorterTest {
     Map<String, String> incompleteMetadatasMap = sorter.getIncompleteConfigurators();
     Set<String> incompleteMetadatas = incompleteMetadatasMap.keySet();
     String result = incompleteMetadatas.toString();
-    assertEquals(result, 2, incompleteMetadatas.size());
-    assertTrue(c1.id + " is missing from " + result, incompleteMetadatas.contains(c1.id));
-    assertTrue(c2.id + " is missing from " + result, incompleteMetadatas.contains(c2.id));
+    assertEquals(2, incompleteMetadatas.size(), result);
+    assertTrue(incompleteMetadatas.contains(c1.id), c1.id + " is missing from " + result);
+    assertTrue(incompleteMetadatas.contains(c2.id), c2.id + " is missing from " + result);
   }
 
   @Test
@@ -141,13 +141,13 @@ public class ProjectConfigurationElementSorterTest {
     List<String> sortedConfigurators = sorter.getSortedConfigurators();
 
     assertNotNull(sortedConfigurators);
-    assertEquals(sorter.getIncompleteConfigurators() + " has an unexpected size", 3,
-        sorter.getIncompleteConfigurators().size());//c2 (missing required), c3 (depends on c2), c6 (depends on c3)
+    assertEquals(3,
+        sorter.getIncompleteConfigurators().size(), sorter.getIncompleteConfigurators() + " has an unexpected size");//c2 (missing required), c3 (depends on c2), c6 (depends on c3)
     String msg = "invalid configurator position in " + sortedConfigurators.toString();
-    assertEquals(msg, c0.id, sortedConfigurators.get(0));
-    assertEquals(msg, c1.id, sortedConfigurators.get(1));
-    assertEquals(msg, c4.id, sortedConfigurators.get(2));
-    assertEquals(msg, c5.id, sortedConfigurators.get(3));
+    assertEquals(c0.id, sortedConfigurators.get(0), msg);
+    assertEquals(c1.id, sortedConfigurators.get(1), msg);
+    assertEquals(c4.id, sortedConfigurators.get(2), msg);
+    assertEquals(c5.id, sortedConfigurators.get(3), msg);
 
     Set<String> missingConfigurators = sorter.getMissingConfigurators();
     assertEquals(1, missingConfigurators.size());
@@ -156,10 +156,10 @@ public class ProjectConfigurationElementSorterTest {
     Map<String, String> incompleteMetadatasMap = sorter.getIncompleteConfigurators();
     Set<String> incompleteMetadatas = incompleteMetadatasMap.keySet();
     String result = incompleteMetadatas.toString();
-    assertEquals(result, 3, incompleteMetadatas.size());
-    assertTrue(c2.id + " is missing from " + result, incompleteMetadatas.contains(c2.id));
-    assertTrue(c3.id + " is missing from " + result, incompleteMetadatas.contains(c3.id));
-    assertTrue(c6.id + " is missing from " + result, incompleteMetadatas.contains(c6.id));
+    assertEquals(3, incompleteMetadatas.size(), result);
+    assertTrue(incompleteMetadatas.contains(c2.id), c2.id + " is missing from " + result);
+    assertTrue(incompleteMetadatas.contains(c3.id), c3.id + " is missing from " + result);
+    assertTrue(incompleteMetadatas.contains(c6.id), c6.id + " is missing from " + result);
   }
 
   @Test
@@ -178,9 +178,9 @@ public class ProjectConfigurationElementSorterTest {
 
     assertNotNull(sortedConfigurators);
     String msg = "invalid configurator position in " + sortedConfigurators.toString();
-    assertEquals(msg, android.id, sortedConfigurators.get(0));
+    assertEquals(android.id, sortedConfigurators.get(0), msg);
 
-    assertTrue(android.id + " should be found as root configurator", sorter.isRootConfigurator(android.id));
+    assertTrue(sorter.isRootConfigurator(android.id), android.id + " should be found as root configurator");
   }
 
   @Test
@@ -202,9 +202,9 @@ public class ProjectConfigurationElementSorterTest {
     assertEquals(3, sortedConfigurators.size());
     assertFalse(sortedConfigurators.contains("jdt"));
 
-    assertTrue(groovy.id + " should be found as root configurator", sorter.isRootConfigurator(groovy.id));
-    assertFalse(jpa.id + " should not be found as root configurator", sorter.isRootConfigurator(jpa.id));
-    assertFalse(weirdo.id + " should not be found as root configurator", sorter.isRootConfigurator(weirdo.id));
+    assertTrue(sorter.isRootConfigurator(groovy.id), groovy.id + " should be found as root configurator");
+    assertFalse(sorter.isRootConfigurator(jpa.id), jpa.id + " should not be found as root configurator");
+    assertFalse(sorter.isRootConfigurator(weirdo.id), weirdo.id + " should not be found as root configurator");
   }
 
   public static abstract class ConfiguratorMock implements IConfigurationElement {

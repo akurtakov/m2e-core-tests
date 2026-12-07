@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2016 Red Hat, Inc.
+ * Copyright (c) 2016, 2026 Red Hat, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,11 +13,12 @@
 
 package org.eclipse.m2e.tests.properties;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Properties;
 
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 
@@ -29,7 +30,7 @@ import org.eclipse.m2e.core.project.IProjectConfiguration;
 import org.eclipse.m2e.core.project.IProjectConfigurationManager;
 import org.eclipse.m2e.core.project.MavenUpdateRequest;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
@@ -38,7 +39,7 @@ import org.eclipse.m2e.tests.common.WorkspaceHelpers;
  *
  * @author rawagner
  */
-public class MavenPropertiesTest extends AbstractMavenProjectTestCase {
+public class MavenPropertiesTest extends AbstractMavenProjectJupiterTestCase {
 
   private IProject project;
 
@@ -47,6 +48,7 @@ public class MavenPropertiesTest extends AbstractMavenProjectTestCase {
   private IProjectConfigurationManager configurationManager;
 
   @Override
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
     manager = MavenPluginActivator.getDefault().getMavenProjectManagerImpl();

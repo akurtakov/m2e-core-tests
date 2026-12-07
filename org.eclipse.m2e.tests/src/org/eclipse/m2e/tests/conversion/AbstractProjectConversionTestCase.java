@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2012, 2023 Red Hat, Inc.
+ * Copyright (c) 2012, 2026 Red Hat, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -18,7 +18,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IProject;
@@ -32,7 +32,7 @@ import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.embedder.MavenModelManager;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 
 
 /**
@@ -40,7 +40,7 @@ import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
  * 
  * @author Fred Bricon
  */
-public abstract class AbstractProjectConversionTestCase extends AbstractMavenProjectTestCase {
+public abstract class AbstractProjectConversionTestCase extends AbstractMavenProjectJupiterTestCase {
 
   /**
    * Instanciates a new default Maven Model, using the projectName as groupId and artifactId, having a default version
@@ -83,8 +83,8 @@ public abstract class AbstractProjectConversionTestCase extends AbstractMavenPro
    * Asserts the contents of the file is identical to the expectedFile
    */
   public void assertFileContentEquals(String message, IFile expectedFile, IFile file) throws Exception {
-    Assert.assertEquals(message, getAsString(expectedFile).replaceAll("\r\n", "\n"),
-        getAsString(file).replaceAll("\r\n", "\n"));
+    Assertions.assertEquals(getAsString(expectedFile).replaceAll("\r\n", "\n"),
+        getAsString(file).replaceAll("\r\n", "\n"), message);
   }
 
   /**

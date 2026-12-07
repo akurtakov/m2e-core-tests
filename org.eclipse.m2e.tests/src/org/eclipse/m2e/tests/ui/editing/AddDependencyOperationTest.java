@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011 Sonatype, Inc.
+ * Copyright (c) 2011, 2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,13 +13,13 @@
 
 package org.eclipse.m2e.tests.ui.editing;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Collections;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.wst.sse.core.StructuredModelManager;
 import org.eclipse.wst.sse.core.internal.provisional.text.IStructuredDocument;
@@ -41,7 +41,7 @@ public class AddDependencyOperationTest extends AbstractOperationTest {
 
   private IStructuredDocument document;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     tempModel = (IDOMModel) StructuredModelManager.getModelManager().createUnManagedStructuredModelFor(
         "org.eclipse.m2e.core.pomFile");
@@ -57,8 +57,8 @@ public class AddDependencyOperationTest extends AbstractOperationTest {
     document.setText(StructuredModelManager.getModelManager(), //
         "<project></project>");
     PomEdits.performOnDOMDocument(new OperationTuple(tempModel, new AddDependencyOperation(d)));
-    assertEquals("Expected dependency: " + d.toString() + "\n" + document.getText(), 1, dependencyCount(tempModel, d));
-    assertEquals("Dependency Count: \n" + document.getText(), 1, getDependencyCount(tempModel));
+    assertEquals(1, dependencyCount(tempModel, d), "Expected dependency: " + d.toString() + "\n" + document.getText());
+    assertEquals(1, getDependencyCount(tempModel), "Dependency Count: \n" + document.getText());
   }
 
   @Test
@@ -67,8 +67,8 @@ public class AddDependencyOperationTest extends AbstractOperationTest {
         "<project><dependencies>" + //
             "</dependencies></project>");
     PomEdits.performOnDOMDocument(new OperationTuple(tempModel, new AddDependencyOperation(d)));
-    assertEquals("Expected dependency: " + d.toString() + "\n" + document.getText(), 1, dependencyCount(tempModel, d));
-    assertEquals("Dependency Count: \n" + document.getText(), 1, getDependencyCount(tempModel));
+    assertEquals(1, dependencyCount(tempModel, d), "Expected dependency: " + d.toString() + "\n" + document.getText());
+    assertEquals(1, getDependencyCount(tempModel), "Dependency Count: \n" + document.getText());
   }
 
   @Test
@@ -79,8 +79,8 @@ public class AddDependencyOperationTest extends AbstractOperationTest {
             "<dependency><groupId>AAAB</groupId><artifactId>BBB</artifactId><version>1.0</version></dependency>" + //
             "</dependencies></project>");
     PomEdits.performOnDOMDocument(new OperationTuple(tempModel, new AddDependencyOperation(d)));
-    assertEquals("Expected dependency: " + d.toString() + "\n" + document.getText(), 1, dependencyCount(tempModel, d));
-    assertEquals("Dependency Count: \n" + document.getText(), 3, getDependencyCount(tempModel));
+    assertEquals(1, dependencyCount(tempModel, d), "Expected dependency: " + d.toString() + "\n" + document.getText());
+    assertEquals(3, getDependencyCount(tempModel), "Dependency Count: \n" + document.getText());
   }
 
   @Test
@@ -92,8 +92,8 @@ public class AddDependencyOperationTest extends AbstractOperationTest {
             "<dependency><groupId>AAA</groupId><artifactId>BBBB</artifactId><version>1.0</version></dependency>" + //
             "</dependencies></project>");
     PomEdits.performOnDOMDocument(new OperationTuple(tempModel, new AddDependencyOperation(d)));
-    assertEquals("Expected dependency: " + d.toString() + "\n" + document.getText(), 1, dependencyCount(tempModel, d));
-    assertEquals("Dependency Count: \n" + document.getText(), 3, getDependencyCount(tempModel));
+    assertEquals(1, dependencyCount(tempModel, d), "Expected dependency: " + d.toString() + "\n" + document.getText());
+    assertEquals(3, getDependencyCount(tempModel), "Dependency Count: \n" + document.getText());
   }
 
   @Test
@@ -109,9 +109,9 @@ public class AddDependencyOperationTest extends AbstractOperationTest {
             "<dependency><groupId>AAAB</groupId><artifactId>BBB</artifactId><version>1.0</version></dependency>" + //
             "</dependencies></project>");
     PomEdits.performOnDOMDocument(new OperationTuple(tempModel, new AddDependencyOperation(d)));
-    assertEquals("Dependency Count: \n" + document.getText(), 3, getDependencyCount(tempModel));
-    assertEquals("Expected dependency: " + d.toString() + "\n" + document.getText(), 1, dependencyCount(tempModel, d));
-    assertTrue("Missing exclusion:\n" + document.getText(), hasExclusion(tempModel, d, toArtifactKey(e)));
+    assertEquals(3, getDependencyCount(tempModel), "Dependency Count: \n" + document.getText());
+    assertEquals(1, dependencyCount(tempModel, d), "Expected dependency: " + d.toString() + "\n" + document.getText());
+    assertTrue(hasExclusion(tempModel, d, toArtifactKey(e)), "Missing exclusion:\n" + document.getText());
   }
 
   private static ArtifactKey toArtifactKey(Exclusion ex) {

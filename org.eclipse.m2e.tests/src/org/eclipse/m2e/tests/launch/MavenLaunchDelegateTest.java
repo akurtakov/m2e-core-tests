@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2015 Red Hat, Inc.
+ * Copyright (c) 2015, 2026 Red Hat, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,8 +13,8 @@
 
 package org.eclipse.m2e.tests.launch;
 
-import static org.junit.Assert.assertArrayEquals;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
@@ -31,9 +31,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.stubbing.Answer;
 
 import org.eclipse.core.resources.ResourcesPlugin;
@@ -62,7 +62,7 @@ public class MavenLaunchDelegateTest {
 
   private VMArguments arguments;
 
-  @Before
+  @BeforeEach
   public void setUp() {
     runner = new MockVMRunner();
 
@@ -75,7 +75,7 @@ public class MavenLaunchDelegateTest {
     arguments = new VMArguments();
   }
 
-  @After
+  @AfterEach
   public void tearDown() {
     launcher = null;
     arguments = null;

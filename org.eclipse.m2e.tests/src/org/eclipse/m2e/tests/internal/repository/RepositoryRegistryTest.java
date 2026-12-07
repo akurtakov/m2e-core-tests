@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008-2010 Sonatype, Inc.
+ * Copyright (c) 2008-2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,13 +13,13 @@
 
 package org.eclipse.m2e.tests.internal.repository;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.File;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.runtime.CoreException;
 
@@ -29,15 +29,15 @@ import org.apache.maven.wagon.authentication.AuthenticationInfo;
 
 import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.internal.repository.RepositoryRegistry;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 
 
-public class RepositoryRegistryTest extends AbstractMavenProjectTestCase {
+public class RepositoryRegistryTest extends AbstractMavenProjectJupiterTestCase {
 
   private RepositoryRegistry repositoryRegistry;
 
   @Override
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
 
@@ -48,7 +48,7 @@ public class RepositoryRegistryTest extends AbstractMavenProjectTestCase {
   }
 
   @Override
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     try {
       repositoryRegistry = null;

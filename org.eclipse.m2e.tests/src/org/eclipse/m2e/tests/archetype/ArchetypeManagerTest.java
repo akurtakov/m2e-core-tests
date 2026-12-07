@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008-2010 Sonatype, Inc.
+ * Copyright (c) 2008-2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,18 +13,18 @@
 
 package org.eclipse.m2e.tests.archetype;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.io.File;
 import java.net.URL;
 import java.util.Collection;
 import java.util.List;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.osgi.framework.Bundle;
 
 import org.eclipse.core.runtime.Platform;
@@ -57,7 +57,7 @@ public class ArchetypeManagerTest {
 
   private ArchetypePlugin archetypeManager;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     archetypeManager = M2EUIPluginActivator.getDefault().getArchetypePlugin();
   }
@@ -99,7 +99,7 @@ public class ArchetypeManagerTest {
     }
 
     Collection<ArchetypeCatalogFactory> catalogs = archetypeManager.getArchetypeCatalogs();
-    assertEquals("" + catalogs.toString(), 4, catalogs.size());
+    assertEquals(4, catalogs.size(), "" + catalogs.toString());
   }
 
   @Test
@@ -264,9 +264,9 @@ public class ArchetypeManagerTest {
       configuration.setUserSettingsFile(new File(ARCHETYPE_REPOS_SETTINGS).getCanonicalPath());
 
       List<?> properties = archetypeManager.getRequiredProperties(new MavenArchetype(archetype), null);
-      assertNotNull("Required Properties are null!", properties);
+      assertNotNull(properties, "Required Properties are null!");
 
-      assertEquals("Unexpected required properties " + properties.toString(), 1, properties.size());
+      assertEquals(1, properties.size(), "Unexpected required properties " + properties.toString());
 
     } finally {
 

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008-2010 Sonatype, Inc.
+ * Copyright (c) 2008-2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,15 +13,15 @@
 
 package org.eclipse.m2e.tests.internal.embedder;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import org.codehaus.plexus.classworlds.realm.ClassRealm;
@@ -39,7 +39,7 @@ public class EclipseClassRealmManagerDelegateTest {
 
   private EclipseClassRealmManagerDelegate delegate;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     delegate = (EclipseClassRealmManagerDelegate) ((MavenImpl) MavenPlugin.getMaven()).getPlexusContainer().lookup(
         ClassRealmManagerDelegate.class, EclipseClassRealmManagerDelegate.ROLE_HINT);
@@ -62,13 +62,13 @@ public class EclipseClassRealmManagerDelegateTest {
 
     delegate.setupRealm(realm, request);
 
-    assertFalse(realmImports.toString(), realmImports.contains("org.sonatype.plexus.build.incremental"));
+    assertFalse(realmImports.contains("org.sonatype.plexus.build.incremental"), realmImports.toString());
 
     constituents.add(new DummyConstituent("0.0.3"));
 
     delegate.setupRealm(realm, request);
 
-    assertTrue(realmImports.toString(), realmImports.contains("org.sonatype.plexus.build.incremental"));
+    assertTrue(realmImports.contains("org.sonatype.plexus.build.incremental"), realmImports.toString());
 
     realmImports.clear();
     constituents.clear();
@@ -76,7 +76,7 @@ public class EclipseClassRealmManagerDelegateTest {
 
     delegate.setupRealm(realm, request);
 
-    assertFalse(realmImports.toString(), realmImports.contains("org.sonatype.plexus.build.incremental"));
+    assertFalse(realmImports.contains("org.sonatype.plexus.build.incremental"), realmImports.toString());
   }
 
 

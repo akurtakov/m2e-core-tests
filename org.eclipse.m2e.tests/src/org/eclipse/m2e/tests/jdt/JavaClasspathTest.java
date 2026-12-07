@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2010, 2025 Sonatype, Inc. and others.
+ * Copyright (c) 2010, 2026 Sonatype, Inc. and others.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -17,11 +17,11 @@ import static org.eclipse.m2e.tests.common.ClasspathHelpers.JRE_CONTAINER;
 import static org.eclipse.m2e.tests.common.ClasspathHelpers.M2E_CONTAINER;
 import static org.eclipse.m2e.tests.common.ClasspathHelpers.assertClasspath;
 import static org.eclipse.m2e.tests.common.ClasspathHelpers.getClasspathAttribute;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
 import java.util.List;
@@ -30,8 +30,8 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IncrementalProjectBuilder;
@@ -54,12 +54,12 @@ import org.eclipse.m2e.jdt.IClasspathManager;
 import org.eclipse.m2e.jdt.internal.BuildPathManager;
 import org.eclipse.m2e.jdt.internal.ClasspathDescriptor;
 import org.eclipse.m2e.jdt.internal.MavenClasspathHelpers;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.ClasspathHelpers;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
-public class JavaClasspathTest extends AbstractMavenProjectTestCase {
+public class JavaClasspathTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testImport() throws Exception {
@@ -98,7 +98,7 @@ public class JavaClasspathTest extends AbstractMavenProjectTestCase {
         container1, //
             "/customclasspath-classpath-containers/src/main/java", //
         "/customclasspath-classpath-containers/src/test/java");
-    Assert
+    Assertions
         .assertNull(getClasspathAttribute(map.get(container1), IClasspathManager.POMDERIVED_ATTRIBUTE));
   }
 
@@ -117,9 +117,9 @@ public class JavaClasspathTest extends AbstractMavenProjectTestCase {
     //check that classpath is still there...
     javaProject = JavaCore.create(project);
     IClasspathEntry[] updatedCp = javaProject.getRawClasspath();
-    assertEquals("classpath changed on update", originalCp.length, updatedCp.length);
+    assertEquals(originalCp.length, updatedCp.length, "classpath changed on update");
     for(int i = 0; i < originalCp.length; i++ ) {
-      assertEquals("classpath entry changed", originalCp[i], updatedCp[i]);
+      assertEquals(originalCp[i], updatedCp[i], "classpath entry changed");
     }
   }
 
@@ -144,7 +144,7 @@ public class JavaClasspathTest extends AbstractMavenProjectTestCase {
 
     javaProject = JavaCore.create(project);
     IClasspathEntry[] updatedCp = javaProject.getRawClasspath();
-    assertEquals("classpath changed on update", originalCp.length, updatedCp.length);
+    assertEquals(originalCp.length, updatedCp.length, "classpath changed on update");
     IClasspathEntry udpated = assertClasspath(project, M2E_CONTAINER).get(M2E_CONTAINER);
     assertTrue(udpated.isExported());
   }
@@ -259,12 +259,12 @@ public class JavaClasspathTest extends AbstractMavenProjectTestCase {
     //Check Variable classpath entry attributes/accessrules are preserved
     IClasspathEntry javaSource = map.get(srcMain);
 
-    assertEquals("foo value should not change", "bar", getClasspathAttribute(javaSource, "foo").getValue());
-    assertEquals("ignore_option_problems value should not change", "true",
-        getClasspathAttribute(javaSource, "ignore_option_problems").getValue());
-    assertEquals("maven.pomderived value should change", "true",
-        getClasspathAttribute(javaSource, "maven.pomderived").getValue());
-    assertNull("foobar value should have been removed", getClasspathAttribute(javaSource, "foobar"));
+    assertEquals("bar", getClasspathAttribute(javaSource, "foo").getValue(), "foo value should not change");
+    assertEquals("true",
+        getClasspathAttribute(javaSource, "ignore_option_problems").getValue(), "ignore_option_problems value should not change");
+    assertEquals("true",
+        getClasspathAttribute(javaSource, "maven.pomderived").getValue(), "maven.pomderived value should change");
+    assertNull(getClasspathAttribute(javaSource, "foobar"), "foobar value should have been removed");
 
   }
 
@@ -353,7 +353,7 @@ public class JavaClasspathTest extends AbstractMavenProjectTestCase {
 
     IClasspathEntry[] classpathEntries = BuildPathManager.getMaven2ClasspathContainer(JavaCore.create(project))
         .getClasspathEntries();
-    assertEquals("" + Arrays.asList(classpathEntries), 6, classpathEntries.length);
+    assertEquals(6, classpathEntries.length, "" + Arrays.asList(classpathEntries));
     //test dependency
     assertEquals("junit-4.13.2.jar", classpathEntries[0].getPath().lastSegment());
     assertTest(classpathEntries[0]);
@@ -374,7 +374,7 @@ public class JavaClasspathTest extends AbstractMavenProjectTestCase {
 
     IClasspathEntry[] classpathEntries = BuildPathManager.getMaven2ClasspathContainer(javaProject)
         .getClasspathEntries();
-    assertEquals("" + Arrays.asList(classpathEntries), 2, classpathEntries.length);
+    assertEquals(2, classpathEntries.length, "" + Arrays.asList(classpathEntries));
     //project dependency
     assertEquals("jar-dependencies", classpathEntries[0].getPath().lastSegment());
     assertTest(classpathEntries[0]);
@@ -393,7 +393,7 @@ public class JavaClasspathTest extends AbstractMavenProjectTestCase {
 
     IClasspathEntry[] classpathEntries = BuildPathManager.getMaven2ClasspathContainer(javaProject)
         .getClasspathEntries();
-    assertEquals("" + Arrays.asList(classpathEntries), 3, classpathEntries.length);
+    assertEquals(3, classpathEntries.length, "" + Arrays.asList(classpathEntries));
     //runtime dependencies
     assertEquals("commons-beanutils-1.11.0.jar", classpathEntries[0].getPath().lastSegment());
     assertTest(classpathEntries[0]);
@@ -409,7 +409,7 @@ public class JavaClasspathTest extends AbstractMavenProjectTestCase {
 
     IClasspathEntry[] classpathEntries = BuildPathManager.getMaven2ClasspathContainer(javaProject)
         .getClasspathEntries();
-    assertEquals("" + Arrays.asList(classpathEntries), 4, classpathEntries.length);
+    assertEquals(4, classpathEntries.length, "" + Arrays.asList(classpathEntries));
     //project dependency
     assertEquals("runtime-jar-dependencies", classpathEntries[0].getPath().lastSegment());
     assertTest(classpathEntries[0]);
@@ -429,7 +429,7 @@ public class JavaClasspathTest extends AbstractMavenProjectTestCase {
 
     IClasspathEntry[] classpathEntries = BuildPathManager.getMaven2ClasspathContainer(javaProject)
         .getClasspathEntries();
-    assertEquals("" + Arrays.asList(classpathEntries), 2, classpathEntries.length);
+    assertEquals(2, classpathEntries.length, "" + Arrays.asList(classpathEntries));
     //project dependency
     assertEquals("jar-dependencies", classpathEntries[0].getPath().lastSegment());
     assertNotTest(classpathEntries[0]);
@@ -462,7 +462,7 @@ public class JavaClasspathTest extends AbstractMavenProjectTestCase {
 
     IClasspathEntry[] classpathEntries = BuildPathManager.getMaven2ClasspathContainer(javaTestJar)
         .getClasspathEntries();
-    assertEquals("" + Arrays.asList(classpathEntries), 2, classpathEntries.length);
+    assertEquals(2, classpathEntries.length, "" + Arrays.asList(classpathEntries));
     //No test flag on dependencies
     assertEquals("junit-4.13.1.jar", classpathEntries[0].getPath().lastSegment());
     assertNotTest(classpathEntries[0]);
@@ -471,7 +471,7 @@ public class JavaClasspathTest extends AbstractMavenProjectTestCase {
     IJavaProject javaProject = JavaCore.create(project);
     classpathEntries = BuildPathManager.getMaven2ClasspathContainer(javaProject)
         .getClasspathEntries();
-    assertEquals("" + Arrays.asList(classpathEntries), 3, classpathEntries.length);
+    assertEquals(3, classpathEntries.length, "" + Arrays.asList(classpathEntries));
     //project dependency
     assertEquals("test-jar", classpathEntries[0].getPath().lastSegment());
     assertNotTest(classpathEntries[0]);
@@ -488,25 +488,25 @@ public class JavaClasspathTest extends AbstractMavenProjectTestCase {
 
   private void assertTest(IClasspathEntry entry) {
     IClasspathAttribute cpAttr = getClasspathAttribute(entry, IClasspathManager.TEST_ATTRIBUTE);
-    assertNotNull(entry.getPath().lastSegment() + " is missing the test attribute", cpAttr);
-    assertEquals(entry.getPath().lastSegment() + " is missing the test attribute", "true", cpAttr.getValue());
+    assertNotNull(cpAttr, entry.getPath().lastSegment() + " is missing the test attribute");
+    assertEquals("true", cpAttr.getValue(), entry.getPath().lastSegment() + " is missing the test attribute");
   }
 
   private void assertNotTest(IClasspathEntry entry) {
     IClasspathAttribute cpAttr = getClasspathAttribute(entry, IClasspathManager.TEST_ATTRIBUTE);
-    assertNull(entry.getPath().lastSegment() + " should not have the test attribute", cpAttr);
+    assertNull(cpAttr, entry.getPath().lastSegment() + " should not have the test attribute");
   }
 
   private void assertExportsTests(IClasspathEntry entry) {
     IClasspathAttribute cpAttr = getClasspathAttribute(entry, IClasspathManager.WITHOUT_TEST_CODE);
-    assertNull(entry.getPath().lastSegment() + " should not have the without_test_code attribute", cpAttr);
+    assertNull(cpAttr, entry.getPath().lastSegment() + " should not have the without_test_code attribute");
   }
 
   private void assertDoesntExportTests(IClasspathEntry entry) {
     IClasspathAttribute cpAttr = getClasspathAttribute(entry, IClasspathManager.WITHOUT_TEST_CODE);
-    assertNotNull(entry.getPath().lastSegment() + " is missing the without_test_code attribute", cpAttr);
-    assertEquals(entry.getPath().lastSegment() + " is missing the without_test_code attribute", "true",
-        cpAttr.getValue());
+    assertNotNull(cpAttr, entry.getPath().lastSegment() + " is missing the without_test_code attribute");
+    assertEquals("true",
+        cpAttr.getValue(), entry.getPath().lastSegment() + " is missing the without_test_code attribute");
   }
 
   private void updateProjectConfiguration(IProject project) throws CoreException, InterruptedException {

@@ -14,12 +14,12 @@
 package org.eclipse.m2e.tests;
 
 import static org.eclipse.m2e.tests.common.ClasspathHelpers.assertClasspath;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 import java.io.IOException;
@@ -31,10 +31,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.ICommand;
 import org.eclipse.core.resources.IProject;
@@ -77,7 +77,7 @@ import org.eclipse.m2e.core.ui.internal.archetype.MavenArchetype;
 import org.eclipse.m2e.jdt.MavenJdtPlugin;
 import org.eclipse.m2e.jdt.internal.BuildPathManager;
 import org.eclipse.m2e.jdt.internal.MavenClasspathHelpers;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.ClasspathHelpers;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
@@ -85,14 +85,14 @@ import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 /**
  * @author Eugene Kuleshov
  */
-public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
+public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   private ProjectRegistryManager manager;
 
   private boolean initialDownloadSources;
 
   @Override
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
     manager = MavenPluginActivator.getDefault().getMavenProjectManagerImpl();
@@ -101,7 +101,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
   }
 
   @Override
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     ((MavenConfigurationImpl) mavenConfiguration).setDownloadSources(initialDownloadSources);
     manager = null;
@@ -205,7 +205,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
     waitForJobsToComplete();
 
     IClasspathEntry[] project2entries = getMavenContainerEntries(project2);
-    assertEquals(Arrays.asList(project2entries).toString(), 1, project2entries.length);
+    assertEquals(1, project2entries.length, Arrays.asList(project2entries).toString());
     assertEquals(IClasspathEntry.CPE_LIBRARY, project2entries[0].getEntryKind());
     assertEquals("MNGECLIPSE-248parent-1.0.0.jar", project2entries[0].getPath().lastSegment());
   }
@@ -223,7 +223,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
     waitForJobsToComplete();
 
     IClasspathEntry[] classpathEntries = getClasspathEntries(project);
-    assertEquals("" + Arrays.asList(classpathEntries), 3, classpathEntries.length);
+    assertEquals(3, classpathEntries.length, "" + Arrays.asList(classpathEntries));
     assertEquals("junit-4.13.1.jar", classpathEntries[0].getPath().lastSegment());
     assertEquals("jaxb-api-1.5.jar", classpathEntries[2].getPath().lastSegment());
 
@@ -243,7 +243,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
     waitForJobsToComplete();
 
     IClasspathEntry[] classpathEntries = getClasspathEntries(project);
-    assertEquals("" + Arrays.asList(classpathEntries), 5, classpathEntries.length);
+    assertEquals(5, classpathEntries.length, "" + Arrays.asList(classpathEntries));
     assertEquals("junit-4.13.1.jar", classpathEntries[0].getPath().lastSegment());
     assertEquals("jaxb-api-2.0.jar", classpathEntries[2].getPath().lastSegment());
     assertEquals("jsr173_api-1.0.jar", classpathEntries[3].getPath().lastSegment());
@@ -278,7 +278,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
 
   // disabled nested modules tests 
   @Test
-  @Ignore
+  @Disabled
   public void _testProjectImport002_useMavenOutputFolders() throws Exception {
     deleteProject("projectimport-p002");
 
@@ -523,7 +523,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
 
     cp = getClasspathEntries(project);
     assertNullSourceAttachmentPaths(1, cp);
-    assertEquals("" + cp[0], 1, getAttributeCount(cp[0], IClasspathAttribute.JAVADOC_LOCATION_ATTRIBUTE_NAME));
+    assertEquals(1, getAttributeCount(cp[0], IClasspathAttribute.JAVADOC_LOCATION_ATTRIBUTE_NAME), "" + cp[0]);
   }
 
   @Test
@@ -588,8 +588,8 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
 
     assertEquals(1, cp.length);
     assertNotNull(cp[0].getSourceAttachmentPath());
-    assertEquals(cp[0].getSourceAttachmentPath().toString(), "downloadsources-t006-0.0.1-sources.jar",
-        cp[0].getSourceAttachmentPath().lastSegment());
+    assertEquals("downloadsources-t006-0.0.1-sources.jar",
+        cp[0].getSourceAttachmentPath().lastSegment(), cp[0].getSourceAttachmentPath().toString());
   }
 
   @Test
@@ -636,7 +636,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
       // sanity check
       IClasspathEntry[] cp = getClasspathEntries(project);
       assertNullSourceAttachmentPaths(1, cp);
-      assertEquals("" + cp[0], 0, getAttributeCount(cp[0], IClasspathAttribute.JAVADOC_LOCATION_ATTRIBUTE_NAME));
+      assertEquals(0, getAttributeCount(cp[0], IClasspathAttribute.JAVADOC_LOCATION_ATTRIBUTE_NAME), "" + cp[0]);
 
       MavenUpdateRequest request = new MavenUpdateRequest(project, false/*offline*/, false/*updateSnapshots*/);
       //when sources are missing, we expect the javadoc to be downloaded if available.
@@ -645,7 +645,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
       cp = getClasspathEntries(project);
 
       assertNullSourceAttachmentPaths(1, cp);
-      assertEquals("" + cp[0], 1, getAttributeCount(cp[0], IClasspathAttribute.JAVADOC_LOCATION_ATTRIBUTE_NAME));
+      assertEquals(1, getAttributeCount(cp[0], IClasspathAttribute.JAVADOC_LOCATION_ATTRIBUTE_NAME), "" + cp[0]);
     } finally {
       ((MavenConfigurationImpl) mavenConfiguration).setDownloadSources(oldDownloadSources);
       ((MavenConfigurationImpl) mavenConfiguration).setDownloadJavadoc(oldDownloadJavadoc);
@@ -731,8 +731,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
 
     // Afterwards sanity check: For this test-case setup it is mandatory that the main-artifact is last-modified after its sources.
     // Because the setup of this situation is a bit fragile, this afterwards check makes sure the test setup was not pointless.
-    assertTrue("Main artifact not last-modified after sources",
-        mainArtifactSources.lastModified() < mainArtifact.lastModified());
+    assertTrue(mainArtifactSources.lastModified() < mainArtifact.lastModified(), "Main artifact not last-modified after sources");
   }
 
   private BuildPathManager getBuildPathManager() {
@@ -773,7 +772,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
     IJavaProject javaProject = JavaCore.create(project);
 
     IClasspathEntry[] rawClasspath = javaProject.getRawClasspath();
-    assertEquals(Arrays.toString(rawClasspath), 6, rawClasspath.length);
+    assertEquals(6, rawClasspath.length, Arrays.toString(rawClasspath));
     assertEquals("/simple-project/src/main/java", rawClasspath[0].getPath().toString());
     assertEquals("/simple-project/src/main/resources", rawClasspath[1].getPath().toString());
     assertEquals("/simple-project/src/test/java", rawClasspath[2].getPath().toString());
@@ -784,7 +783,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
     assertEquals("org.eclipse.m2e.MAVEN2_CLASSPATH_CONTAINER", rawClasspath[5].getPath().toString());
 
     IClasspathEntry[] entries = getMavenContainerEntries(project);
-    assertEquals(Arrays.toString(entries), 2, entries.length);
+    assertEquals(2, entries.length, Arrays.toString(entries));
     assertEquals(IClasspathEntry.CPE_LIBRARY, entries[0].getEntryKind());
     assertEquals("junit-4.13.1.jar", entries[0].getPath().lastSegment());
 
@@ -1018,8 +1017,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
       fail("Project creation should fail if the POM exists in the target folder");
     } catch(CoreException e) {
       final String msg = IMavenConstants.POM_FILE_NAME + " already exists";
-      assertTrue("Project creation should throw a \"" + msg + "\" exception if the POM exists in the target folder",
-          e.getMessage().indexOf(msg) > 0);
+      assertTrue(e.getMessage().indexOf(msg) > 0, "Project creation should throw a \"" + msg + "\" exception if the POM exists in the target folder");
     }
 
     tmp.delete();
@@ -1258,7 +1256,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
   }
 
   @Test
-  @Ignore("See https://github.com/eclipse-m2e/m2e-core/issues/1362")
+  @Disabled("See https://github.com/eclipse-m2e/m2e-core/issues/1362")
   public void test431080_flatDirectoryLayout() throws Exception {
     IProject project = importProject("projects/431080_flatDirectoryLayout/pom.xml");
     waitForJobsToComplete();
@@ -1298,7 +1296,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectTestCase {
     IProject project = createSimpleProject("simple-project", null);
 
     IClasspathEntry[] entries = getMavenContainerEntries(project);
-    assertEquals(Arrays.toString(entries), 2, entries.length);
+    assertEquals(2, entries.length, Arrays.toString(entries));
     assertEquals(IClasspathEntry.CPE_LIBRARY, entries[0].getEntryKind());
     assertEquals("junit-4.13.1.jar", entries[0].getPath().lastSegment());
     assertNull(MavenClasspathHelpers.getAttribute(entries[0], IClasspathAttribute.SOURCE_ATTACHMENT_ENCODING));

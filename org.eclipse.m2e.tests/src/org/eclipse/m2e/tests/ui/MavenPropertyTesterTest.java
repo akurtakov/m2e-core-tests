@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2012 Red Hat, Inc.
+ * Copyright (c) 2012, 2026 Red Hat, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,22 +13,22 @@
 
 package org.eclipse.m2e.tests.ui;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IFolder;
 import org.eclipse.core.resources.IProject;
 
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.core.ui.internal.actions.MavenPropertyTester;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 
 
 @RequireMavenExecutionContext
-public class MavenPropertyTesterTest extends AbstractMavenProjectTestCase {
+public class MavenPropertyTesterTest extends AbstractMavenProjectJupiterTestCase {
 
   private static final String IS_BUILD_DIRECTORY = "isBuildDirectory"; //$NON-NLS-1$
 
@@ -49,19 +49,15 @@ public class MavenPropertyTesterTest extends AbstractMavenProjectTestCase {
     targetDir = p1.getFolder("target");
     buildDir = p1.getFolder("build");
 
-    assertTrue(targetDir + " should be identified as build dir",
-        propertyTester.test(targetDir, IS_BUILD_DIRECTORY, null, null));
-    assertFalse(buildDir + " should not be identified as build dir",
-        propertyTester.test(buildDir, IS_BUILD_DIRECTORY, null, null));
+    assertTrue(propertyTester.test(targetDir, IS_BUILD_DIRECTORY, null, null), targetDir + " should be identified as build dir");
+    assertFalse(propertyTester.test(buildDir, IS_BUILD_DIRECTORY, null, null), buildDir + " should not be identified as build dir");
 
     //Check for custom build directory
     targetDir = p2.getFolder("target");
     buildDir = p2.getFolder("build");
 
-    assertTrue(buildDir + " should be identified as build dir",
-        propertyTester.test(buildDir, IS_BUILD_DIRECTORY, null, null));
-    assertFalse(targetDir + " should not be identified as build dir",
-        propertyTester.test(targetDir, IS_BUILD_DIRECTORY, null, null));
+    assertTrue(propertyTester.test(buildDir, IS_BUILD_DIRECTORY, null, null), buildDir + " should be identified as build dir");
+    assertFalse(propertyTester.test(targetDir, IS_BUILD_DIRECTORY, null, null), targetDir + " should not be identified as build dir");
 
   }
 

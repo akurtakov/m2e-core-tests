@@ -14,12 +14,12 @@
 package org.eclipse.m2e.tests.ui.editing;
 
 import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.findChild;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.w3c.dom.Element;
 
@@ -37,7 +37,7 @@ public class PomHelperTest {
 
   private IDOMModel tempModel;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     tempModel = (IDOMModel) StructuredModelManager.getModelManager().createUnManagedStructuredModelFor(
         "org.eclipse.m2e.core.pomFile");
@@ -128,21 +128,21 @@ public class PomHelperTest {
   }
 
   static void assertDependencyChild(String msg, String groupId, String artifactId, String version, Element dep) {
-    assertEquals(msg + ": element name", "dependency", dep.getLocalName());
+    assertEquals("dependency", dep.getLocalName(), msg + ": element name");
     if(groupId != null) {
-      assertEquals(msg + ":groupId", groupId, PomEdits.getTextValue(findChild(dep, "groupId")));
+      assertEquals(groupId, PomEdits.getTextValue(findChild(dep, "groupId")), msg + ":groupId");
     } else {
-      assertNull(msg + ":groupId", findChild(dep, "groupId"));
+      assertNull(findChild(dep, "groupId"), msg + ":groupId");
     }
     if(artifactId != null) {
-      assertEquals(msg + ":artifactId", artifactId, PomEdits.getTextValue(findChild(dep, "artifactId")));
+      assertEquals(artifactId, PomEdits.getTextValue(findChild(dep, "artifactId")), msg + ":artifactId");
     } else {
-      assertNull(msg + ":artifactId", findChild(dep, "artifactId"));
+      assertNull(findChild(dep, "artifactId"), msg + ":artifactId");
     }
     if(version != null) {
-      assertEquals(msg + ":version", version, PomEdits.getTextValue(findChild(dep, "version")));
+      assertEquals(version, PomEdits.getTextValue(findChild(dep, "version")), msg + ":version");
     } else {
-      assertNull(msg + ":version", findChild(dep, "version"));
+      assertNull(findChild(dep, "version"), msg + ":version");
     }
   }
 

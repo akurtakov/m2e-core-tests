@@ -1,5 +1,5 @@
 /*************************************************************************************
- * Copyright (c) 2011-2014 Red Hat, Inc. and others.
+ * Copyright (c) 2011-2026 Red Hat, Inc. and others.
  * All rights reserved. This program and the accompanying materials 
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,19 +13,19 @@
 
 package org.eclipse.m2e.tests.profiles;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 
@@ -44,12 +44,12 @@ public class MavenProfileManagerTest extends AbstractMavenProfileTest {
     String pomPath = "projects/profiles/embedded-profiles/pom.xml";
     IProject project = importProject(pomPath);
     waitForJobsToComplete();
-    assertNotNull(pomPath + " could not be imported", project);
+    assertNotNull(project, pomPath + " could not be imported");
 
     IMavenProjectFacade facade = getFacade(project);
     List<ProfileData> profiles = profileManager.getProfileDatas(facade, monitor);
     assertEquals(3, facade.getMavenProject(monitor).getActiveProfiles().size());
-    assertEquals(profiles.toString(), 5, profiles.size());
+    assertEquals(5, profiles.size(), profiles.toString());
 
     //Check default profile status when no user profile is selected
     for(ProfileData p : profiles) {
@@ -118,13 +118,13 @@ public class MavenProfileManagerTest extends AbstractMavenProfileTest {
     String pomPath = "projects/profiles/disabled-profiles/pom.xml";
     IProject project = importProject(pomPath);
     waitForJobsToComplete();
-    assertNotNull(pomPath + " could not be imported", project);
+    assertNotNull(project, pomPath + " could not be imported");
 
     IMavenProjectFacade facade = getFacade(project);
 
     List<ProfileData> profiles = profileManager.getProfileDatas(facade, monitor);
 
-    assertEquals(profiles.toString(), 4, profiles.size());
+    assertEquals(4, profiles.size(), profiles.toString());
     for(ProfileData p : profiles) {
       assertNotEquals(ProfileState.Disabled, p.getActivationState());
     }
@@ -142,9 +142,9 @@ public class MavenProfileManagerTest extends AbstractMavenProfileTest {
     for(ProfileData p : profiles) {
       String pid = p.getId();
       if("inactive-settings-profile".equals(pid) || "active-settings-profile".equals(pid)) {
-        assertEquals(p.toString(), ProfileState.Active, p.getActivationState());
+        assertEquals(ProfileState.Active, p.getActivationState(), p.toString());
       } else {
-        assertEquals(p.toString(), ProfileState.Disabled, p.getActivationState());
+        assertEquals(ProfileState.Disabled, p.getActivationState(), p.toString());
       }
       assertTrue(p.isUserSelected());
     }
@@ -155,11 +155,11 @@ public class MavenProfileManagerTest extends AbstractMavenProfileTest {
     String pomPath = "projects/profiles/profiles-from-parent/pom.xml";
     IProject project = importProject(pomPath);
     waitForJobsToComplete();
-    assertNotNull(pomPath + " could not be imported", project);
+    assertNotNull(project, pomPath + " could not be imported");
 
     IMavenProjectFacade facade = getFacade(project);
     List<ProfileData> profiles = profileManager.getProfileDatas(facade, monitor);
-    assertEquals(profiles.toString(), 5, profiles.size());
+    assertEquals(5, profiles.size(), profiles.toString());
     for(ProfileData p : profiles) {
       String pid = p.getId();
       if("other-parent-profile".equals(pid)) {
@@ -207,12 +207,12 @@ public class MavenProfileManagerTest extends AbstractMavenProfileTest {
     IProject[] projects = importProjects(projectsRoot, new String[] {"pom.xml", "com.mygroup.test.bug.itest/pom.xml"},
         new ResolverConfiguration());
     waitForJobsToComplete();
-    assertNotNull(projectsRoot + " could not be imported", projects);
+    assertNotNull(projects, projectsRoot + " could not be imported");
     assertEquals(2, projects.length);
 
     IMavenProjectFacade facade = getFacade(projects[1]);
     List<ProfileData> profiles = profileManager.getProfileDatas(facade, monitor);
-    assertEquals(profiles.toString(), 7 /*from projects*/+ 3 /*from settings*/, profiles.size());
+    assertEquals(7 /*from projects*/+ 3 /*from settings*/, profiles.size(), profiles.toString());
     for(ProfileData p : profiles) {
       String pid = p.getId();
 
@@ -222,12 +222,12 @@ public class MavenProfileManagerTest extends AbstractMavenProfileTest {
         case "whenIsIntegrationTestsProjectInParentWithPropertyNegation":
         case "whenIsIntegrationTestsProjectInChildPOM":
         case "whenIsIntegrationTestsProjectInChildWithPropertyNegation":
-          assertTrue(p.getId() + " should be activated automatically", p.isAutoActive());
+          assertTrue(p.isAutoActive(), p.getId() + " should be activated automatically");
           assertEquals(ProfileState.Active, p.getActivationState());
           break;
         case "whenIsIntegrationTestsProjectInParentWithoutProperty":
         case "whenIsIntegrationTestsProjectInChildWithoutProperty":
-          assertFalse(p.getId() + " should not be activated automatically", p.isAutoActive());
+          assertFalse(p.isAutoActive(), p.getId() + " should not be activated automatically");
           assertEquals(ProfileState.Inactive, p.getActivationState());
           break;
         default:

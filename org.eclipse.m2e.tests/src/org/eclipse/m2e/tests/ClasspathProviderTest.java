@@ -13,9 +13,9 @@
 
 package org.eclipse.m2e.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -25,8 +25,8 @@ import java.io.OutputStreamWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IncrementalProjectBuilder;
@@ -51,16 +51,16 @@ import org.eclipse.m2e.core.project.IProjectConfigurationManager;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.jdt.internal.launch.MavenRuntimeClasspathProvider;
 import org.eclipse.m2e.jdt.internal.launch.MavenSourcePathProvider;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
 @RequireMavenExecutionContext
-public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
+public class ClasspathProviderTest extends AbstractMavenProjectJupiterTestCase {
 
   @Override
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
   }
@@ -82,12 +82,12 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     MavenRuntimeClasspathProvider classpathProvider = new MavenRuntimeClasspathProvider();
     IRuntimeClasspathEntry[] unresolvedClasspath = classpathProvider.computeUnresolvedClasspath(configuration);
 
-    assertEquals(Arrays.asList(unresolvedClasspath).toString(), 3, unresolvedClasspath.length);
+    assertEquals(3, unresolvedClasspath.length, Arrays.asList(unresolvedClasspath).toString());
 
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 4, userClasspath.length);
+    assertEquals(4, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/cptest/target/classes"), userClasspath[0].getPath());
     assertEquals("testlib-2.0.jar", userClasspath[1].getPath().lastSegment());
     assertEquals("commons-logging-1.0.2.jar", userClasspath[2].getPath().lastSegment());
@@ -108,12 +108,12 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
 
     MavenRuntimeClasspathProvider classpathProvider = new MavenRuntimeClasspathProvider();
     IRuntimeClasspathEntry[] unresolvedClasspath = classpathProvider.computeUnresolvedClasspath(configuration);
-    assertEquals(Arrays.asList(unresolvedClasspath).toString(), 3, unresolvedClasspath.length);
+    assertEquals(3, unresolvedClasspath.length, Arrays.asList(unresolvedClasspath).toString());
 
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 2, userClasspath.length);
+    assertEquals(2, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/515398/target/test-classes"), userClasspath[0].getPath());
     assertEquals(IPath.fromOSString("/515398/target/classes"), userClasspath[1].getPath());
   }
@@ -132,13 +132,13 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     MavenSourcePathProvider classpathProvider = new MavenSourcePathProvider();
     IRuntimeClasspathEntry[] unresolvedClasspath = classpathProvider.computeUnresolvedClasspath(configuration);
 
-    assertEquals(Arrays.asList(unresolvedClasspath).toString(), 3, unresolvedClasspath.length);
+    assertEquals(3, unresolvedClasspath.length, Arrays.asList(unresolvedClasspath).toString());
 
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
     // source path contains project entries
-    assertEquals(Arrays.asList(userClasspath).toString(), 4, userClasspath.length);
+    assertEquals(4, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/cptest"), userClasspath[0].getPath());
     assertEquals(IRuntimeClasspathEntry.PROJECT, userClasspath[0].getType());
     assertEquals("testlib-2.0.jar", userClasspath[1].getPath().lastSegment());
@@ -190,7 +190,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 1, userClasspath.length);
+    assertEquals(1, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/runtimeclasspath-nofilterresources/target/classes"), userClasspath[0].getPath());
   }
 
@@ -207,7 +207,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 0, userClasspath.length);
+    assertEquals(0, userClasspath.length, Arrays.asList(userClasspath).toString());
   }
 
   @Test
@@ -225,7 +225,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 4, userClasspath.length);
+    assertEquals(4, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/runtimeclasspath-junit/target/test-classes"), userClasspath[0].getPath());
     assertEquals(IPath.fromOSString("/runtimeclasspath-junit/target/classes"), userClasspath[1].getPath());
     assertEquals("junit-4.13.1.jar", userClasspath[2].getPath().lastSegment());
@@ -248,7 +248,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
 //    IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
 //    IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 //    
-//    assertEquals(Arrays.asList(userClasspath).toString(), 4, userClasspath.length);
+//    assertEquals(4, userClasspath.length, Arrays.asList(userClasspath).toString());
 //    assertEquals(IPath.fromOSString("/runtimeclasspath-testng/target/test-classes"), userClasspath[0].getPath());
 //    assertEquals(IPath.fromOSString("/runtimeclasspath-testng/target/classes"), userClasspath[1].getPath());
 //    assertEquals("testng-5.8-jdk15.jar", userClasspath[2].getPath().lastSegment());
@@ -267,7 +267,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 3, userClasspath.length);
+    assertEquals(3, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/runtimeclasspath-providedscope/target/classes"), userClasspath[0].getPath());
     assertEquals("junit-4.13.1.jar", userClasspath[1].getPath().lastSegment());
     assertEquals("hamcrest-core-1.3.jar", userClasspath[2].getPath().lastSegment());
@@ -286,7 +286,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 4, userClasspath.length);
+    assertEquals(4, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/runtimeclasspath-providedscope/target/test-classes"), userClasspath[0].getPath());
     assertEquals(IPath.fromOSString("/runtimeclasspath-providedscope/target/classes"), userClasspath[1].getPath());
     assertEquals("junit-4.13.1.jar", userClasspath[2].getPath().lastSegment());
@@ -306,7 +306,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 4, userClasspath.length);
+    assertEquals(4, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/runtimeclasspath-providedscope/target/test-classes"), userClasspath[0].getPath());
     assertEquals(IPath.fromOSString("/runtimeclasspath-providedscope/target/classes"), userClasspath[1].getPath());
     assertEquals("junit-4.13.1.jar", userClasspath[2].getPath().lastSegment());
@@ -348,7 +348,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 2, userClasspath.length);
+    assertEquals(2, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/runtimeclasspath-systemscope/target/classes"), userClasspath[0].getPath());
     assertEquals("plexus-utils-1.1.jar", userClasspath[1].getPath().lastSegment());
   }
@@ -367,7 +367,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
     // the project of the launch configuration is one of its custom entries
-    assertEquals(Arrays.asList(userClasspath).toString(), 2, userClasspath.length);
+    assertEquals(2, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals("custom.jar", userClasspath[0].getPath().lastSegment());
     assertEquals(IPath.fromOSString("/runtimeclasspath-customentries/target/classes"), userClasspath[1].getPath());
   }
@@ -387,7 +387,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
     // the project of the launch configuration is one of its custom entries, the Java project resolves to its output folder
-    assertEquals(Arrays.asList(userClasspath).toString(), 2, userClasspath.length);
+    assertEquals(2, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/runtimeclasspath-customentries/target/classes"), userClasspath[0].getPath());
     assertEquals(javaproject.getFullPath().append("target/classes"), userClasspath[1].getPath());
   }
@@ -408,7 +408,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 3, userClasspath.length);
+    assertEquals(3, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/runtimeclasspath-custombuildpath/target/classes"), userClasspath[0].getPath());
     // the Java project resolves to its output folder
     assertEquals(javaproject.getFullPath().append("target/classes"), userClasspath[1].getPath());
@@ -431,7 +431,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 3, userClasspath.length);
+    assertEquals(3, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/runtimeclasspath-testscope02/target/test-classes"), userClasspath[0].getPath());
     assertEquals(IPath.fromOSString("/runtimeclasspath-testscope02/target/classes"), userClasspath[1].getPath());
     assertEquals(IPath.fromOSString("/runtimeclasspath-testscope01/target/classes"), userClasspath[2].getPath());
@@ -453,7 +453,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 3, userClasspath.length);
+    assertEquals(3, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/runtimeclasspath-testscope03/target/test-classes"), userClasspath[0].getPath());
     assertEquals(IPath.fromOSString("/runtimeclasspath-testscope03/target/classes"), userClasspath[1].getPath());
     assertEquals(IPath.fromOSString("/runtimeclasspath-testscope01/target/test-classes"), userClasspath[2].getPath());
@@ -475,7 +475,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 4, userClasspath.length);
+    assertEquals(4, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/runtimeclasspath-testscope04/target/test-classes"), userClasspath[0].getPath());
     assertEquals(IPath.fromOSString("/runtimeclasspath-testscope04/target/classes"), userClasspath[1].getPath());
     assertEquals(IPath.fromOSString("/runtimeclasspath-testscope01/target/classes"), userClasspath[2].getPath());
@@ -498,7 +498,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
     IRuntimeClasspathEntry[] resolvedClasspath = classpathProvider.resolveClasspath(unresolvedClasspath, configuration);
     IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-    assertEquals(Arrays.asList(userClasspath).toString(), 4, userClasspath.length);
+    assertEquals(4, userClasspath.length, Arrays.asList(userClasspath).toString());
     assertEquals(IPath.fromOSString("/runtimeclasspath-testscope05/target/test-classes"), userClasspath[0].getPath());
     assertEquals(IPath.fromOSString("/runtimeclasspath-testscope05/target/classes"), userClasspath[1].getPath());
     assertEquals(IPath.fromOSString("/runtimeclasspath-testscope01/target/classes"), userClasspath[2].getPath());
@@ -562,7 +562,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
           configuration);
       IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-      assertEquals("Invalid runtime classpath :" + Arrays.asList(userClasspath).toString(), 3, userClasspath.length);
+      assertEquals(3, userClasspath.length, "Invalid runtime classpath :" + Arrays.asList(userClasspath).toString());
       assertEquals(IPath.fromOSString("/runtimeclasspath-testscope06/target/classes"), userClasspath[0].getPath());
       assertEquals(IPath.fromOSString("/runtimeclasspath-testscope01/src/main/java"), userClasspath[1].getPath());
       assertEquals(IPath.fromOSString("/runtimeclasspath-testscope01/src/main/resources"), userClasspath[2].getPath());
@@ -576,7 +576,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
           configuration);
       IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-      assertEquals("Invalid test classpath :" + Arrays.asList(userClasspath).toString(), 4, userClasspath.length);
+      assertEquals(4, userClasspath.length, "Invalid test classpath :" + Arrays.asList(userClasspath).toString());
       assertEquals(IPath.fromOSString("/runtimeclasspath-testscope06/target/test-classes"), userClasspath[0].getPath());
       assertEquals(IPath.fromOSString("/runtimeclasspath-testscope06/target/classes"), userClasspath[1].getPath());
       assertEquals(IPath.fromOSString("/runtimeclasspath-testscope01/src/test/java"), userClasspath[2].getPath());
@@ -602,7 +602,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
           configuration);
       IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-      assertEquals("Invalid runtime classpath :" + Arrays.asList(userClasspath).toString(), 1, userClasspath.length);
+      assertEquals(1, userClasspath.length, "Invalid runtime classpath :" + Arrays.asList(userClasspath).toString());
       assertEquals(IPath.fromOSString("/runtimeclasspath-testscope07/target/classes"), userClasspath[0].getPath());
     }
 
@@ -614,7 +614,7 @@ public class ClasspathProviderTest extends AbstractMavenProjectTestCase {
           configuration);
       IRuntimeClasspathEntry[] userClasspath = getUserClasspathEntries(resolvedClasspath);
 
-      assertEquals("Invalid test classpath :" + Arrays.asList(userClasspath).toString(), 2, userClasspath.length);
+      assertEquals(2, userClasspath.length, "Invalid test classpath :" + Arrays.asList(userClasspath).toString());
       assertEquals(IPath.fromOSString("/runtimeclasspath-testscope07/target/test-classes"), userClasspath[0].getPath());
       assertEquals(IPath.fromOSString("/runtimeclasspath-testscope07/target/classes"), userClasspath[1].getPath());
     }

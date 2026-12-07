@@ -4,8 +4,8 @@ package org.eclipse.m2e.tests.discovery;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Collections;
 
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.equinox.internal.p2.discovery.Catalog;
@@ -30,7 +30,7 @@ public abstract class AbstractDiscoveryTest implements IShellProvider {
 
   private Shell shell;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     catalog = new Catalog();
     catalog.setEnvironment(DiscoveryCore.createEnvironment());
@@ -53,7 +53,7 @@ public abstract class AbstractDiscoveryTest implements IShellProvider {
     shell = new Shell(Workbench.getInstance().getDisplay());
   }
 
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     shell.dispose();
     shell = null;
