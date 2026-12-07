@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011 Sonatype, Inc.
+ * Copyright (c) 2011, 2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,11 +13,11 @@
 
 package org.eclipse.m2e.tests.ui.editing;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.wst.sse.core.StructuredModelManager;
 import org.eclipse.wst.sse.core.internal.provisional.text.IStructuredDocument;
@@ -40,7 +40,7 @@ public class AddExclusionOperationTest extends AbstractOperationTest {
 
   private ArtifactKey e;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     tempModel = (IDOMModel) StructuredModelManager.getModelManager().createUnManagedStructuredModelFor(
         "org.eclipse.m2e.core.pomFile");
@@ -59,8 +59,8 @@ public class AddExclusionOperationTest extends AbstractOperationTest {
     document.setText(StructuredModelManager.getModelManager(), //
         "<project></project>");
     PomEdits.performOnDOMDocument(new OperationTuple(tempModel, new AddExclusionOperation(d, e)));
-    assertEquals("Expected no dependency: " + d.toString() + "\n" + document.getText(), 0,
-        dependencyCount(tempModel, d));
+    assertEquals(0,
+        dependencyCount(tempModel, d), "Expected no dependency: " + d.toString() + "\n" + document.getText());
   }
 
   @Test
@@ -69,8 +69,8 @@ public class AddExclusionOperationTest extends AbstractOperationTest {
         "<project><dependencies>" + //
             "</dependencies></project>");
     PomEdits.performOnDOMDocument(new OperationTuple(tempModel, new AddExclusionOperation(d, e)));
-    assertEquals("Expected no dependency: " + d.toString() + "\n" + document.getText(), 0,
-        dependencyCount(tempModel, d));
+    assertEquals(0,
+        dependencyCount(tempModel, d), "Expected no dependency: " + d.toString() + "\n" + document.getText());
   }
 
   @Test
@@ -81,9 +81,9 @@ public class AddExclusionOperationTest extends AbstractOperationTest {
             "<dependency><groupId>AAAB</groupId><artifactId>BBB</artifactId><version>1.0</version></dependency>" + //
             "</dependencies></project>");
     PomEdits.performOnDOMDocument(new OperationTuple(tempModel, new AddExclusionOperation(d, e)));
-    assertEquals("Expected no dependency: " + d.toString() + "\n" + document.getText(), 0,
-        dependencyCount(tempModel, d));
-    assertEquals("Dependency Count: \n" + document.getText(), 2, getDependencyCount(tempModel));
+    assertEquals(0,
+        dependencyCount(tempModel, d), "Expected no dependency: " + d.toString() + "\n" + document.getText());
+    assertEquals(2, getDependencyCount(tempModel), "Dependency Count: \n" + document.getText());
   }
 
   @Test
@@ -95,11 +95,11 @@ public class AddExclusionOperationTest extends AbstractOperationTest {
             "<dependency><groupId>AAA</groupId><artifactId>BBBB</artifactId><version>1.0</version></dependency>" + //
             "</dependencies></project>");
     PomEdits.performOnDOMDocument(new OperationTuple(tempModel, new AddExclusionOperation(d, e)));
-    assertEquals("Expected no dependency: " + d.toString() + "\n" + document.getText(), 1,
-        dependencyCount(tempModel, d));
-    assertTrue("Has exclusion " + e.toString() + "\n" + document.getText(), hasExclusion(tempModel, d, e));
-    assertEquals("Exclusions", 1, getExclusionCount(tempModel, d));
-    assertEquals("Dependency Count: \n" + document.getText(), 3, getDependencyCount(tempModel));
+    assertEquals(1,
+        dependencyCount(tempModel, d), "Expected no dependency: " + d.toString() + "\n" + document.getText());
+    assertTrue(hasExclusion(tempModel, d, e), "Has exclusion " + e.toString() + "\n" + document.getText());
+    assertEquals(1, getExclusionCount(tempModel, d), "Exclusions");
+    assertEquals(3, getDependencyCount(tempModel), "Dependency Count: \n" + document.getText());
   }
 
   @Test
@@ -119,11 +119,11 @@ public class AddExclusionOperationTest extends AbstractOperationTest {
                 + //
                 "</dependencies></project>");
     PomEdits.performOnDOMDocument(new OperationTuple(tempModel, new AddExclusionOperation(d, e)));
-    assertEquals("Expected no dependency: " + d.toString() + "\n" + document.getText(), 1,
-        dependencyCount(tempModel, d));
-    assertTrue("Has exclusion " + e.toString() + "\n" + document.getText(), hasExclusion(tempModel, d, e));
-    assertEquals("Exclusions", 1, getExclusionCount(tempModel, d));
-    assertEquals("Dependency Count: \n" + document.getText(), 3, getDependencyCount(tempModel));
+    assertEquals(1,
+        dependencyCount(tempModel, d), "Expected no dependency: " + d.toString() + "\n" + document.getText());
+    assertTrue(hasExclusion(tempModel, d, e), "Has exclusion " + e.toString() + "\n" + document.getText());
+    assertEquals(1, getExclusionCount(tempModel, d), "Exclusions");
+    assertEquals(3, getDependencyCount(tempModel), "Dependency Count: \n" + document.getText());
   }
 
   @Test
@@ -143,14 +143,13 @@ public class AddExclusionOperationTest extends AbstractOperationTest {
                 + //
                 "</dependencies></project>");
     PomEdits.performOnDOMDocument(new OperationTuple(tempModel, new AddExclusionOperation(d, e)));
-    assertEquals("Expected no dependency: " + d.toString() + "\n" + document.getText(), 1,
-        dependencyCount(tempModel, d));
-    assertTrue("Has exclusion " + e.toString() + "\n" + document.getText(), hasExclusion(tempModel, d, e));
+    assertEquals(1,
+        dependencyCount(tempModel, d), "Expected no dependency: " + d.toString() + "\n" + document.getText());
+    assertTrue(hasExclusion(tempModel, d, e), "Has exclusion " + e.toString() + "\n" + document.getText());
 
     ArtifactKey key = new ArtifactKey("g", "b", "1.0", null);
-    assertTrue("Existing Exclusion Present " + key.toString() + "\n" + document.getText(),
-        hasExclusion(tempModel, d, key));
-    assertEquals("Exclusions", 2, getExclusionCount(tempModel, d));
-    assertEquals("Dependency Count: \n" + document.getText(), 3, getDependencyCount(tempModel));
+    assertTrue(hasExclusion(tempModel, d, key), "Existing Exclusion Present " + key.toString() + "\n" + document.getText());
+    assertEquals(2, getExclusionCount(tempModel, d), "Exclusions");
+    assertEquals(3, getDependencyCount(tempModel), "Dependency Count: \n" + document.getText());
   }
 }

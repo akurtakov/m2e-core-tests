@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008-2010 Sonatype, Inc.
+ * Copyright (c) 2008-2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,11 +13,11 @@
 
 package org.eclipse.m2e.tests.configurators;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.File;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.runtime.IPath;
@@ -25,7 +25,7 @@ import org.eclipse.jdt.core.IJavaProject;
 import org.eclipse.jdt.core.JavaCore;
 
 import org.eclipse.m2e.core.MavenPlugin;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
@@ -33,7 +33,7 @@ import org.eclipse.m2e.tests.common.WorkspaceHelpers;
  * Tests of settings file encoding for Maven project resource folders based on encoding configuration of
  * maven-resources-plugin.
  */
-public class ResourcesEncodingConfiguratorTest extends AbstractMavenProjectTestCase {
+public class ResourcesEncodingConfiguratorTest extends AbstractMavenProjectJupiterTestCase {
   @Test
   public void test001_shouldConfigureEncodingForBasicProject() throws Exception {
     IProject project = importProject("projects/resourcesEncoding/p001/pom.xml");
@@ -42,10 +42,10 @@ public class ResourcesEncodingConfiguratorTest extends AbstractMavenProjectTestC
 
     String mainResourceEncoding = javaProject.getProject().getFolder(IPath.fromOSString("src/main/resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "ISO-8859-1", mainResourceEncoding);
+    assertEquals("ISO-8859-1", mainResourceEncoding, "Encoding configured for plugin not set on folder");
     String testResourceEncoding = javaProject.getProject().getFolder(IPath.fromOSString("src/test/resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "ISO-8859-1", testResourceEncoding);
+    assertEquals("ISO-8859-1", testResourceEncoding, "Encoding configured for plugin not set on folder");
 
     copyContent(project, new File("projects/resourcesEncoding/p001/pom2.xml"), "pom.xml");
 
@@ -53,10 +53,10 @@ public class ResourcesEncodingConfiguratorTest extends AbstractMavenProjectTestC
 
     String mainResourceEncodingChanged = javaProject.getProject().getFolder(IPath.fromOSString("src/main/resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "UTF-16", mainResourceEncodingChanged);
+    assertEquals("UTF-16", mainResourceEncodingChanged, "Encoding configured for plugin not set on folder");
     String testResourceEncodingChanged = javaProject.getProject().getFolder(IPath.fromOSString("src/test/resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "UTF-16", testResourceEncodingChanged);
+    assertEquals("UTF-16", testResourceEncodingChanged, "Encoding configured for plugin not set on folder");
   }
 
   @Test
@@ -67,15 +67,15 @@ public class ResourcesEncodingConfiguratorTest extends AbstractMavenProjectTestC
 
     String mainResource1Encoding = javaProject.getProject().getFolder(IPath.fromOSString("src/main/resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "ISO-8859-1", mainResource1Encoding);
+    assertEquals("ISO-8859-1", mainResource1Encoding, "Encoding configured for plugin not set on folder");
     String mainResource2Encoding = javaProject.getProject().getFolder(IPath.fromOSString("extra-resources")).getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "ISO-8859-1", mainResource2Encoding);
+    assertEquals("ISO-8859-1", mainResource2Encoding, "Encoding configured for plugin not set on folder");
     String testResource1Encoding = javaProject.getProject().getFolder(IPath.fromOSString("src/test/resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "ISO-8859-1", testResource1Encoding);
+    assertEquals("ISO-8859-1", testResource1Encoding, "Encoding configured for plugin not set on folder");
     String testResource2Encoding = javaProject.getProject().getFolder(IPath.fromOSString("extra-test-resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "ISO-8859-1", testResource2Encoding);
+    assertEquals("ISO-8859-1", testResource2Encoding, "Encoding configured for plugin not set on folder");
 
     copyContent(project, new File("projects/resourcesEncoding/p002/pom2.xml"), "pom.xml");
 
@@ -83,16 +83,16 @@ public class ResourcesEncodingConfiguratorTest extends AbstractMavenProjectTestC
 
     String mainResource1EncodingChanged = javaProject.getProject().getFolder(IPath.fromOSString("src/main/resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "UTF-16", mainResource1EncodingChanged);
+    assertEquals("UTF-16", mainResource1EncodingChanged, "Encoding configured for plugin not set on folder");
     String mainResource2EncodingChanged = javaProject.getProject().getFolder(IPath.fromOSString("extra-resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "UTF-16", mainResource2EncodingChanged);
+    assertEquals("UTF-16", mainResource2EncodingChanged, "Encoding configured for plugin not set on folder");
     String testResource1EncodingChanged = javaProject.getProject().getFolder(IPath.fromOSString("src/test/resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "UTF-16", testResource1EncodingChanged);
+    assertEquals("UTF-16", testResource1EncodingChanged, "Encoding configured for plugin not set on folder");
     String testResource2EncodingChanged = javaProject.getProject().getFolder(IPath.fromOSString("extra-test-resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "UTF-16", testResource2EncodingChanged);
+    assertEquals("UTF-16", testResource2EncodingChanged, "Encoding configured for plugin not set on folder");
   }
 
   @Test
@@ -112,10 +112,10 @@ public class ResourcesEncodingConfiguratorTest extends AbstractMavenProjectTestC
 
     String mainResourceEncodingChanged = javaProject.getProject().getFolder(IPath.fromOSString("src/main/resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "ISO-8859-1", mainResourceEncodingChanged);
+    assertEquals("ISO-8859-1", mainResourceEncodingChanged, "Encoding configured for plugin not set on folder");
     String testResourceEncodingChanged = javaProject.getProject().getFolder(IPath.fromOSString("src/test/resources"))
         .getDefaultCharset();
-    assertEquals("Encoding configured for plugin not set on folder", "UTF-16", testResourceEncodingChanged);
+    assertEquals("UTF-16", testResourceEncodingChanged, "Encoding configured for plugin not set on folder");
 
     copyContent(project, new File("projects/resourcesEncoding/p003/pom.xml"), "pom.xml");
 
@@ -123,11 +123,11 @@ public class ResourcesEncodingConfiguratorTest extends AbstractMavenProjectTestC
 
     String mainResourceEncodingReverted = javaProject.getProject().getFolder(IPath.fromOSString("src/main/resources"))
         .getDefaultCharset();
-    assertEquals("Folder encoding not reverted to container defined", containerMainResourceEncoding,
-        mainResourceEncodingReverted);
+    assertEquals(containerMainResourceEncoding,
+        mainResourceEncodingReverted, "Folder encoding not reverted to container defined");
     String testResourceEncodingReverted = javaProject.getProject().getFolder(IPath.fromOSString("src/test/resources"))
         .getDefaultCharset();
-    assertEquals("Folder encoding not reverted to container defined", containerTestResourceEncoding,
-        testResourceEncodingReverted);
+    assertEquals(containerTestResourceEncoding,
+        testResourceEncodingReverted, "Folder encoding not reverted to container defined");
   }
 }

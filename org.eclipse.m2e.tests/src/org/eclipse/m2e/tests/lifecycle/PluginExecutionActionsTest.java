@@ -1,14 +1,14 @@
 
 package org.eclipse.m2e.tests.lifecycle;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.Map;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 
@@ -19,18 +19,18 @@ import org.eclipse.m2e.core.project.configurator.AbstractProjectConfigurator;
 import org.eclipse.m2e.core.project.configurator.ILifecycleMapping;
 import org.eclipse.m2e.core.project.configurator.MojoExecutionBuildParticipant;
 import org.eclipse.m2e.core.project.configurator.MojoExecutionKey;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingTest;
+import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 import org.eclipse.m2e.tests.configurators.TestProjectConfigurator;
 
 
-public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
+public class PluginExecutionActionsTest extends AbstractLifecycleMappingJupiterTest {
   @Test
   public void testMojoExecutionIgnore() throws Exception {
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionActionsTest",
         "testMojoExecutionIgnore/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
     WorkspaceHelpers.assertNoWarnings(project);
@@ -39,11 +39,11 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     assertNotNull(lifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
-    assertEquals(configurators.toString(), 0, configurators.size());
+    assertEquals(0, configurators.size(), configurators.toString());
 
     Map<MojoExecutionKey, List<AbstractBuildParticipant>> buildParticipants = lifecycleMapping.getBuildParticipants(
         facade, monitor);
-    assertEquals(buildParticipants.keySet().toString(), 1, buildParticipants.size()); // only one mojo execution
+    assertEquals(1, buildParticipants.size(), buildParticipants.keySet().toString()); // only one mojo execution
     assertEquals(0, buildParticipants.values().iterator().next().size()); // no build participants
   }
 
@@ -52,7 +52,7 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionActionsTest",
         "testMojoExecutionIgnoreWithMessage/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
@@ -60,11 +60,11 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     assertNotNull(lifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
-    assertEquals(configurators.toString(), 0, configurators.size());
+    assertEquals(0, configurators.size(), configurators.toString());
 
     Map<MojoExecutionKey, List<AbstractBuildParticipant>> buildParticipants = lifecycleMapping.getBuildParticipants(
         facade, monitor);
-    assertEquals(buildParticipants.keySet().toString(), 1, buildParticipants.size()); // only one mojo execution
+    assertEquals(1, buildParticipants.size(), buildParticipants.keySet().toString()); // only one mojo execution
     assertEquals(0, buildParticipants.values().iterator().next().size()); // no build participants
 
     WorkspaceHelpers.assertWarningMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID,
@@ -76,7 +76,7 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionActionsTest",
         "testMojoExecutionExecute/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
     WorkspaceHelpers.assertNoWarnings(project);
@@ -85,11 +85,11 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     assertNotNull(lifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
-    assertEquals(configurators.toString(), 0, configurators.size());
+    assertEquals(0, configurators.size(), configurators.toString());
 
     Map<MojoExecutionKey, List<AbstractBuildParticipant>> buildParticipants = lifecycleMapping.getBuildParticipants(
         facade, monitor);
-    assertEquals(buildParticipants.keySet().toString(), 1, buildParticipants.size()); // only one mojo execution
+    assertEquals(1, buildParticipants.size(), buildParticipants.keySet().toString()); // only one mojo execution
     assertEquals(1, buildParticipants.values().iterator().next().size()); // one 
     assertTrue(buildParticipants.values().iterator().next().get(0) instanceof MojoExecutionBuildParticipant);
   }
@@ -99,7 +99,7 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionActionsTest",
         "testMojoExecutionExecuteWithMessage/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
@@ -107,11 +107,11 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     assertNotNull(lifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
-    assertEquals(configurators.toString(), 0, configurators.size());
+    assertEquals(0, configurators.size(), configurators.toString());
 
     Map<MojoExecutionKey, List<AbstractBuildParticipant>> buildParticipants = lifecycleMapping.getBuildParticipants(
         facade, monitor);
-    assertEquals(buildParticipants.keySet().toString(), 1, buildParticipants.size()); // only one mojo execution
+    assertEquals(1, buildParticipants.size(), buildParticipants.keySet().toString()); // only one mojo execution
     assertEquals(1, buildParticipants.values().iterator().next().size()); // one 
     assertTrue(buildParticipants.values().iterator().next().get(0) instanceof MojoExecutionBuildParticipant);
 
@@ -124,7 +124,7 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionActionsTest",
         "testMojoExecutionConfigurator/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
     WorkspaceHelpers.assertNoWarnings(project);
@@ -133,7 +133,7 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     assertNotNull(lifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
-    assertEquals(configurators.toString(), 1, configurators.size());
+    assertEquals(1, configurators.size(), configurators.toString());
     assertTrue(configurators.get(0) instanceof TestProjectConfigurator);
   }
 
@@ -142,7 +142,7 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionActionsTest",
         "testMojoExecutionError/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoWarnings(project);
 
@@ -150,11 +150,11 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     assertNotNull(lifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
-    assertEquals(configurators.toString(), 0, configurators.size());
+    assertEquals(0, configurators.size(), configurators.toString());
 
     Map<MojoExecutionKey, List<AbstractBuildParticipant>> buildParticipants = lifecycleMapping.getBuildParticipants(
         facade, monitor);
-    assertEquals(buildParticipants.keySet().toString(), 1, buildParticipants.size()); // only one mojo execution
+    assertEquals(1, buildParticipants.size(), buildParticipants.keySet().toString()); // only one mojo execution
     assertEquals(0, buildParticipants.values().iterator().next().size());
 
     WorkspaceHelpers
@@ -169,7 +169,7 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionActionsTest",
         "testMojoExecutionErrorWithMessage/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoWarnings(project);
 
@@ -177,11 +177,11 @@ public class PluginExecutionActionsTest extends AbstractLifecycleMappingTest {
     assertNotNull(lifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
-    assertEquals(configurators.toString(), 0, configurators.size());
+    assertEquals(0, configurators.size(), configurators.toString());
 
     Map<MojoExecutionKey, List<AbstractBuildParticipant>> buildParticipants = lifecycleMapping.getBuildParticipants(
         facade, monitor);
-    assertEquals(buildParticipants.keySet().toString(), 1, buildParticipants.size()); // only one mojo execution
+    assertEquals(1, buildParticipants.size(), buildParticipants.keySet().toString()); // only one mojo execution
     assertEquals(0, buildParticipants.values().iterator().next().size());
 
     WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID,

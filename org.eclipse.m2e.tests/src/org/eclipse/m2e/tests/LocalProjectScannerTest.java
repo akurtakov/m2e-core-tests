@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008-2010 Sonatype, Inc.
+ * Copyright (c) 2008-2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,13 +13,14 @@
 
 package org.eclipse.m2e.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.FileSystemException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -27,10 +28,9 @@ import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import org.eclipse.core.runtime.NullProgressMonitor;
 
@@ -44,7 +44,7 @@ public class LocalProjectScannerTest {
 
   private MavenModelManager modelManager;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
 
     modelManager = MavenPlugin.getMavenModelManager();
@@ -271,12 +271,12 @@ public class LocalProjectScannerTest {
 
   }
 
-  @Rule
-  public TemporaryFolder folder = new TemporaryFolder();
+  @TempDir
+  Path folder;
 
   @Test
   public void testStackOverflow() throws Exception {
-    File tempDirectory = folder.newFolder("testlink");
+    File tempDirectory = Files.createDirectory(folder.resolve("testlink")).toFile();
     File d1 = new File(tempDirectory, "d1");
     File d2 = new File(tempDirectory, "d2");
     d1.mkdirs();

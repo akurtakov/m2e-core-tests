@@ -1,12 +1,12 @@
 
 package org.eclipse.m2e.tests.discovery;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertSame;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -19,7 +19,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.runtime.CoreException;
@@ -37,7 +37,7 @@ import org.eclipse.m2e.core.ui.internal.wizards.LifecycleMappingDiscoveryHelper;
 import org.eclipse.m2e.internal.discovery.InstallCatalogItemMavenDiscoveryProposal;
 import org.eclipse.m2e.internal.discovery.MavenDiscovery;
 import org.eclipse.m2e.internal.discovery.MavenDiscoveryService;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingTest;
+import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
 
 
 /**
@@ -45,7 +45,7 @@ import org.eclipse.m2e.tests.common.AbstractLifecycleMappingTest;
  * 
  * @author Fred Bricon
  */
-public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest {
+public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingJupiterTest {
 
   private LifecycleMappingMetadataSource readLifecycleMappingMetadata(String pathname) throws Exception {
     if(pathname == null) {
@@ -90,7 +90,7 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
 
     // sanity check
     assertEquals(0, request.getProjects().size());
-    assertTrue("Expected a complete mapping", request.isMappingComplete());
+    assertTrue(request.isMappingComplete(), "Expected a complete mapping");
   }
 
   @Test
@@ -99,13 +99,13 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
 
     // sanity check
     assertEquals(1, request.getProjects().size());
-    assertFalse("Expected an incomplete mapping", request.isMappingComplete());
+    assertFalse(request.isMappingComplete(), "Expected an incomplete mapping");
 
     MavenDiscoveryService srv = new MavenDiscoveryService();
 
     Map<ILifecycleMappingRequirement, List<IMavenDiscoveryProposal>> proposals = srv.discover(
         request.getRequirements(), null, monitor);
-    assertTrue("Didn't expect discovery proposals", proposals.isEmpty());
+    assertTrue(proposals.isEmpty(), "Didn't expect discovery proposals");
   }
 
   @Test
@@ -114,8 +114,8 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
 
     // sanity check
     assertEquals(1, request.getProjects().size());
-    assertFalse("Expected an incomplete mapping", request.isMappingComplete());
-    assertEquals("Unexpected requirements number", 2, request.getRequirements().size());
+    assertFalse(request.isMappingComplete(), "Expected an incomplete mapping");
+    assertEquals(2, request.getRequirements().size(), "Unexpected requirements number");
 
     MojoExecutionMappingRequirement goal1 = null;
     MojoExecutionMappingRequirement goal2 = null;
@@ -131,8 +131,8 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
       }
     }
 
-    assertNotNull("test-goal-1 requirement is missing", goal1);
-    assertNotNull("test-goal-2 requirement is missing", goal2);
+    assertNotNull(goal1, "test-goal-1 requirement is missing");
+    assertNotNull(goal2, "test-goal-2 requirement is missing");
 
     MavenDiscoveryService srv = new MavenDiscoveryService();
 
@@ -155,8 +155,8 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
 
     // sanity check
     assertEquals(1, request.getProjects().size());
-    assertFalse("Expected an incomplete mapping", request.isMappingComplete());
-    assertEquals("Unexpected requirements number", 2, request.getRequirements().size());
+    assertFalse(request.isMappingComplete(), "Expected an incomplete mapping");
+    assertEquals(2, request.getRequirements().size(), "Unexpected requirements number");
 
     MavenDiscoveryService srv = new MavenDiscoveryService();
     CatalogItem item = new CatalogItem();
@@ -175,8 +175,8 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
 
     // sanity check
     assertEquals(1, request.getProjects().size());
-    assertFalse("Expected an incomplete mapping", request.isMappingComplete());
-    assertEquals("Unexpected requirements number", 2, request.getRequirements().size());
+    assertFalse(request.isMappingComplete(), "Expected an incomplete mapping");
+    assertEquals(2, request.getRequirements().size(), "Unexpected requirements number");
 
     CatalogItem item = new CatalogItem();
     item.setSiteUrl("url");
@@ -201,8 +201,8 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
 
     // sanity check
     assertEquals(1, request.getProjects().size());
-    assertFalse("Expected an incomplete mapping", request.isMappingComplete());
-    assertEquals("Unexpected requirements number", 2, request.getRequirements().size());
+    assertFalse(request.isMappingComplete(), "Expected an incomplete mapping");
+    assertEquals(2, request.getRequirements().size(), "Unexpected requirements number");
 
     MojoExecutionMappingRequirement goal1 = null;
     MojoExecutionMappingRequirement goal2 = null;
@@ -218,8 +218,8 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
       }
     }
 
-    assertNotNull("test-goal-1 requirement is missing", goal1);
-    assertNotNull("test-goal-2 requirement is missing", goal2);
+    assertNotNull(goal1, "test-goal-1 requirement is missing");
+    assertNotNull(goal2, "test-goal-2 requirement is missing");
 
     MavenDiscoveryService srv = new MavenDiscoveryService();
 
@@ -251,8 +251,8 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
 
     // sanity check
     assertEquals(1, request.getProjects().size());
-    assertFalse("Expected an incomplete mapping", request.isMappingComplete());
-    assertEquals("Unexpected requirements number", 2, request.getRequirements().size());
+    assertFalse(request.isMappingComplete(), "Expected an incomplete mapping");
+    assertEquals(2, request.getRequirements().size(), "Unexpected requirements number");
 
     MavenDiscoveryService srv = new MavenDiscoveryService();
 
@@ -290,8 +290,8 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
 
     // sanity check
     assertEquals(1, request.getProjects().size());
-    assertFalse("Expected an incomplete mapping", request.isMappingComplete());
-    assertEquals("Unexpected requirements number", 2, request.getRequirements().size());
+    assertFalse(request.isMappingComplete(), "Expected an incomplete mapping");
+    assertEquals(2, request.getRequirements().size(), "Unexpected requirements number");
 
     MavenDiscoveryService srv = new MavenDiscoveryService();
 
@@ -303,7 +303,7 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
         configurator = (ProjectConfiguratorMappingRequirement) req;
       }
     }
-    assertNotNull("projectConfiguratorRequirement not found", configurator);
+    assertNotNull(configurator, "projectConfiguratorRequirement not found");
     assertEquals("LifecycleMappingTest.projectConfigurator", configurator.configuratorId());
     // sanity checks
     /*
@@ -329,8 +329,8 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
 
     // sanity check
     assertEquals(1, request.getProjects().size());
-    assertFalse("Expected an incomplete mapping", request.isMappingComplete());
-    assertEquals("Unexpected requirements number", 1, request.getRequirements().size());
+    assertFalse(request.isMappingComplete(), "Expected an incomplete mapping");
+    assertEquals(1, request.getRequirements().size(), "Unexpected requirements number");
 
     ILifecycleMappingRequirement req = request.getRequirements().iterator().next();
     assertTrue(req instanceof LifecycleStrategyMappingRequirement);
@@ -363,8 +363,8 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
 
     // sanity check
     assertEquals(0, request.getProjects().size());
-    assertTrue("Expected a complete mapping", request.isMappingComplete());
-    assertEquals("Unexpected requirements number", 0, request.getRequirements().size());
+    assertTrue(request.isMappingComplete(), "Expected a complete mapping");
+    assertEquals(0, request.getRequirements().size(), "Unexpected requirements number");
   }
 
   /*
@@ -379,8 +379,8 @@ public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingTest 
 
     //No errors so no need for discovery
     assertEquals(0, request.getProjects().size());
-    assertTrue("Expected a complete mapping", request.isMappingComplete());
-    assertEquals("Unexpected requirements number", 0, request.getRequirements().size());
+    assertTrue(request.isMappingComplete(), "Expected a complete mapping");
+    assertEquals(0, request.getRequirements().size(), "Unexpected requirements number");
   }
 
   private LifecycleMappingDiscoveryRequest loadLifecycleMappingDiscoveryRequest(String pomLocation) throws IOException,

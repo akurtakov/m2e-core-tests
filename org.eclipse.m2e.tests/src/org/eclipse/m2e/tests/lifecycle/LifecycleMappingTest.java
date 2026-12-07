@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008-2010 Sonatype, Inc.
+ * Copyright (c) 2008-2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,12 +13,12 @@
 
 package org.eclipse.m2e.tests.lifecycle;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 import java.io.IOException;
@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.aether.repository.WorkspaceReader;
 import org.eclipse.core.resources.IFile;
@@ -81,7 +81,7 @@ import org.eclipse.m2e.core.project.configurator.MojoExecutionKey;
 import org.eclipse.m2e.core.project.configurator.NoopLifecycleMapping;
 import org.eclipse.m2e.jdt.internal.JarLifecycleMapping;
 import org.eclipse.m2e.jdt.internal.JavaProjectConfigurator;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingTest;
+import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 import org.eclipse.m2e.tests.configurators.TestBuildParticipant;
 import org.eclipse.m2e.tests.configurators.TestLifecycleMapping;
@@ -89,31 +89,31 @@ import org.eclipse.m2e.tests.configurators.TestProjectConfigurator;
 import org.eclipse.m2e.tests.configurators.TestProjectConfigurator2;
 
 
-public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
+public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
   @Test
   public void testLifecycleMappingSpecifiedInMetadata() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping/lifecycleMappingMetadata",
         "testLifecycleMappingSpecifiedInMetadata/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
     assertNotNull(lifecycleMapping);
-    assertTrue(lifecycleMapping.getClass().getCanonicalName(), lifecycleMapping instanceof JarLifecycleMapping);
+    assertTrue(lifecycleMapping instanceof JarLifecycleMapping, lifecycleMapping.getClass().getCanonicalName());
   }
 
   @Test
   public void testMissingLifecycleMappingMetadata() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping/lifecycleMappingMetadata",
         "testMissingLifecycleMappingMetadata/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
 
     IProject project = facade.getProject();
 
     List<IMarker> errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
     assertNotNull(errorMarkers);
-    assertEquals(WorkspaceHelpers.toString(errorMarkers), 1, errorMarkers.size());
+    assertEquals(1, errorMarkers.size(), WorkspaceHelpers.toString(errorMarkers));
 
     String expectedErrorMessage = "Could not resolve artifact testLifecycleMappingMetadata:missing:xml:lifecycle-mapping-metadata:0.0.1";
     IMarker marker = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID,
@@ -149,7 +149,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   public void testGetLifecycleMappingMetadata() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping/lifecycleMappingMetadata",
         "testGetLifecycleMappingMetadata/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
@@ -197,7 +197,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   public void testGetLifecycleMappingMetadataOverride() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping/lifecycleMappingMetadata",
         "testGetLifecycleMappingMetadataOverride/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
@@ -242,7 +242,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   public void testProfilesAndProperties() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping/lifecycleMappingMetadata",
         "testProfilesAndProperties/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
@@ -274,7 +274,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   public void testGetLifecycleMappingMetadataMerge() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping/lifecycleMappingMetadata",
         "testGetLifecycleMappingMetadataMerge/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
@@ -317,7 +317,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   @Test
   public void testDefaultJarLifecycleMapping() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping", "default-jar/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
@@ -330,7 +330,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     assertHasJavaConfigurator(configurators);
 
     List<MojoExecutionKey> notCoveredMojoExecutions = getNotCoveredMojoExecutions(facade);
-    assertEquals(notCoveredMojoExecutions.toString(), 0, notCoveredMojoExecutions.size());
+    assertEquals(0, notCoveredMojoExecutions.size(), notCoveredMojoExecutions.toString());
 
     Map<MojoExecutionKey, List<AbstractBuildParticipant>> buildParticipants = lifecycleMapping.getBuildParticipants(
         facade, monitor);
@@ -363,18 +363,17 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   @Test
   public void testNotCoveredMojoExecutions() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping", "notCoveredMojoExecutions/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
-    assertNotNull("Expected not null project", project);
+    assertNotNull(project, "Expected not null project");
 
     AbstractCustomizableLifecycleMapping lifecycleMapping = (AbstractCustomizableLifecycleMapping) projectConfigurationManager
         .getLifecycleMapping(facade);
 
-    assertTrue("Unexpected lifecycle mapping type:" + lifecycleMapping.getClass().getName(),
-        lifecycleMapping instanceof TestLifecycleMapping);
-    assertNotNull("Expected not null lifecycle mapping", lifecycleMapping);
+    assertTrue(lifecycleMapping instanceof TestLifecycleMapping, "Unexpected lifecycle mapping type:" + lifecycleMapping.getClass().getName());
+    assertNotNull(lifecycleMapping, "Expected not null lifecycle mapping");
     List<MojoExecutionKey> notCoveredMojoExecutions = getNotCoveredMojoExecutions(facade);
-    assertEquals(notCoveredMojoExecutions.toString(), 2, notCoveredMojoExecutions.size());
+    assertEquals(2, notCoveredMojoExecutions.size(), notCoveredMojoExecutions.toString());
     assertEquals(
         "org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-1 (execution: default-test-goal-1, phase: process-resources)",
         notCoveredMojoExecutions.get(0).toString());
@@ -385,7 +384,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     // Also verify that we get the expected markers
     IMarker[] errorMarkers = project.findMarkers(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, true,
         IResource.DEPTH_INFINITE);
-    assertEquals(WorkspaceHelpers.toString(errorMarkers), 2, errorMarkers.length);
+    assertEquals(2, errorMarkers.length, WorkspaceHelpers.toString(errorMarkers));
     String expectedErrorMessage = "Plugin execution not covered by lifecycle configuration: org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-1 (execution: default-test-goal-1, phase: process-resources)";
     IMarker marker = WorkspaceHelpers.assertMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, -1, expectedErrorMessage,
         11 /*lineNumber <plugin> of plugin def*/, "pom.xml", project);
@@ -399,10 +398,10 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   @Test
   public void testMissingMapping() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping", "missing/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     List<IMarker> errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals(WorkspaceHelpers.toString(errorMarkers), 1, errorMarkers.size());
+    assertEquals(1, errorMarkers.size(), WorkspaceHelpers.toString(errorMarkers));
     String expectedErrorMessage = "Lifecycle mapping \"unknown-or-missing\" is not available. To enable full functionality, install the lifecycle mapping and run Maven->Update Project Configuration.";
     IMarker marker = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID,
         expectedErrorMessage, null /*lineNumber*/, project);
@@ -415,7 +414,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     project.build(IncrementalProjectBuilder.FULL_BUILD, monitor);
     waitForJobsToComplete();
     errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals(WorkspaceHelpers.toString(errorMarkers), 1, errorMarkers.size());
+    assertEquals(1, errorMarkers.size(), WorkspaceHelpers.toString(errorMarkers));
     expectedErrorMessage = "Lifecycle mapping \"unknown-or-missing\" is not available. To enable full functionality, install the lifecycle mapping and run Maven->Update Project Configuration.";
     marker = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, expectedErrorMessage,
         null /*lineNumber*/, project);
@@ -425,7 +424,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   @Test
   public void testUnknownPackagingType() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping", "unknownPackagingType/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
@@ -441,7 +440,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   public void testNotInterestingPhaseConfigurator() throws Exception {
     IMavenProjectFacade facade = importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/testNotInterestingPhaseConfigurator", "pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
 
     ILifecycleMapping lifecycleMapping = LifecycleMappingFactory.getLifecycleMapping(facade);
 
@@ -464,7 +463,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
 
     List<MavenProblemInfo> problems = mappingResult.getProblems();
 
-    assertEquals(problems.toString(), 1, problems.size());
+    assertEquals(1, problems.size(), problems.toString());
     assertEquals(
         "Conflicting lifecycle mapping metadata (project packaging type=\"test-packaging-a\"): Mapping defined in 'MavenProject: lifecycleMappingMetadataTests:testDuplicatePackagingType:0.0.1-SNAPSHOT @ "
             + facade.getPomFile()
@@ -555,24 +554,24 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   public void testCompatibleVersion() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping/lifecycleMappingMetadata",
         "testCompatibleVersion/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
     assertNotNull(lifecycleMapping);
-    assertTrue(lifecycleMapping.getClass().getCanonicalName(), lifecycleMapping instanceof JarLifecycleMapping);
+    assertTrue(lifecycleMapping instanceof JarLifecycleMapping, lifecycleMapping.getClass().getCanonicalName());
   }
 
   @Test
   public void testIncompatibleVersion() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping/lifecycleMappingMetadata",
         "testIncompatibleVersion/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     List<IMarker> errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
     assertNotNull(errorMarkers);
-    assertEquals(WorkspaceHelpers.toString(errorMarkers), 1, errorMarkers.size());
+    assertEquals(1, errorMarkers.size(), WorkspaceHelpers.toString(errorMarkers));
 
     String expectedErrorMessage = "Incompatible lifecycle mapping plugin version 1000.0.0";
     IMarker marker = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID,
@@ -587,18 +586,18 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   public void testPackagingTypeMismatch() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping",
         "testPackagingTypeMismatch/pom/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
-    assertNotNull("Expected not null project", project);
+    assertNotNull(project, "Expected not null project");
     WorkspaceHelpers.assertNoErrors(project);
 
     facade = importMavenProject("projects/lifecyclemapping", "testPackagingTypeMismatch/other/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     project = facade.getProject();
-    assertNotNull("Expected not null project", project);
+    assertNotNull(project, "Expected not null project");
     List<IMarker> errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
     assertNotNull(errorMarkers);
-    assertEquals(WorkspaceHelpers.toString(errorMarkers), 1, errorMarkers.size());
+    assertEquals(1, errorMarkers.size(), WorkspaceHelpers.toString(errorMarkers));
 
     String expectedErrorMessage = "Packaging type test-packaging-a configured in embedded lifecycle mapping configuration does not match the packaging type test-packaging-empty of the current project.";
     IMarker marker = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID,
@@ -613,7 +612,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   public void testSameConfiguratorUsedTwice() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping/lifecycleMappingMetadata",
         "testSameConfiguratorUsedTwice/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
     WorkspaceHelpers.assertNoWarnings(project);
@@ -622,18 +621,18 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     assertNotNull(lifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
-    assertEquals(configurators.toString(), 1, configurators.size());
+    assertEquals(1, configurators.size(), configurators.toString());
     assertTrue(configurators.get(0) instanceof TestProjectConfigurator);
 
     Map<MojoExecutionKey, List<AbstractBuildParticipant>> buildParticipants = lifecycleMapping.getBuildParticipants(
         facade, monitor);
-    assertEquals(buildParticipants.toString(), 2, buildParticipants.size());
+    assertEquals(2, buildParticipants.size(), buildParticipants.toString());
     for(MojoExecutionKey mojoExecutionKey : buildParticipants.keySet()) {
       List<AbstractBuildParticipant> buildParticipantList = buildParticipants.get(mojoExecutionKey);
-      assertNotNull(mojoExecutionKey.toString(), buildParticipantList);
-      assertEquals(mojoExecutionKey.toString(), 1, buildParticipantList.size());
+      assertNotNull(buildParticipantList, mojoExecutionKey.toString());
+      assertEquals(1, buildParticipantList.size(), mojoExecutionKey.toString());
       AbstractBuildParticipant buildParticipant = buildParticipantList.get(0);
-      assertTrue(mojoExecutionKey.toString(), buildParticipant instanceof TestBuildParticipant);
+      assertTrue(buildParticipant instanceof TestBuildParticipant, mojoExecutionKey.toString());
       assertEquals(mojoExecutionKey, ((TestBuildParticipant) buildParticipant).mojoExecutionKey);
     }
   }
@@ -643,13 +642,13 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping",
         "testNonresolvableExecutionPlan/pom.xml");
 
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
     assertTrue(lifecycleMapping instanceof JarLifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
-    assertEquals(configurators.toString(), 0, configurators.size());
+    assertEquals(0, configurators.size(), configurators.toString());
   }
 
   @Test
@@ -657,7 +656,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     MavenProjectFacade facade = (MavenProjectFacade) importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionActionsTest/testNondefaultLifecycles",
         "pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
 
     List<Map.Entry<MojoExecutionKey, List<IPluginExecutionMetadata>>> executionMapping = new ArrayList<>(
         facade.getMojoExecutionMapping().entrySet());
@@ -668,7 +667,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     assertEquals(1, executionMapping.get(3).getValue().size()); // test-lifecyclemapping-plugin:test-goal-2
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
-    assertNotNull("Expected not null lifecycle mapping", lifecycleMapping);
+    assertNotNull(lifecycleMapping, "Expected not null lifecycle mapping");
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
     assertEquals(2, configurators.size());
@@ -687,7 +686,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   @Test
   public void testPomPackagingType() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping", "pomPackagingType/pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
     WorkspaceHelpers.assertNoErrors(project);
 
@@ -696,11 +695,11 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     assertTrue(lifecycleMapping instanceof NoopLifecycleMapping);
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
-    assertNotNull("Expected not null configurators", configurators);
-    assertEquals(configurators.toString(), 0, configurators.size());
+    assertNotNull(configurators, "Expected not null configurators");
+    assertEquals(0, configurators.size(), configurators.toString());
 
     List<MojoExecutionKey> notCoveredMojoExecutions = getNotCoveredMojoExecutions(facade);
-    assertEquals(notCoveredMojoExecutions.toString(), 0, notCoveredMojoExecutions.size());
+    assertEquals(0, notCoveredMojoExecutions.size(), notCoveredMojoExecutions.toString());
 
     Map<MojoExecutionKey, List<AbstractBuildParticipant>> buildParticipants = lifecycleMapping.getBuildParticipants(
         facade, monitor);
@@ -712,15 +711,15 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     withDefaultLifecycleMapping(PluginExecutionAction.warn, () -> {
       MavenProjectFacade facade = (MavenProjectFacade) importMavenProject("projects/lifecyclemapping",
           "testFailToGetPluginParameterValue/pom.xml");
-      assertNotNull("Expected not null MavenProjectFacade", facade);
+      assertNotNull(facade, "Expected not null MavenProjectFacade");
 
       LifecycleMappingResult mappingResult = calculateLifecycleMapping(facade);
 
       List<MavenProblemInfo> problems = mappingResult.getProblems();
 
-      assertEquals(problems.toString(), 2, problems.size());
-      assertTrue(problems.get(0).toString(), problems.get(0).getMessage()
-          .contains("Plugin missing:missing:1.0.0 or one of its dependencies could not be resolved"));
+      assertEquals(2, problems.size(), problems.toString());
+      assertTrue(problems.get(0).getMessage()
+          .contains("Plugin missing:missing:1.0.0 or one of its dependencies could not be resolved"), problems.get(0).toString());
       assertEquals(
           "Plugin execution not covered by lifecycle configuration: missing:missing:1.0.0:run (execution: test, phase: compile)",
           problems.get(1).getMessage());
@@ -793,17 +792,17 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
             .setNotCoveredMojoExecutionSeverity(ProblemSeverity.warning.toString());
         IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping",
             "notCoveredMojoExecutions/pom.xml");
-        assertNotNull("Expected not null MavenProjectFacade", facade);
+        assertNotNull(facade, "Expected not null MavenProjectFacade");
         IProject project = facade.getProject();
-        assertNotNull("Expected not null project", project);
+        assertNotNull(project, "Expected not null project");
         assertNoErrors(project);
 
         // Also verify that we get the expected markers
         List<IMarker> errorMarkers = WorkspaceHelpers.findMarkers(project, IMarker.SEVERITY_WARNING);
-        assertEquals(WorkspaceHelpers.toString(errorMarkers), 2, errorMarkers.size());
+        assertEquals(2, errorMarkers.size(), WorkspaceHelpers.toString(errorMarkers));
 
         List<MojoExecutionKey> notCoveredMojoExecutions = getNotCoveredMojoExecutions(facade);
-        assertEquals(notCoveredMojoExecutions.toString(), 2, notCoveredMojoExecutions.size());
+        assertEquals(2, notCoveredMojoExecutions.size(), notCoveredMojoExecutions.toString());
 
         String expectedErrorMessage = "Plugin execution not covered by lifecycle configuration: org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-1 (execution: default-test-goal-1, phase: process-resources)";
         IMarker marker = WorkspaceHelpers.assertWarningMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID,
@@ -829,14 +828,14 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
       ((MavenConfigurationImpl) mavenConfiguration).setNotCoveredMojoExecutionSeverity(ProblemSeverity.ignore
           .toString());
       IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping", "notCoveredMojoExecutions/pom.xml");
-      assertNotNull("Expected not null MavenProjectFacade", facade);
+      assertNotNull(facade, "Expected not null MavenProjectFacade");
       IProject project = facade.getProject();
-      assertNotNull("Expected not null project", project);
+      assertNotNull(project, "Expected not null project");
       assertNoErrors(project);
 
       // verify we have no warning markers either
       List<IMarker> errorMarkers = WorkspaceHelpers.findMarkers(project, IMarker.SEVERITY_WARNING);
-      assertEquals(WorkspaceHelpers.toString(errorMarkers), 0, errorMarkers.size());
+      assertEquals(0, errorMarkers.size(), WorkspaceHelpers.toString(errorMarkers));
 
     } finally {
       ((MavenConfigurationImpl) mavenConfiguration).setNotCoveredMojoExecutionSeverity(originalSeverity);
@@ -851,7 +850,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     WorkspaceHelpers.assertNoErrors(facade.getProject());
 
     IFile log = facade.getProject().getFile("target/configurator-log.txt");
-    assertTrue(log.getFullPath() + " is missing", log.exists());
+    assertTrue(log.exists(), log.getFullPath() + " is missing");
     String order = IOUtil.toString(log.getContents(true));
     assertEquals("TEST_SECONDARY3,TEST_SECONDARY4,TEST_SECONDARY6,TEST_SECONDARY5", order);
   }
@@ -869,10 +868,10 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     MavenProjectFacade facade = (MavenProjectFacade) importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionActionsTest/testConfiguratorsOrder",
         "pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
 
     ILifecycleMapping lifecycleMapping = projectConfigurationManager.getLifecycleMapping(facade);
-    assertNotNull("Expected not null lifecycle mapping", lifecycleMapping);
+    assertNotNull(lifecycleMapping, "Expected not null lifecycle mapping");
 
     List<AbstractProjectConfigurator> configurators = lifecycleMapping.getProjectConfigurators(facade, monitor);
     assertEquals(2, configurators.size());
@@ -885,7 +884,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     MavenProjectFacade facade = (MavenProjectFacade) importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/PluginExecutionActionsTest/testConfiguratorsOrder",
         "pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     ProjectRegistryManager projectRegistry = MavenPluginActivator.getDefault().getMavenProjectManagerImpl();
     IMavenExecutionContext executionContext = projectRegistry.createExecutionContext(facade.getPom(),
         facade.getConfiguration());
@@ -906,7 +905,7 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
     MavenProjectFacade facade = (MavenProjectFacade) importMavenProject(
         "projects/lifecyclemapping/lifecycleMappingMetadata/ProcessingInstructions", "pom.xml");
 
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     WorkspaceHelpers.assertNoErrors(facade.getProject());
 
     MavenProject project = facade.getMavenProject(monitor);
@@ -964,13 +963,13 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingTest {
   @Test
   public void test387736_missingAction() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping/387736", "pom.xml");
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     IProject project = facade.getProject();
-    assertNotNull("Expected not null project", project);
+    assertNotNull(project, "Expected not null project");
 
     // the mapping is ignored because of the missing action
     List<MojoExecutionKey> notCoveredMojoExecutions = getNotCoveredMojoExecutions(facade);
-    assertEquals(notCoveredMojoExecutions.toString(), 1, notCoveredMojoExecutions.size());
+    assertEquals(1, notCoveredMojoExecutions.size(), notCoveredMojoExecutions.toString());
     assertEquals(
         "org.eclipse.m2e.test.lifecyclemapping:test-buildhelper-plugin:1.0.0:publish (execution: add-source, phase: generate-sources)",
         notCoveredMojoExecutions.get(0).toString());

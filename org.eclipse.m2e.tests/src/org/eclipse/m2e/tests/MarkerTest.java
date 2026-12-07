@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2010 Sonatype, Inc.
+ * Copyright (c) 2010, 2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,21 +13,19 @@
 
 package org.eclipse.m2e.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TestName;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IMarker;
 import org.eclipse.core.resources.IProject;
@@ -50,24 +48,21 @@ import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.editor.internal.lifecycle.LifecycleMappingResolution;
 import org.eclipse.m2e.editor.internal.lifecycle.WorkspaceLifecycleMappingResolution;
 import org.eclipse.m2e.internal.discovery.markers.DiscoveryWizardResolution;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
-public class MarkerTest extends AbstractMavenProjectTestCase {
-
-  @Rule
-  public TestName name = new TestName();
+public class MarkerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void test() throws Exception {
     // Import a project with bad pom.xml
     IProject project = createExisting("markerTest", "projects/markers/testWorkflow");
     waitForJobsToComplete();
-    assertNotNull("Expected not null project", project);
+    assertNotNull(project, "Expected not null project");
     IMavenProjectFacade facade = MavenPluginActivator.getDefault().getMavenProjectManagerImpl().create(project,
         monitor);
-    assertNull("Expected null MavenProjectFacade", facade);
+    assertNull(facade, "Expected null MavenProjectFacade");
     String expectedErrorMessage = "Project build error: Non-readable POM ";
     WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_POM_LOADING_ID, expectedErrorMessage, 1 /*lineNumber*/,
         project);
@@ -75,7 +70,7 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
     // Fix the pom, introduce a configuration problem
     copyContent(project, "pom_badConfiguration.xml", "pom.xml");
     facade = MavenPluginActivator.getDefault().getMavenProjectManagerImpl().getProject(project);
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     project = facade.getProject();
     expectedErrorMessage = "Lifecycle mapping \"no such lifecycle mapping for test-packaging-empty\" is not available. To enable full functionality, install the lifecycle mapping and run Maven->Update Project Configuration.";
     WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, expectedErrorMessage,
@@ -108,7 +103,7 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
     List<IMarker> markers = WorkspaceHelpers.findErrorMarkers(project);
     // (jdt) The container 'Maven Dependencies' references non existing library ...missing/missing/0.0.0/missing-0.0.0.jar'
     // (maven) Missing artifact missing:missing:jar:0.0.0
-    assertEquals(WorkspaceHelpers.toString(markers), 2, markers.size());
+    assertEquals(2, markers.size(), WorkspaceHelpers.toString(markers));
     WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_DEPENDENCY_ID, expectedErrorMessage, 9 /*lineNumber*/,
         project);
 
@@ -119,7 +114,7 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
     // (jdt) The container 'Maven Dependencies' references non existing library ...missing/missing/0.0.0/missing-0.0.0.jar'
     // (jdt) The project cannot be built until build path errors are resolved
     // (maven) Missing artifact missing:missing:jar:0.0.0:compile
-    assertEquals(WorkspaceHelpers.toString(markers), 3, markers.size());
+    assertEquals(3, markers.size(), WorkspaceHelpers.toString(markers));
     WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_DEPENDENCY_ID, expectedErrorMessage, 9 /*lineNumber*/,
         project);
 
@@ -169,10 +164,10 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
     // Import project with a managed transitive dependency problem
     IProject project = createExisting("markerTest", "projects/markers/testManagedTransitive");
     waitForJobsToComplete();
-    assertNotNull("Expected not null project", project);
+    assertNotNull(project, "Expected not null project");
     IMavenProjectFacade facade = MavenPluginActivator.getDefault().getMavenProjectManagerImpl().create(project,
         monitor);
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
 
     String expectedErrorMessage = "Missing artifact commons-logging:commons-logging:jar:100";
     List<IMarker> markers = WorkspaceHelpers.findErrorMarkers(project);
@@ -184,7 +179,7 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
     }
     // (jdt) The container 'Maven Dependencies' references non existing library ...commons-logging/commons-logging/100/commons-logging-100.jar'
     // (maven) Missing artifact commons-logging:commons-logging:jar:100
-    assertEquals(WorkspaceHelpers.toString(markers), 2, markers.size());
+    assertEquals(2, markers.size(), WorkspaceHelpers.toString(markers));
     WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_DEPENDENCY_ID, expectedErrorMessage, 10 /*lineNumber*/,
         project);
 
@@ -194,7 +189,7 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
 
     // same as before
     markers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals(WorkspaceHelpers.toString(markers), 2, markers.size());
+    assertEquals(2, markers.size(), WorkspaceHelpers.toString(markers));
     WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_DEPENDENCY_ID, expectedErrorMessage, 11 /*lineNumber*/,
         project);
   }
@@ -203,10 +198,10 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
   public void testBuildContextWithOneProjectConfigurator() throws Exception {
     IProject project = createExisting("markerTest", "projects/markers/testBuildContextWithOneProjectConfigurator");
     waitForJobsToComplete();
-    assertNotNull("Expected not null project", project);
+    assertNotNull(project, "Expected not null project");
     IMavenProjectFacade facade = MavenPluginActivator.getDefault().getMavenProjectManagerImpl().create(project,
         monitor);
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     WorkspaceHelpers.assertNoErrors(project);
 
     project.build(IncrementalProjectBuilder.FULL_BUILD, monitor);
@@ -275,10 +270,10 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
   public void testBuildContextWithTwoProjectConfigurators() throws Exception {
     IProject project = createExisting("markerTest", "projects/markers/testBuildContextWithTwoProjectConfigurators");
     waitForJobsToComplete();
-    assertNotNull("Expected not null project", project);
+    assertNotNull(project, "Expected not null project");
     IMavenProjectFacade facade = MavenPluginActivator.getDefault().getMavenProjectManagerImpl().create(project,
         monitor);
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     WorkspaceHelpers.assertNoErrors(project);
 
     project.build(IncrementalProjectBuilder.FULL_BUILD, monitor);
@@ -295,9 +290,9 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
     project.build(IncrementalProjectBuilder.INCREMENTAL_BUILD, monitor);
     waitForJobsToComplete();
     List<IMarker> errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals(toString(errorMarkers), 2, errorMarkers.size());
+    assertEquals(2, errorMarkers.size(), toString(errorMarkers));
     List<IMarker> warningMarkers = WorkspaceHelpers.findWarningMarkers(project);
-    assertEquals(toString(warningMarkers), 2, errorMarkers.size());
+    assertEquals(2, errorMarkers.size(), toString(warningMarkers));
     // Verify that the old markers for AddMarkersProjectConfiguratorFoo where not removed
     IMarker newErrorMarker = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_BUILD_PARTICIPANT_ID,
         AddMarkersProjectConfiguratorFoo.ERROR_MESSAGE, AddMarkersProjectConfiguratorFoo.ERROR_LINE_NUMBER,
@@ -324,18 +319,18 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
     IProject project = createExisting("markerTest",
         "projects/markers/testBuildContextWithSameProjectConfiguratorTwice");
     waitForJobsToComplete();
-    assertNotNull("Expected not null project", project);
+    assertNotNull(project, "Expected not null project");
     IMavenProjectFacade facade = MavenPluginActivator.getDefault().getMavenProjectManagerImpl().create(project,
         monitor);
-    assertNotNull("Expected not null MavenProjectFacade", facade);
+    assertNotNull(facade, "Expected not null MavenProjectFacade");
     WorkspaceHelpers.assertNoErrors(project);
 
     project.build(IncrementalProjectBuilder.FULL_BUILD, monitor);
     waitForJobsToComplete();
     List<IMarker> errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals(toString(errorMarkers), 2, errorMarkers.size());
+    assertEquals(2, errorMarkers.size(), toString(errorMarkers));
     List<IMarker> warningMarkers = WorkspaceHelpers.findWarningMarkers(project);
-    assertEquals(toString(warningMarkers), 2, errorMarkers.size());
+    assertEquals(2, errorMarkers.size(), toString(warningMarkers));
 
     String mojoExecutionKey0 = "org.apache.maven.plugins:maven-deploy-plugin:2.5:deploy:default-deploy";
     IMarker errorMarker0 = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_BUILD_PARTICIPANT_ID,
@@ -358,9 +353,9 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
     project.build(IncrementalProjectBuilder.INCREMENTAL_BUILD, monitor);
     waitForJobsToComplete();
     errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals(toString(errorMarkers), 2, errorMarkers.size());
+    assertEquals(2, errorMarkers.size(), toString(errorMarkers));
     warningMarkers = WorkspaceHelpers.findWarningMarkers(project);
-    assertEquals(toString(warningMarkers), 2, errorMarkers.size());
+    assertEquals(2, errorMarkers.size(), toString(warningMarkers));
 
     IMarker newErrorMarker0 = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_BUILD_PARTICIPANT_ID,
         AddMarkersProjectConfigurator.ERROR_MESSAGE + " " + mojoExecutionKey0,
@@ -401,7 +396,7 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
 
   @Test
   public void testNoDuplicateMarker() throws CoreException {
-    final IProject p = workspace.getRoot().getProject(name.getMethodName());
+    final IProject p = workspace.getRoot().getProject(testName);
     p.create(new NullProgressMonitor());
     p.open(new NullProgressMonitor());
     MavenMarkerManager mmm = new MavenMarkerManager();
@@ -424,7 +419,7 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
     // (jdt) The container 'Maven Dependencies' references non existing library ...missing/missing/0.0.0/missing-0.0.0.jar'
     // (maven) Missing artifact missing:missing:jar:0.0.0
     // (maven) Missing artifact another-missing:another-missing:jar:1.0.0
-    assertEquals(WorkspaceHelpers.toString(markers), 3, markers.size());
+    assertEquals(3, markers.size(), WorkspaceHelpers.toString(markers));
 
     IMarker marker = markers.get(1);
     assertEquals("missing", marker.getAttribute(IMavenConstants.MARKER_ATTR_GROUP_ID));
@@ -451,7 +446,7 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
     IProject project = importProject("projects/markers/testArtifactMissingVersion/pom.xml");
     waitForJobsToComplete();
     List<IMarker> markers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals(WorkspaceHelpers.toString(markers), 1, markers.size());
+    assertEquals(1, markers.size(), WorkspaceHelpers.toString(markers));
 
     IMarker marker = markers.get(0);
     assertEquals("Project build error: 'dependencies.dependency.version' for missing:missing:jar is missing.",
@@ -471,7 +466,7 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
     // pom.xml got garbled using regular workspace APIs
     copyContent(project, "pom_bad.xml", "pom.xml");
     List<IMarker> markers = WorkspaceHelpers.findErrorMarkers(project);
-    assertNotEquals(WorkspaceHelpers.toString(markers), Collections.emptyList(), markers);
+    assertNotEquals(Collections.emptyList(), markers, WorkspaceHelpers.toString(markers));
 
     copyContent(project, "pom_good.xml", "pom.xml");
     WorkspaceHelpers.assertNoErrors(project);
@@ -482,7 +477,7 @@ public class MarkerTest extends AbstractMavenProjectTestCase {
     FileUtils.copyFile(new File(basedir, "pom_bad.xml"), new File(basedir, "pom.xml"));
     project.build(IncrementalProjectBuilder.FULL_BUILD, monitor);
     markers = WorkspaceHelpers.findErrorMarkers(project);
-    assertNotEquals(WorkspaceHelpers.toString(markers), Collections.emptyList(), markers);
+    assertNotEquals(Collections.emptyList(), markers, WorkspaceHelpers.toString(markers));
 
     copyContent(project, "pom_good.xml", "pom.xml");
     WorkspaceHelpers.assertNoErrors(project);

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008, 2022 Sonatype, Inc. and others
+ * Copyright (c) 2008, 2026 Sonatype, Inc. and others
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,12 +13,12 @@
 
 package org.eclipse.m2e.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNotSame;
-import static org.junit.Assert.assertThrows;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
@@ -28,9 +28,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.externaltools.internal.model.BuilderCoreUtils;
 import org.eclipse.core.externaltools.internal.model.ExternalToolBuilder;
@@ -78,22 +78,22 @@ import org.eclipse.m2e.core.project.ProjectImportConfiguration;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.core.project.configurator.MojoExecutionKey;
 import org.eclipse.m2e.core.ui.internal.archetype.MavenArchetype;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.FilexWagon;
 import org.eclipse.m2e.tests.common.HttxWagon;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
-public class ProjectConfigurationManagerTest extends AbstractMavenProjectTestCase {
+public class ProjectConfigurationManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Override
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
   }
 
   @Override
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     super.tearDown();
   }
@@ -171,7 +171,7 @@ public class ProjectConfigurationManagerTest extends AbstractMavenProjectTestCas
       } finally {
         Job.getJobManager().removeJobChangeListener(jobChangeListener);
       }
-      assertTrue("Dependency resolution was attempted from remote repository: " + requests, requests.isEmpty());
+      assertTrue(requests.isEmpty(), "Dependency resolution was attempted from remote repository: " + requests);
     } finally {
       mavenConfiguration.setUserSettingsFile(oldSettings);
     }
@@ -292,13 +292,13 @@ public class ProjectConfigurationManagerTest extends AbstractMavenProjectTestCas
   @Test
   public void testImportJavaProjectWithUnknownPackaging() throws Exception {
     IProject project = importProject("projects/detectJavaProject/default/pom.xml");
-    assertTrue("default compilerId", project.hasNature(JavaCore.NATURE_ID));
+    assertTrue(project.hasNature(JavaCore.NATURE_ID), "default compilerId");
 
     project = importProject("projects/detectJavaProject/explicitJavac/pom.xml");
-    assertTrue("compilerId=javac", project.hasNature(JavaCore.NATURE_ID));
+    assertTrue(project.hasNature(JavaCore.NATURE_ID), "compilerId=javac");
 
     project = importProject("projects/detectJavaProject/nonJavac/pom.xml");
-    assertFalse("compilerId=jikes", project.hasNature(JavaCore.NATURE_ID));
+    assertFalse(project.hasNature(JavaCore.NATURE_ID), "compilerId=jikes");
   }
 
   @Test
@@ -385,20 +385,20 @@ public class ProjectConfigurationManagerTest extends AbstractMavenProjectTestCas
     // check whether everything has been imported correctly
     List<IClasspathEntry> cpEntries = filterClasspath(javaProject.getRawClasspath(), IClasspathEntry.CPE_SOURCE);
     assertNotNull(cpEntries);
-    assertEquals("Invalid number of classpath entries", 4, cpEntries.size());
+    assertEquals(4, cpEntries.size(), "Invalid number of classpath entries");
     for(IClasspathEntry cpEntry : cpEntries) {
       String[] path = cpEntry.getPath().segments();
       if("java".equals(path[path.length - 1])) {
         // sources
         IPath[] exclusions = cpEntry.getExclusionPatterns();
         assertNotNull(exclusions);
-        assertEquals("Classpath source entry isn't supposed to contain any exclusion pattern.", 0, exclusions.length);
+        assertEquals(0, exclusions.length, "Classpath source entry isn't supposed to contain any exclusion pattern.");
       } else {
         // resources
         IPath[] exclusions = cpEntry.getExclusionPatterns();
         assertNotNull(exclusions);
-        assertEquals("Classpath resource entry contains more or less than one exclusion pattern.", 1, exclusions.length);
-        assertEquals("Exclusion pattern is supposed to be '**' !", IPath.fromOSString("**"), exclusions[0]);
+        assertEquals(1, exclusions.length, "Classpath resource entry contains more or less than one exclusion pattern.");
+        assertEquals(IPath.fromOSString("**"), exclusions[0], "Exclusion pattern is supposed to be '**' !");
       }
     }
   }
@@ -421,18 +421,18 @@ public class ProjectConfigurationManagerTest extends AbstractMavenProjectTestCas
     WorkspaceHelpers.assertNoErrors(project);
 
     String projectEncoding = project.getDefaultCharset();
-    assertEquals("Encoding configured through Maven property not set on project", "ISO-8859-1", projectEncoding);
+    assertEquals("ISO-8859-1", projectEncoding, "Encoding configured through Maven property not set on project");
     String testfolderEncoding = project.getFolder(IPath.fromOSString("testfolder")).getDefaultCharset();
-    assertEquals("Encoding for folder should have been inherited from project", "ISO-8859-1", testfolderEncoding);
+    assertEquals("ISO-8859-1", testfolderEncoding, "Encoding for folder should have been inherited from project");
 
     copyContent(project, new File("projects/projectEncoding/p001/pom2.xml"), "pom.xml");
 
     MavenPlugin.getProjectConfigurationManager().updateProjectConfiguration(project, monitor);
 
     String projectEncodingChanged = project.getDefaultCharset();
-    assertEquals("Encoding configured through Maven property not set on project", "UTF-16", projectEncodingChanged);
+    assertEquals("UTF-16", projectEncodingChanged, "Encoding configured through Maven property not set on project");
     String testfolderEncodingChanged = project.getFolder(IPath.fromOSString("testfolder")).getDefaultCharset();
-    assertEquals("Encoding for folder should have been inherited from project", "UTF-16", testfolderEncodingChanged);
+    assertEquals("UTF-16", testfolderEncodingChanged, "Encoding for folder should have been inherited from project");
   }
 
   @Test
@@ -442,25 +442,25 @@ public class ProjectConfigurationManagerTest extends AbstractMavenProjectTestCas
 
     String containerProjectEncoding = project.getDefaultCharset();
     String containerTestfolderEncoding = project.getFolder(IPath.fromOSString("testfolder")).getDefaultCharset();
-    assertEquals("Encoding for folder should be the same as project encoding", containerProjectEncoding,
-        containerTestfolderEncoding);
+    assertEquals(containerProjectEncoding,
+        containerTestfolderEncoding, "Encoding for folder should be the same as project encoding");
 
     if(!"ISO-8859-1".equals(containerProjectEncoding)) {
       project.setDefaultCharset("ISO-8859-1", monitor);
     } else {
       project.setDefaultCharset("UTF-8", monitor);
     }
-    assertEquals("Encoding for folder should be the same as project encoding", containerProjectEncoding,
-        containerTestfolderEncoding);
+    assertEquals(containerProjectEncoding,
+        containerTestfolderEncoding, "Encoding for folder should be the same as project encoding");
 
     MavenPlugin.getProjectConfigurationManager().updateProjectConfiguration(project, monitor);
 
     String projectEncodingReverted = project.getDefaultCharset();
-    assertEquals("Project encoding not reverted to container defined", containerProjectEncoding,
-        projectEncodingReverted);
+    assertEquals(containerProjectEncoding,
+        projectEncodingReverted, "Project encoding not reverted to container defined");
     String testfolderEncodingReverted = project.getFolder(IPath.fromOSString("testfolder")).getDefaultCharset();
-    assertEquals("Folder encoding not reverted to container defined", containerTestfolderEncoding,
-        testfolderEncodingReverted);
+    assertEquals(containerTestfolderEncoding,
+        testfolderEncodingReverted, "Folder encoding not reverted to container defined");
   }
 
   @Test
@@ -474,9 +474,9 @@ public class ProjectConfigurationManagerTest extends AbstractMavenProjectTestCas
     MavenPlugin.getProjectConfigurationManager().updateProjectConfiguration(project, monitor);
 
     String testfolderEncoding = project.getFolder(IPath.fromOSString("testfolder")).getDefaultCharset();
-    assertEquals("Folder encoding set by user not kept", "ISO-8859-1", testfolderEncoding);
+    assertEquals("ISO-8859-1", testfolderEncoding, "Folder encoding set by user not kept");
     String testfileEncoding = project.getFile(IPath.fromOSString("testfolder/testfile.txt")).getCharset();
-    assertEquals("File encoding set by user not kept", "UTF-16", testfileEncoding);
+    assertEquals("UTF-16", testfileEncoding, "File encoding set by user not kept");
   }
 
   @Test
@@ -547,7 +547,7 @@ public class ProjectConfigurationManagerTest extends AbstractMavenProjectTestCas
       parentProject.refreshLocal(IResource.DEPTH_ONE, monitor);
       IFolder moduleFolder = parentProject.getFolder(moduleName);
       assertTrue(moduleFolder.exists());
-      assertFalse(moduleFolder + " should be visible", moduleFolder.isHidden());
+      assertFalse(moduleFolder.isHidden(), moduleFolder + " should be visible");
     } finally {
       preferences
           .putBoolean(MavenPreferenceConstants.P_HIDE_FOLDERS_OF_NESTED_PROJECTS, Boolean.valueOf(originalValue));
@@ -567,7 +567,7 @@ public class ProjectConfigurationManagerTest extends AbstractMavenProjectTestCas
       parentProject.refreshLocal(IResource.DEPTH_ONE, monitor);
       IFolder moduleFolder = parentProject.getFolder(moduleName);
       assertTrue(moduleFolder.exists());
-      assertTrue(moduleFolder + " should be hidden", moduleFolder.isHidden());
+      assertTrue(moduleFolder.isHidden(), moduleFolder + " should be hidden");
     } finally {
       preferences
           .putBoolean(MavenPreferenceConstants.P_HIDE_FOLDERS_OF_NESTED_PROJECTS, Boolean.valueOf(originalValue));
@@ -618,7 +618,7 @@ public class ProjectConfigurationManagerTest extends AbstractMavenProjectTestCas
       parentProject.refreshLocal(IResource.DEPTH_ONE, monitor);
       IFolder moduleFolder = parentProject.getFolder(moduleName);
       assertTrue(moduleFolder.exists());
-      assertTrue(moduleFolder + " should be hidden", moduleFolder.isHidden());
+      assertTrue(moduleFolder.isHidden(), moduleFolder + " should be hidden");
     } finally {
       preferences
           .putBoolean(MavenPreferenceConstants.P_HIDE_FOLDERS_OF_NESTED_PROJECTS, Boolean.valueOf(originalValue));

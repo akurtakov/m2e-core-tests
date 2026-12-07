@@ -11,17 +11,17 @@ import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.VERSION;
 import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.childEquals;
 import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.findChild;
 import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.performOnDOMDocument;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.After;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 
 import org.w3c.dom.Element;
 
@@ -60,10 +60,10 @@ import org.eclipse.m2e.core.ui.internal.util.ParentGatherer;
 import org.eclipse.m2e.core.ui.internal.util.ParentHierarchyEntry;
 import org.eclipse.m2e.editor.pom.MavenPomEditor;
 import org.eclipse.m2e.refactoring.exclude.ExcludeArtifactRefactoring;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 
 
-public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase {
+public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectJupiterTestCase {
 
   private static final String EXCLUDE_PATH = "projects/refactoring/exclude";
 
@@ -83,7 +83,7 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
   private MavenPomEditor editor = null;
 
   @Override
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     try {
       if(editor != null) {
@@ -111,11 +111,11 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
     new FindEditorRunnable(project.getFile("pom.xml")).open();
     ExcludeArtifactRefactoring refactoring = createRefactoring(project.getFile("pom.xml"), new ArtifactKey[] {MISSING});
     RefactoringStatus status = refactoring.checkInitialConditions(monitor);
-    assertEquals("Expected OK status from checkInitialConditions: ", RefactoringStatus.OK, status.getSeverity());
+    assertEquals(RefactoringStatus.OK, status.getSeverity(), "Expected OK status from checkInitialConditions: ");
 
     status = refactoring.checkFinalConditions(monitor);
-    assertEquals("Expected FATAL status from checkFinalConditions: ", RefactoringStatus.FATAL, status.getSeverity());
-    assertTrue("Refactoring Message", hasMessage("Unable to locate source for dependency.", status));
+    assertEquals(RefactoringStatus.FATAL, status.getSeverity(), "Expected FATAL status from checkFinalConditions: ");
+    assertTrue(hasMessage("Unable to locate source for dependency.", status), "Refactoring Message");
   }
 
   /*
@@ -129,19 +129,19 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
     new FindEditorRunnable(project.getFile("pom.xml")).open();
     ExcludeArtifactRefactoring refactoring = createRefactoring(project.getFile("pom.xml"), new ArtifactKey[] {VALID});
     RefactoringStatus status = refactoring.checkInitialConditions(monitor);
-    assertTrue("Expected OK status from checkInitialConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkInitialConditions: " + status.toString());
 
     status = refactoring.checkFinalConditions(monitor);
-    assertTrue("Expected OK status from checkFinalConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkFinalConditions: " + status.toString());
 
     Change change = refactoring.createChange(monitor);
     assertTrue(change.isEnabled());
 
-    assertTrue("Expected change to affect pom.xml", isAffected(project.getFile("pom.xml"), change));
+    assertTrue(isAffected(project.getFile("pom.xml"), change), "Expected change to affect pom.xml");
     Change undo = change.perform(monitor);
-    assertNotNull("Undo Operation", undo);
+    assertNotNull(undo, "Undo Operation");
 
-    assertTrue("pom has exclusion set", hasExclusionSet(editor, ROOT, VALID));
+    assertTrue(hasExclusionSet(editor, ROOT, VALID), "pom has exclusion set");
   }
 
   /*
@@ -156,19 +156,19 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
     new FindEditorRunnable(project.getFile("pom.xml")).open();
     ExcludeArtifactRefactoring refactoring = createRefactoring(project.getFile("pom.xml"), new ArtifactKey[] {VALID});
     RefactoringStatus status = refactoring.checkInitialConditions(monitor);
-    assertTrue("Expected OK status from checkInitialConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkInitialConditions: " + status.toString());
 
     status = refactoring.checkFinalConditions(monitor);
-    assertTrue("Expected OK status from checkFinalConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkFinalConditions: " + status.toString());
 
     Change change = refactoring.createChange(monitor);
     assertTrue(change.isEnabled());
 
-    assertTrue("Expected change to affect pom.xml", isAffected(project.getFile("pom.xml"), change));
+    assertTrue(isAffected(project.getFile("pom.xml"), change), "Expected change to affect pom.xml");
     Change undo = change.perform(monitor);
-    assertNotNull("Undo Operation", undo);
+    assertNotNull(undo, "Undo Operation");
 
-    assertTrue("pom has exclusion set", hasExclusionSet(editor, ROOT, VALID));
+    assertTrue(hasExclusionSet(editor, ROOT, VALID), "pom has exclusion set");
   }
 
   /*
@@ -184,19 +184,19 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
     new FindEditorRunnable(project.getFile("pom.xml")).open();
     ExcludeArtifactRefactoring refactoring = createRefactoring(project.getFile("pom.xml"), new ArtifactKey[] {VALID});
     RefactoringStatus status = refactoring.checkInitialConditions(monitor);
-    assertTrue("Expected OK status from checkInitialConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkInitialConditions: " + status.toString());
 
     status = refactoring.checkFinalConditions(monitor);
-    assertTrue("Expected OK status from checkFinalConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkFinalConditions: " + status.toString());
 
     Change change = refactoring.createChange(monitor);
     assertTrue(change.isEnabled());
 
-    assertTrue("Expected change to affect module's pom.xml", isAffected(project.getFile("pom.xml"), change));
+    assertTrue(isAffected(project.getFile("pom.xml"), change), "Expected change to affect module's pom.xml");
     Change undo = change.perform(monitor);
-    assertNotNull("Undo Operation", undo);
+    assertNotNull(undo, "Undo Operation");
 
-    assertTrue("pom has exclusion set", hasExclusionSet(editor, ROOT, VALID));
+    assertTrue(hasExclusionSet(editor, ROOT, VALID), "pom has exclusion set");
   }
 
   /*
@@ -213,21 +213,19 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
     new FindEditorRunnable(project.getFile("pom.xml")).open();
     ExcludeArtifactRefactoring refactoring = createRefactoring(project.getFile("pom.xml"), new ArtifactKey[] {VALID});
     RefactoringStatus status = refactoring.checkInitialConditions(monitor);
-    assertTrue("Expected OK status from checkInitialConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkInitialConditions: " + status.toString());
 
     status = refactoring.checkFinalConditions(monitor);
-    assertTrue("Expected OK status from checkFinalConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkFinalConditions: " + status.toString());
 
     Change change = refactoring.createChange(monitor);
     assertTrue(change.isEnabled());
-    assertTrue("Expected parent to be changed",
-        isAffected(getProject(projects, "workspaceParentWithDependencyModule").getFile("pom.xml"), change));
+    assertTrue(isAffected(getProject(projects, "workspaceParentWithDependencyModule").getFile("pom.xml"), change), "Expected parent to be changed");
 
     Change undo = change.perform(monitor);
-    assertNotNull("Undo Operation", undo);
+    assertNotNull(undo, "Undo Operation");
 
-    assertTrue("pom has exclusion set",
-        hasExclusionSet(getProject(projects, "workspaceParentWithDependencyModule"), ROOT, VALID));
+    assertTrue(hasExclusionSet(getProject(projects, "workspaceParentWithDependencyModule"), ROOT, VALID), "pom has exclusion set");
   }
 
   /*
@@ -242,19 +240,19 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
     new FindEditorRunnable(project.getFile("pom.xml")).open();
     ExcludeArtifactRefactoring refactoring = createRefactoring(project.getFile("pom.xml"), new ArtifactKey[] {VALID});
     RefactoringStatus status = refactoring.checkInitialConditions(monitor);
-    assertTrue("Expected OK status from checkInitialConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkInitialConditions: " + status.toString());
 
     status = refactoring.checkFinalConditions(monitor);
-    assertTrue("Expected OK status from checkFinalConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkFinalConditions: " + status.toString());
 
     Change change = refactoring.createChange(monitor);
     assertTrue(change.isEnabled());
 
-    assertTrue("Expected change to affect local pom.xml", isAffected(project.getFile("pom.xml"), change));
+    assertTrue(isAffected(project.getFile("pom.xml"), change), "Expected change to affect local pom.xml");
     Change undo = change.perform(monitor);
-    assertNotNull("Undo Operation", undo);
+    assertNotNull(undo, "Undo Operation");
 
-    assertTrue("pom has exclusion set", hasExclusionSet(editor, ROOT, VALID));
+    assertTrue(hasExclusionSet(editor, ROOT, VALID), "pom has exclusion set");
   }
 
   /*
@@ -269,23 +267,22 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
     ExcludeArtifactRefactoring refactoring = createRefactoring(project.getFile("pom.xml"),
         new ArtifactKey[] {VALID, MISSING});
     RefactoringStatus status = refactoring.checkInitialConditions(monitor);
-    assertEquals("Expected OK status from checkInitialConditions: ", RefactoringStatus.OK, status.getSeverity());
+    assertEquals(RefactoringStatus.OK, status.getSeverity(), "Expected OK status from checkInitialConditions: ");
 
     status = refactoring.checkFinalConditions(monitor);
-    assertEquals("Expected FATAL status from checkFinalConditions: ", RefactoringStatus.ERROR, status.getSeverity());
-    assertTrue("Missing Dependency Expected",
-        hasMessage(
+    assertEquals(RefactoringStatus.ERROR, status.getSeverity(), "Expected FATAL status from checkFinalConditions: ");
+    assertTrue(hasMessage(
             "Unable to locate source for dependency a-fake-artifact:that-should-never-exist:1.2.3 in the workspace.",
-            status));
+            status), "Missing Dependency Expected");
 
     Change change = refactoring.createChange(monitor);
     assertTrue(change.isEnabled());
 
-    assertTrue("Expected change to affect pom.xml", isAffected(project.getFile("pom.xml"), change));
+    assertTrue(isAffected(project.getFile("pom.xml"), change), "Expected change to affect pom.xml");
     Change undo = change.perform(monitor);
-    assertNotNull("Undo Operation", undo);
+    assertNotNull(undo, "Undo Operation");
 
-    assertTrue("pom has exclusion set", hasExclusionSet(editor, ROOT, VALID));
+    assertTrue(hasExclusionSet(editor, ROOT, VALID), "pom has exclusion set");
   }
 
   /*
@@ -303,20 +300,20 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
     ExcludeArtifactRefactoring refactoring = createRefactoring(module.getFile("pom.xml"),
         new ArtifactKey[] {VALID, VALID3});
     RefactoringStatus status = refactoring.checkInitialConditions(monitor);
-    assertTrue("Expected OK status from checkInitialConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkInitialConditions: " + status.toString());
 
     status = refactoring.checkFinalConditions(monitor);
-    assertTrue("Expected OK status from checkFinalConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkFinalConditions: " + status.toString());
 
     Change change = refactoring.createChange(monitor);
     assertTrue(change.isEnabled());
 
-    assertTrue("Expected change to affect pom.xml", isAffected(module.getFile("pom.xml"), change));
+    assertTrue(isAffected(module.getFile("pom.xml"), change), "Expected change to affect pom.xml");
     Change undo = change.perform(monitor);
-    assertNotNull("Undo Operation", undo);
+    assertNotNull(undo, "Undo Operation");
 
-    assertTrue("pom has exclusion set", hasExclusionSet(editor, ROOT, VALID));
-    assertTrue("pom has exclusion set", hasExclusionSet(editor, ROOT2, VALID3));
+    assertTrue(hasExclusionSet(editor, ROOT, VALID), "pom has exclusion set");
+    assertTrue(hasExclusionSet(editor, ROOT2, VALID3), "pom has exclusion set");
   }
 
   /*
@@ -331,20 +328,20 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
     ExcludeArtifactRefactoring refactoring = createRefactoring(project.getFile("pom.xml"),
         new ArtifactKey[] {VALID, VALID2});
     RefactoringStatus status = refactoring.checkInitialConditions(monitor);
-    assertTrue("Expected OK status from checkInitialConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkInitialConditions: " + status.toString());
 
     status = refactoring.checkFinalConditions(monitor);
-    assertTrue("Expected OK status from checkFinalConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkFinalConditions: " + status.toString());
 
     Change change = refactoring.createChange(monitor);
     assertTrue(change.isEnabled());
 
-    assertTrue("Expected change to affect pom.xml", isAffected(project.getFile("pom.xml"), change));
+    assertTrue(isAffected(project.getFile("pom.xml"), change), "Expected change to affect pom.xml");
     Change undo = change.perform(monitor);
-    assertNotNull("Undo Operation", undo);
+    assertNotNull(undo, "Undo Operation");
 
-    assertTrue("pom has exclusion set", hasExclusionSet(editor, ROOT, VALID));
-    assertTrue("pom has exclusion set", hasExclusionSet(editor, ROOT, VALID2));
+    assertTrue(hasExclusionSet(editor, ROOT, VALID), "pom has exclusion set");
+    assertTrue(hasExclusionSet(editor, ROOT, VALID2), "pom has exclusion set");
   }
 
   /*
@@ -359,19 +356,19 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
     new FindEditorRunnable(project.getFile("pom.xml")).open();
     ExcludeArtifactRefactoring refactoring = createRefactoring(project.getFile("pom.xml"), new ArtifactKey[] {VALID});
     RefactoringStatus status = refactoring.checkInitialConditions(monitor);
-    assertTrue("Expected OK status from checkInitialConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkInitialConditions: " + status.toString());
 
     status = refactoring.checkFinalConditions(monitor);
-    assertTrue("Expected OK status from checkFinalConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkFinalConditions: " + status.toString());
 
     Change change = refactoring.createChange(monitor);
     assertTrue(change.isEnabled());
 
-    assertTrue("Expected change to affect test-pom.xml", isAffected(project.getFile("pom.xml"), change));
+    assertTrue(isAffected(project.getFile("pom.xml"), change), "Expected change to affect test-pom.xml");
     Change undo = change.perform(monitor);
-    assertNotNull("Undo Operation", undo);
+    assertNotNull(undo, "Undo Operation");
 
-    assertTrue("pom has exclusion set", hasExclusionSet(editor, ROOT, VALID));
+    assertTrue(hasExclusionSet(editor, ROOT, VALID), "pom has exclusion set");
   }
 
   @Test
@@ -384,19 +381,19 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
     new FindEditorRunnable(module.getFile("pom.xml")).open();
     ExcludeArtifactRefactoring refactoring = createRefactoring(module.getFile("pom.xml"), new ArtifactKey[] {VALID});
     RefactoringStatus status = refactoring.checkInitialConditions(monitor);
-    assertTrue("Expected OK status from checkInitialConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkInitialConditions: " + status.toString());
 
     status = refactoring.checkFinalConditions(monitor);
-    assertTrue("Expected OK status from checkFinalConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkFinalConditions: " + status.toString());
 
     Change change = refactoring.createChange(monitor);
     assertTrue(change.isEnabled());
-    assertTrue("Expected module to be changed", isAffected(module.getFile("pom.xml"), change));
+    assertTrue(isAffected(module.getFile("pom.xml"), change), "Expected module to be changed");
 
     Change undo = change.perform(monitor);
-    assertNotNull("Undo Operation", undo);
+    assertNotNull(undo, "Undo Operation");
 
-    assertTrue("project has exclusion set", hasExclusionSet(module, ROOT, VALID));
+    assertTrue(hasExclusionSet(module, ROOT, VALID), "project has exclusion set");
   }
 
   @Test
@@ -410,17 +407,17 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectTestCase
     ExcludeArtifactRefactoring refactoring = createRefactoring(module.getFile("pom.xml"), new ArtifactKey[] {VALID},
         project.getFile("pom.xml"));
     RefactoringStatus status = refactoring.checkFinalConditions(monitor);
-    assertTrue("Expected OK status from checkFinalConditions: " + status.toString(), status.isOK());
+    assertTrue(status.isOK(), "Expected OK status from checkFinalConditions: " + status.toString());
 
     Change change = refactoring.createChange(monitor);
     assertTrue(change.isEnabled());
-    assertTrue("Expected module to be changed", isAffected(module.getFile("pom.xml"), change));
-    assertTrue("Expected module to be changed", isAffected(project.getFile("pom.xml"), change));
+    assertTrue(isAffected(module.getFile("pom.xml"), change), "Expected module to be changed");
+    assertTrue(isAffected(project.getFile("pom.xml"), change), "Expected module to be changed");
 
     Change undo = change.perform(monitor);
-    assertNotNull("Undo Operation", undo);
+    assertNotNull(undo, "Undo Operation");
 
-    assertTrue("project has exclusion set", hasExclusionSet(project, ROOT, VALID));
+    assertTrue(hasExclusionSet(project, ROOT, VALID), "project has exclusion set");
 
   }
 

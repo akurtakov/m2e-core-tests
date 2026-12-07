@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2011 Sonatype, Inc.
+ * Copyright (c) 2011, 2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,12 +13,12 @@
 
 package org.eclipse.m2e.tests;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.IOException;
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.jdt.core.IClasspathEntry;
@@ -26,7 +26,7 @@ import org.eclipse.jdt.core.IClasspathEntry;
 import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 
 
 /**
@@ -34,7 +34,7 @@ import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
  * 
  * @author Fred Bricon
  */
-public class ProfileSupportTest extends AbstractMavenProjectTestCase {
+public class ProfileSupportTest extends AbstractMavenProjectJupiterTestCase {
 
   /**
    * Checks the ! prefix deactivates a default activated profile
@@ -50,7 +50,7 @@ public class ProfileSupportTest extends AbstractMavenProjectTestCase {
     assertNoErrors(project);
 
     IClasspathEntry[] entries = getMavenContainerEntries(project);
-    assertEquals("Profile is deactivated, no classpath entries should be present", 0, entries.length);
+    assertEquals(0, entries.length, "Profile is deactivated, no classpath entries should be present");
 
     IMavenProjectFacade facade = MavenPlugin.getMavenProjectRegistry().getProject(project);
     List<String> inactiveProfiles = facade.getConfiguration().getInactiveProfileList();

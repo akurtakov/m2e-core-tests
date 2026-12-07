@@ -1,5 +1,5 @@
 /*************************************************************************************
- * Copyright (c) 2011-2014 Red Hat, Inc. and others.
+ * Copyright (c) 2011-2026 Red Hat, Inc. and others.
  * All rights reserved. This program and the accompanying materials 
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -15,8 +15,8 @@ package org.eclipse.m2e.tests.profiles;
 
 import java.io.File;
 
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
@@ -27,10 +27,10 @@ import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.profiles.core.internal.IProfileManager;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 
 
-public abstract class AbstractMavenProfileTest extends AbstractMavenProjectTestCase {
+public abstract class AbstractMavenProfileTest extends AbstractMavenProjectJupiterTestCase {
 
   protected IProfileManager profileManager;
 
@@ -39,7 +39,7 @@ public abstract class AbstractMavenProfileTest extends AbstractMavenProjectTestC
   private ServiceTracker<IProfileManager, IProfileManager> profileManagerTracker;
 
   @Override
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
     originalSettings = mavenConfiguration.getUserSettingsFile();
@@ -55,7 +55,7 @@ public abstract class AbstractMavenProfileTest extends AbstractMavenProjectTestC
   }
 
   @Override
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     profileManager = null;
     if(originalSettings != null) {

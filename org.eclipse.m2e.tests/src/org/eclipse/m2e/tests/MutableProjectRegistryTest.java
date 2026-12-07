@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008-2010 Sonatype, Inc.
+ * Copyright (c) 2008-2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,12 +13,12 @@
 
 package org.eclipse.m2e.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertSame;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 import java.util.Collection;
@@ -27,9 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TestName;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IProject;
@@ -48,16 +46,13 @@ import org.eclipse.m2e.core.internal.project.registry.MutableProjectRegistry;
 import org.eclipse.m2e.core.internal.project.registry.ProjectRegistry;
 import org.eclipse.m2e.core.internal.project.registry.ProjectRegistryReader;
 import org.eclipse.m2e.core.project.MavenProjectChangedEvent;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 
 
-public class MutableProjectRegistryTest extends AbstractMavenProjectTestCase {
+public class MutableProjectRegistryTest extends AbstractMavenProjectJupiterTestCase {
 
   private static final String WORKSPACE_STATE_SER = "workspaceState.ser";
   private IMaven maven = MavenPlugin.getMaven();
-
-  @Rule
-  public TestName name = new TestName();
 
   @Test
   public void testAddProject() throws Exception {
@@ -204,7 +199,7 @@ public class MutableProjectRegistryTest extends AbstractMavenProjectTestCase {
     delta.setProject(pom, newProjectFacade(pom));
     state.apply(delta);
 
-    File tmpDir = File.createTempFile("m2e-" + name.getMethodName(), "dir");
+    File tmpDir = File.createTempFile("m2e-" + testName, "dir");
     tmpDir.delete();
     tmpDir.mkdir();
     ProjectRegistryReader reader = new ProjectRegistryReader();
@@ -243,7 +238,7 @@ public class MutableProjectRegistryTest extends AbstractMavenProjectTestCase {
     delta.setCapabilities(pom, capabilities);
     state.apply(delta);
 
-    File tmpDir = File.createTempFile("m2e-" + name.getMethodName(), "dir");
+    File tmpDir = File.createTempFile("m2e-" + testName, "dir");
     tmpDir.delete();
     tmpDir.mkdir();
     ProjectRegistryReader reader = new ProjectRegistryReader();

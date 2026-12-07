@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2010 Sonatype, Inc.
+ * Copyright (c) 2010, 2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,15 +13,15 @@
 
 package org.eclipse.m2e.tests.internal.conversion;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertSame;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.runtime.IProgressMonitor;
@@ -58,11 +58,11 @@ public class ProjectConversionParticipantSorterTest {
     assertNotNull(sortedConverters);
     assertEquals(converters.size(), sortedConverters.size());
     String msg = "invalid converter position in " + sortedConverters.toString();
-    assertSame(msg, c2, sortedConverters.get(0));
-    assertSame(msg, c3, sortedConverters.get(1));
-    assertSame(msg, c1, sortedConverters.get(2));
-    assertSame(msg, c0, sortedConverters.get(3));
-    assertSame(msg, c4, sortedConverters.get(4));
+    assertSame(c2, sortedConverters.get(0), msg);
+    assertSame(c3, sortedConverters.get(1), msg);
+    assertSame(c1, sortedConverters.get(2), msg);
+    assertSame(c0, sortedConverters.get(3), msg);
+    assertSame(c4, sortedConverters.get(4), msg);
   }
 
   @Test
@@ -79,9 +79,9 @@ public class ProjectConversionParticipantSorterTest {
     assertNotNull(sortedConverters);
     assertEquals(converters.size(), sortedConverters.size());
     String msg = "invalid converter position in " + sortedConverters.toString();
-    assertSame(msg, c2, sortedConverters.get(0));
-    assertSame(msg, c1, sortedConverters.get(1));
-    assertSame(msg, c0, sortedConverters.get(2));
+    assertSame(c2, sortedConverters.get(0), msg);
+    assertSame(c1, sortedConverters.get(1), msg);
+    assertSame(c0, sortedConverters.get(2), msg);
   }
 
   @Test
@@ -98,10 +98,10 @@ public class ProjectConversionParticipantSorterTest {
     assertNotNull(sortedConverters);
     assertEquals(converters.size(), sortedConverters.size());
     String msg = "invalid converter position in " + sortedConverters.toString();
-    assertSame(msg, c2, sortedConverters.get(0));
-    assertSame(msg, c1, sortedConverters.get(1));
-    assertSame(msg, c0, sortedConverters.get(2));
-    assertSame(msg, c3, sortedConverters.get(3));
+    assertSame(c2, sortedConverters.get(0), msg);
+    assertSame(c1, sortedConverters.get(1), msg);
+    assertSame(c0, sortedConverters.get(2), msg);
+    assertSame(c3, sortedConverters.get(3), msg);
   }
 
   @Test

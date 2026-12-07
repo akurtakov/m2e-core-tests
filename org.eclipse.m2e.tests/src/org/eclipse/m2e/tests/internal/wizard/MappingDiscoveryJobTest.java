@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2015 Red Hat, Inc.
+ * Copyright (c) 2015, 2026 Red Hat, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,21 +13,21 @@
 
 package org.eclipse.m2e.tests.internal.wizard;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Collection;
 import java.util.Collections;
 import java.util.concurrent.TimeUnit;
 
-import org.junit.After;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.runtime.IProgressMonitor;
 
 import org.eclipse.m2e.core.internal.lifecyclemapping.discovery.LifecycleMappingDiscoveryRequest;
 import org.eclipse.m2e.core.ui.internal.wizards.MappingDiscoveryJob;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.JobHelpers;
 
 
@@ -36,12 +36,12 @@ import org.eclipse.m2e.tests.common.JobHelpers;
  *
  * @author Fred Bricon
  */
-public class MappingDiscoveryJobTest extends AbstractMavenProjectTestCase {
+public class MappingDiscoveryJobTest extends AbstractMavenProjectJupiterTestCase {
 
   MappingDiscoveryJobNoUI discoveryJob;
 
   @Override
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     discoveryJob = null;
     super.tearDown();
@@ -63,8 +63,8 @@ public class MappingDiscoveryJobTest extends AbstractMavenProjectTestCase {
     discoveryJob = new MappingDiscoveryJobNoUI(Collections.singleton(project));
     discoveryJob.schedule();
     JobHelpers.waitForJobs(job -> discoveryJob == job, (int) TimeUnit.SECONDS.toMillis(10));
-    assertEquals("MappingDiscoveryJob was " + (expectedResult ? "" : "not ") + "supposed to open", expectedResult,
-        discoveryJob.openedMappingWizard);
+    assertEquals(expectedResult,
+        discoveryJob.openedMappingWizard, "MappingDiscoveryJob was " + (expectedResult ? "" : "not ") + "supposed to open");
   }
 
   private static class MappingDiscoveryJobNoUI extends MappingDiscoveryJob {

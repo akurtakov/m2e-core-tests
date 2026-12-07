@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2015 Konrad Windszus.
+ * Copyright (c) 2015, 2026 Konrad Windszus.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -16,8 +16,8 @@ package org.eclipse.m2e.tests.launch;
 import java.io.File;
 import java.io.IOException;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IProjectDescription;
@@ -27,25 +27,25 @@ import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IPath;
 
 import org.eclipse.m2e.internal.launch.LaunchingUtils;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 
 
-public class LaunchingUtilsTest extends AbstractMavenProjectTestCase {
+public class LaunchingUtilsTest extends AbstractMavenProjectJupiterTestCase {
   @Test
   public void testGenerateProjectLocationVariableExpression() throws IOException, CoreException {
     IProject project = createExisting("simpleproject", "projects/simple-pom");
     String projectLocationWithVariable = LaunchingUtils.generateProjectLocationVariableExpression(project);
 
     String projectLocation = LaunchingUtils.substituteVar(projectLocationWithVariable);
-    Assert.assertEquals(project.getLocation().toOSString(), projectLocation);
+    Assertions.assertEquals(project.getLocation().toOSString(), projectLocation);
     // now move the projects location: the new location must be outside of the workspace folder, otherwise 
     // it is implicitly assumed this is an existing project in the workspace already!
     moveExistingProjectLocation(project,
         new File(workspace.getRoot().getLocation().toFile(), "../someotherprojectfolder"));
     String newProjectLocation = LaunchingUtils.substituteVar(projectLocationWithVariable);
-    Assert.assertNotEquals(newProjectLocation, projectLocation);
+    Assertions.assertNotEquals(newProjectLocation, projectLocation);
     // the resolved project location should still be valid
-    Assert.assertEquals(project.getLocation().toOSString(), newProjectLocation);
+    Assertions.assertEquals(project.getLocation().toOSString(), newProjectLocation);
   }
 
   /**

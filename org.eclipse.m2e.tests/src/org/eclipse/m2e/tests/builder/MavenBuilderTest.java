@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008-2010 Sonatype, Inc.
+ * Copyright (c) 2008-2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,17 +13,17 @@
 
 package org.eclipse.m2e.tests.builder;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IFolder;
@@ -43,11 +43,11 @@ import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.IMavenProjectRegistry;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
-public class MavenBuilderTest extends AbstractMavenProjectTestCase {
+public class MavenBuilderTest extends AbstractMavenProjectJupiterTestCase {
   @Test
   public void test001_standardLayout() throws Exception {
     deleteProject("resourcefiltering-p001");
@@ -154,7 +154,7 @@ public class MavenBuilderTest extends AbstractMavenProjectTestCase {
   }
 
   @Test
-  @Ignore
+  @Disabled
   public void _test006_testPluginProperties() throws Exception {
     deleteProject("resourcefiltering-p006");
     IProject project = createExisting("resourcefiltering-p006", "projects/resourcefiltering/p006");
@@ -183,7 +183,7 @@ public class MavenBuilderTest extends AbstractMavenProjectTestCase {
 
   // the test is disabled due to http://jira.codehaus.org/browse/MNGECLIPSE-839
   @Test
-  @Ignore
+  @Disabled
   public void _test008_classpathChange() throws Exception {
     deleteProject("resourcefiltering-p008");
     IProject project = createExisting("resourcefiltering-p008", "projects/resourcefiltering/p008");

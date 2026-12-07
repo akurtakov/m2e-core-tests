@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008-2010 Sonatype, Inc.
+ * Copyright (c) 2008-2026 Sonatype, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -24,15 +24,15 @@ import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.childMissingOrEq
 import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.findChild;
 import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.findChilds;
 import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.removeIfNoChildElement;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -46,7 +46,7 @@ import org.eclipse.m2e.core.ui.internal.editing.PomEdits;
 public class PomEditsTest {
   private IDOMModel tempModel;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     tempModel = (IDOMModel) StructuredModelManager.getModelManager().createUnManagedStructuredModelFor(
         "org.eclipse.m2e.core.pomFile");
@@ -138,12 +138,12 @@ public class PomEditsTest {
             "<dependency><artifactId>BBB</artifactId><tag4/></dependency>" + "</dependencies>");
     Element docElement = tempModel.getDocument().getDocumentElement();
 
-    assertNull("null parent should return null", findChild(null, "dependency"));
-    assertNull("missing child should return null", findChild(docElement, "missingElement"));
+    assertNull(findChild(null, "dependency"), "null parent should return null");
+    assertNull(findChild(docElement, "missingElement"), "missing child should return null");
 
     Element dep = findChild(docElement, "dependency");
-    assertNotNull("Expected node found", dep);
-    assertEquals("Node type", "dependency", dep.getLocalName());
+    assertNotNull(dep, "Expected node found");
+    assertEquals("dependency", dep.getLocalName(), "Node type");
     // Should return first match
     assertDependencyChild(null, "AAA", "BBB", "tag1", dep);
   }
@@ -158,13 +158,13 @@ public class PomEditsTest {
             "<dependency><artifactId>BBB</artifactId><tag4/></dependency>" + "</dependencies>");
     Element docElement = tempModel.getDocument().getDocumentElement();
 
-    assertTrue("null parent should return empty list", findChilds(null, "dependency").isEmpty());
-    assertTrue("missing child should return empty list", findChilds(docElement, "missingElement").isEmpty());
+    assertTrue(findChilds(null, "dependency").isEmpty(), "null parent should return empty list");
+    assertTrue(findChilds(docElement, "missingElement").isEmpty(), "missing child should return empty list");
 
     List<Element> dep = findChilds(docElement, "dependency");
-    assertEquals("Children found", 4, dep.size());
+    assertEquals(4, dep.size(), "Children found");
     for(Element d : dep) {
-      assertEquals("Node type", "dependency", d.getLocalName());
+      assertEquals("dependency", d.getLocalName(), "Node type");
     }
     // Should return first match
     assertDependencyChild("Unexpected child", "AAA", "BBB", "tag1", dep.get(0));
@@ -175,15 +175,15 @@ public class PomEditsTest {
 
   private static void assertDependencyChild(String msg, String groupId, String artifactId, String tag, Element dep) {
     if(groupId != null) {
-      assertEquals(msg + ":groupId", groupId, PomEdits.getTextValue(findChild(dep, "groupId")));
+      assertEquals(groupId, PomEdits.getTextValue(findChild(dep, "groupId")), msg + ":groupId");
     } else {
-      assertNull(msg + ":groupId", findChild(dep, "groupId"));
+      assertNull(findChild(dep, "groupId"), msg + ":groupId");
     }
     if(artifactId != null) {
-      assertEquals(msg + ":artifactId", artifactId, PomEdits.getTextValue(findChild(dep, "artifactId")));
+      assertEquals(artifactId, PomEdits.getTextValue(findChild(dep, "artifactId")), msg + ":artifactId");
     } else {
-      assertNull(msg + ":artifactId", findChild(dep, "artifactId"));
+      assertNull(findChild(dep, "artifactId"), msg + ":artifactId");
     }
-    assertNotNull(msg + ":tag", findChild(dep, tag));
+    assertNotNull(findChild(dep, tag), msg + ":tag");
   }
 }

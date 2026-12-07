@@ -1,18 +1,18 @@
 
 package org.eclipse.m2e.tests.builder;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
 import org.eclipse.core.resources.IncrementalProjectBuilder;
 
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 
 
-public class BuildContextLifecycleTest extends AbstractMavenProjectTestCase {
+public class BuildContextLifecycleTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testBuildContextRefreshProject() throws Exception {
@@ -34,6 +34,6 @@ public class BuildContextLifecycleTest extends AbstractMavenProjectTestCase {
       return res.getType() == IResource.PROJECT;
     }, IResource.DEPTH_ONE);
 
-    assertEquals("Created resource was not made visible", -1, initialTestResourcesCount[0]);
+    assertEquals(-1, initialTestResourcesCount[0], "Created resource was not made visible");
   }
 }

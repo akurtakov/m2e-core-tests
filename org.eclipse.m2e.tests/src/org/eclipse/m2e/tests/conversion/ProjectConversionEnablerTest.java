@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2013 IBM Corporation and others.
+ * Copyright (c) 2013, 2026 IBM Corporation and others.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,14 +13,14 @@
 
 package org.eclipse.m2e.tests.conversion;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.runtime.IStatus;
@@ -48,13 +48,13 @@ public class ProjectConversionEnablerTest extends AbstractProjectConversionTestC
     deleteProject(projectName);
     //Import existing regular Eclipse project
     IProject project = createExisting(projectName, "projects/conversion/" + projectName);
-    assertTrue(projectName + " was not created!", project.exists());
+    assertTrue(project.exists(), projectName + " was not created!");
     assertNoErrors(project);
 
     IProjectConversionManager pcm = MavenPlugin.getProjectConversionManager();
     IProjectConversionEnabler en = pcm.getConversionEnablerForProject(project);
     String className = en.getClass().getSimpleName();
-    assertEquals("The class found is incorrect:" + className, "FooEnabler70", className);
+    assertEquals("FooEnabler70", className, "The class found is incorrect:" + className);
     assertNotNull(en.canBeConverted(project));
     assertTrue(en.canBeConverted(project).isOK());
     List<String> packagings = en.getPackagingTypes(project);
@@ -72,13 +72,13 @@ public class ProjectConversionEnablerTest extends AbstractProjectConversionTestC
     deleteProject(projectName);
     //Import existing regular Eclipse project
     IProject project = createExisting(projectName, "projects/conversion/" + projectName);
-    assertTrue(projectName + " was not created!", project.exists());
+    assertTrue(project.exists(), projectName + " was not created!");
     assertNoErrors(project);
 
     IProjectConversionManager pcm = MavenPlugin.getProjectConversionManager();
     IProjectConversionEnabler en = pcm.getConversionEnablerForProject(project);
     String className = en.getClass().getSimpleName();
-    assertEquals("The class found is incorrect:" + className, "MavenLayoutEnabler60", className);
+    assertEquals("MavenLayoutEnabler60", className, "The class found is incorrect:" + className);
     assertNotNull(en.canBeConverted(project));
     assertEquals(IStatus.ERROR, en.canBeConverted(project).getSeverity());
     assertEquals(MavenLayoutEnablerBase.ERR_MSG, en.canBeConverted(project).getMessage());
@@ -96,12 +96,12 @@ public class ProjectConversionEnablerTest extends AbstractProjectConversionTestC
     deleteProject(projectName);
     //Import existing regular Eclipse project
     IProject project = createExisting(projectName, "projects/conversion/" + projectName);
-    assertTrue(projectName + " was not created!", project.exists());
+    assertTrue(project.exists(), projectName + " was not created!");
     assertNoErrors(project);
 
     IProjectConversionManager pcm = MavenPlugin.getProjectConversionManager();
     IProjectConversionEnabler en = pcm.getConversionEnablerForProject(project);
-    assertNull("An enabler should have not be found", en);
+    assertNull(en, "An enabler should have not be found");
   }
 
   // The following are the enablers used by the tests in this class.

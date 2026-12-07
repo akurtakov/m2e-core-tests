@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2012, 2024 Red Hat, Inc.
+ * Copyright (c) 2012, 2026 Red Hat, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -13,12 +13,12 @@
 
 package org.eclipse.m2e.tests.conversion;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.util.Hashtable;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
@@ -98,7 +98,7 @@ public class ProjectConversionTest extends AbstractProjectConversionTestCase {
     deleteProject(projectName);
     String srcDir = "projects/conversion/" + projectName;
     IProject project = createExisting(projectName, srcDir);
-    assertTrue(projectName + " was not created!", project.exists());
+    assertTrue(project.exists(), projectName + " was not created!");
     assertNoErrors(project);
     String svnDir = "JavaSource/foo/.svn";
     FileHelpers.copyDir(new File(srcDir, svnDir), project.getFolder(svnDir).getLocation().toFile(), pathname -> true);
@@ -113,7 +113,7 @@ public class ProjectConversionTest extends AbstractProjectConversionTestCase {
 
     //Import existing regular Eclipse project
     IProject project = createExisting(projectName, "projects/conversion/" + projectName);
-    assertTrue(projectName + " was not created!", project.exists());
+    assertTrue(project.exists(), projectName + " was not created!");
     assertNoErrors(project);
 
     //Check the project converts and builds correctly
