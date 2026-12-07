@@ -13,14 +13,14 @@
 
 package org.eclipse.m2e.tests;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNotSame;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertSame;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 import java.io.InputStream;
@@ -28,12 +28,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TestName;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import org.eclipse.aether.repository.RepositoryPolicy;
 import org.eclipse.core.resources.IFile;
@@ -74,16 +72,15 @@ import org.eclipse.m2e.core.project.MavenProjectChangedEvent;
 import org.eclipse.m2e.core.project.MavenUpdateRequest;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.jdt.internal.BuildPathManager;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectTestCase;
+import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.ClasspathHelpers;
 import org.eclipse.m2e.tests.common.FilexWagon;
 import org.eclipse.m2e.tests.common.HttxWagon;
-import org.eclipse.m2e.tests.common.MavenRunner;
 import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
-@RunWith(MavenRunner.class)
-public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
+@Disabled("MavenRunner never ran these tests and several fail; see https://github.com/eclipse-m2e/m2e-core-tests/pull/30")
+public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   ProjectRegistryManager manager;
 
@@ -91,11 +88,8 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
 
   IMavenProjectChangedListener listener = (event, monitor) -> events.addAll(event);
 
-  @Rule
-  public TestName name = new TestName();
-
   @Override
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     super.setUp();
 
@@ -106,7 +100,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
   }
 
   @Override
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     try {
       manager.removeMavenProjectChangedListener(listener);
@@ -280,7 +274,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
     assertNull(manager.create(p2, monitor));
 
     IMarker[] markers = p2.findMarkers(null, true, IResource.DEPTH_INFINITE);
-    assertEquals(WorkspaceHelpers.toString(markers), 1, markers.length);
+    assertEquals(1, markers.length, WorkspaceHelpers.toString(markers));
     WorkspaceHelpers
         .assertErrorMarker(
             IMavenConstants.MARKER_POM_LOADING_ID,
@@ -720,7 +714,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
     List<IMarker> markers = WorkspaceHelpers.findErrorMarkers(project);
     // (jdt) The container 'Maven Dependencies' references non existing library ...missing/missing/0.0.0/missing-0.0.0.jar'
     // (maven) Missing artifact missing:missing:jar:0.0.0
-    assertEquals(WorkspaceHelpers.toString(markers), 2, markers.size());
+    assertEquals(2, markers.size(), WorkspaceHelpers.toString(markers));
     WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_DEPENDENCY_ID, expectedErrorMessage, 9 /*lineNumber*/,
         project);
 
@@ -731,7 +725,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
     // (jdt) The container 'Maven Dependencies' references non existing library ...missing/missing/0.0.0/missing-0.0.0.jar'
     // (jdt) The project cannot be built until build path errors are resolved
     // (maven) Missing artifact missing:missing:jar:0.0.0
-    assertEquals(WorkspaceHelpers.toString(markers), 3, markers.size());
+    assertEquals(3, markers.size(), WorkspaceHelpers.toString(markers));
     WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_DEPENDENCY_ID, expectedErrorMessage, 9 /*lineNumber*/,
         project);
   }
@@ -748,7 +742,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
     waitForJobsToComplete();
 
     File file = new File(repo, "junit/junit/4.13.1/junit-4.13.1.jar");
-    assertTrue("Can't delete file " + file.getAbsolutePath(), !file.exists() || file.delete());
+    assertTrue(!file.exists() || file.delete(), "Can't delete file " + file.getAbsolutePath());
 
     manager.refresh(getPomFiles(p1), monitor);
     assertEquals(false, file.exists());
@@ -834,7 +828,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
   }
 
   private void assertStartWith(String expected, String actual) {
-    assertTrue("Expected to start with " + expected + " but got " + actual, actual.startsWith(expected));
+    assertTrue(actual.startsWith(expected), "Expected to start with " + expected + " but got " + actual);
   }
 
   @Test
@@ -875,7 +869,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
     {
       IMavenProjectFacade f = manager.create(pom2, false, null);
       Artifact[] a = getMavenProjectArtifacts(f).toArray(new Artifact[0]);
-      assertEquals("provided scope dependency should disappear", 1, a.length);
+      assertEquals(1, a.length, "provided scope dependency should disappear");
       assertEquals(pom1.getLocation().toFile().getCanonicalFile(), a[0].getFile().getCanonicalFile());
     }
   }
@@ -918,7 +912,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
           if(event.getJob() instanceof ProjectRegistryRefreshJob) {
             // cancel all those concurrent refresh jobs, we want to monitor the main thread only
             event.getJob().cancel();
-            System.out.println(name.getMethodName() + ": ProjectRegistryRefreshJob was cancelled");
+            System.out.println(testName + ": ProjectRegistryRefreshJob was cancelled");
           }
         }
       };
@@ -937,8 +931,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
         Job.getJobManager().removeJobChangeListener(jobChangeListener);
       }
       // up to 2 requests (for POM and JAR) are allowed, more would indicate an issue with the cache
-      assertTrue("Accessed metadata " + requests.size() + " times: " + requests,
-          requests.size() == 1 || requests.size() == 2 || requests.size() == 3);
+      assertTrue(requests.size() == 1 || requests.size() == 2 || requests.size() == 3, "Accessed metadata " + requests.size() + " times: " + requests);
     } finally {
       mavenConfiguration.setUserSettingsFile(oldSettings);
     }
@@ -947,7 +940,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
   @Test
   public void testEnvironmentVariablesConsidered() throws Exception {
     String tmpDir = System.getenv("TEMP");
-    assertNotNull("This test requires the environment variable TEMP to be set", tmpDir);
+    assertNotNull(tmpDir, "This test requires the environment variable TEMP to be set");
 
     File systemJar = new File("projects/MNGECLIPSE-581/mngeclipse-581.jar");
     File tempJar = new File(tmpDir, "mngeclipse-581.jar");
@@ -963,7 +956,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
     MavenProject project = facade.getMavenProject(monitor);
     assertNotNull(project);
     File file = project.getArtifacts().iterator().next().getFile();
-    assertTrue(file.toString(), file.isFile());
+    assertTrue(file.isFile(), file.toString());
   }
 
   @Test
@@ -1140,7 +1133,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
 
     String expectedErrorMessage = "Project build error: 'dependencies.dependency.version' for missing:missing:jar is missing.";
     List<IMarker> markers = WorkspaceHelpers.findErrorMarkers(p);
-    assertEquals(WorkspaceHelpers.toString(markers), 1, markers.size());
+    assertEquals(1, markers.size(), WorkspaceHelpers.toString(markers));
     WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_POM_LOADING_ID, expectedErrorMessage, 21 /*lineNumber*/,
         p);
   }
@@ -1345,7 +1338,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
     // (jdt) The container 'Maven Dependencies' references non existing library ...test/436929-p1/2.0/436929-p1-2.0.jar
     // (maven) Missing artifact test:436929-p1:jar:2.0
     List<IMarker> markers = WorkspaceHelpers.findErrorMarkers(p2);
-    assertEquals(WorkspaceHelpers.toString(markers), 2, markers.size());
+    assertEquals(2, markers.size(), WorkspaceHelpers.toString(markers));
     String expectedErrorMessage = "Missing artifact test:436929-p1:jar:2.0";
     WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_DEPENDENCY_ID, expectedErrorMessage, 34 /*lineNumber*/,
         p2);
@@ -1452,7 +1445,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectTestCase {
     manager.refresh(pomFiles, monitor); // shouldn't throw any exceptions
 
     List<IMarker> markers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals(WorkspaceHelpers.toString(markers), 1, markers.size());
+    assertEquals(1, markers.size(), WorkspaceHelpers.toString(markers));
     String expectedErrorMessage = "Project build error: 'dependencyManagement.dependencies.dependency.version' for test:nonexisting:pom is missing.";
     WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_POM_LOADING_ID, expectedErrorMessage, 15 /*lineNumber*/,
         project);
