@@ -1,6 +1,8 @@
 
 package org.eclipse.m2e.tests.lifecycle;
 
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.importMavenProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -12,19 +14,27 @@ import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 
+import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
+import org.eclipse.m2e.core.project.IProjectConfigurationManager;
 import org.eclipse.m2e.core.project.configurator.AbstractBuildParticipant;
 import org.eclipse.m2e.core.project.configurator.AbstractProjectConfigurator;
 import org.eclipse.m2e.core.project.configurator.ILifecycleMapping;
 import org.eclipse.m2e.core.project.configurator.MojoExecutionBuildParticipant;
 import org.eclipse.m2e.core.project.configurator.MojoExecutionKey;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
+import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 import org.eclipse.m2e.tests.configurators.TestProjectConfigurator;
 
 
-public class PluginExecutionActionsTest extends AbstractLifecycleMappingJupiterTest {
+@MavenProjectTest
+@RequireMavenExecutionContext
+public class PluginExecutionActionsTest {
+
+  private final IProjectConfigurationManager projectConfigurationManager = MavenPlugin.getProjectConfigurationManager();
+
   @Test
   public void testMojoExecutionIgnore() throws Exception {
     IMavenProjectFacade facade = importMavenProject(

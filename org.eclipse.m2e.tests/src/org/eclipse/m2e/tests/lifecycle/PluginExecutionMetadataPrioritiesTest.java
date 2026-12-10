@@ -1,6 +1,9 @@
 
 package org.eclipse.m2e.tests.lifecycle;
 
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.importMavenProject;
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.loadLifecycleMappingMetadataSource;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -18,23 +21,29 @@ import org.eclipse.core.resources.IResource;
 
 import org.codehaus.plexus.util.xml.pull.XmlPullParserException;
 
+import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.internal.lifecyclemapping.LifecycleMappingFactory;
 import org.eclipse.m2e.core.internal.lifecyclemapping.model.LifecycleMappingMetadataSource;
 import org.eclipse.m2e.core.internal.lifecyclemapping.model.io.xpp3.LifecycleMappingMetadataSourceXpp3Reader;
 import org.eclipse.m2e.core.internal.markers.SourceLocation;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
+import org.eclipse.m2e.core.project.IProjectConfigurationManager;
 import org.eclipse.m2e.core.project.configurator.ILifecycleMapping;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
+import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 import org.eclipse.m2e.tests.configurators.TestLifecycleMapping;
 
 
-public class PluginExecutionMetadataPrioritiesTest extends AbstractLifecycleMappingJupiterTest {
-  @Override
+@MavenProjectTest
+@RequireMavenExecutionContext
+public class PluginExecutionMetadataPrioritiesTest {
+
+  private final IProjectConfigurationManager projectConfigurationManager = MavenPlugin.getProjectConfigurationManager();
+
   @AfterEach
   public void tearDown() throws Exception {
-    super.tearDown();
     // ensure there is no workspace lifecycle mapping
     LifecycleMappingFactory.writeWorkspaceMetadata(new LifecycleMappingMetadataSource());
   }

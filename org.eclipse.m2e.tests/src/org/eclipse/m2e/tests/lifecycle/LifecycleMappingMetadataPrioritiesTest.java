@@ -1,6 +1,8 @@
 
 package org.eclipse.m2e.tests.lifecycle;
 
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.importMavenProject;
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.loadLifecycleMappingMetadataSource;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -17,12 +19,15 @@ import org.eclipse.m2e.core.internal.lifecyclemapping.LifecycleMappingFactory;
 import org.eclipse.m2e.core.internal.lifecyclemapping.model.LifecycleMappingMetadataSource;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.configurator.ILifecycleMapping;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
+import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 import org.eclipse.m2e.tests.configurators.TestLifecycleMapping;
 
 
-public class LifecycleMappingMetadataPrioritiesTest extends AbstractLifecycleMappingJupiterTest {
+@MavenProjectTest
+@RequireMavenExecutionContext
+public class LifecycleMappingMetadataPrioritiesTest {
 
   // Tests lifecycle mapping declared in default lifecycle mapping metadata
   @Test

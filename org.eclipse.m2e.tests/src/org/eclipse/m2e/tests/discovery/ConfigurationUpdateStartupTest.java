@@ -13,6 +13,10 @@
 
 package org.eclipse.m2e.tests.discovery;
 
+import static org.eclipse.m2e.tests.common.FileHelpers.copyDir;
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.importMavenProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -32,25 +36,24 @@ import org.eclipse.ui.internal.Workbench;
 
 import org.eclipse.m2e.internal.discovery.DiscoveryActivator;
 import org.eclipse.m2e.internal.discovery.startup.UpdateConfigurationStartup;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
+import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 
 
-public class ConfigurationUpdateStartupTest extends AbstractLifecycleMappingJupiterTest {
+@MavenProjectTest
+@RequireMavenExecutionContext
+public class ConfigurationUpdateStartupTest {
 
   private static final String BASE_DIR = "projects/updateConfigurationStartupTest/";
 
-  @Override
   @BeforeEach
   public void setUp() throws Exception {
-    super.setUp();
     UpdateConfigurationStartup.enableStartup();
     UpdateConfigurationStartup.clearSavedProjects();
   }
 
-  @Override
   @AfterEach
   public void tearDown() throws Exception {
-    super.tearDown();
     UpdateConfigurationStartup.clearSavedProjects();
     UpdateConfigurationStartup.enableStartup();
   }

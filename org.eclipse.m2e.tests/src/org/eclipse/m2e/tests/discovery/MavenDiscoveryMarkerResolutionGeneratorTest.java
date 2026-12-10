@@ -1,6 +1,12 @@
 
 package org.eclipse.m2e.tests.discovery;
 
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.getNotCoveredMojoExecutions;
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.importMavenProject;
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.loadLifecycleMappingMetadataSource;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProjects;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -21,25 +27,30 @@ import org.eclipse.ui.IMarkerResolution;
 import org.eclipse.ui.IMarkerResolutionGenerator2;
 import org.eclipse.ui.views.markers.WorkbenchMarkerResolution;
 
+import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.internal.lifecyclemapping.LifecycleMappingFactory;
 import org.eclipse.m2e.core.internal.lifecyclemapping.model.LifecycleMappingMetadataSource;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
+import org.eclipse.m2e.core.project.IMavenProjectRegistry;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.core.project.configurator.MojoExecutionKey;
 import org.eclipse.m2e.internal.discovery.markers.MavenDiscoveryMarkerResolutionGenerator;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
+import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
-public class MavenDiscoveryMarkerResolutionGeneratorTest extends AbstractLifecycleMappingJupiterTest {
+@MavenProjectTest
+@RequireMavenExecutionContext
+public class MavenDiscoveryMarkerResolutionGeneratorTest {
+
+  private final IMavenProjectRegistry mavenProjectManager = MavenPlugin.getMavenProjectRegistry();
 
   IMarkerResolutionGenerator2 generator;
 
-  @Override
   @BeforeEach
   public void setUp() throws Exception {
-    super.setUp();
     generator = new MavenDiscoveryMarkerResolutionGenerator();
   }
 
@@ -54,7 +65,7 @@ public class MavenDiscoveryMarkerResolutionGeneratorTest extends AbstractLifecyc
 
     IMarker[] errorMarkers = project.findMarkers(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, true,
         IResource.DEPTH_INFINITE);
-    assertEquals(1, errorMarkers.length, "Error markers : " + toString(errorMarkers));
+    assertEquals(1, errorMarkers.length, "Error markers : " + WorkspaceHelpers.toString(errorMarkers));
 
     String expectedErrorMessage = "Project configurator \"no such project configurator id for test-lifecyclemapping-plugin:test-goal-for-eclipse-extension2 - embedded from pom\" required by plugin execution \"org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-for-eclipse-extension2 (execution: default-test-goal-for-eclipse-extension2, phase: compile)\" is not available. To enable full functionality, install the project configurator and run Maven->Update Project Configuration.";
     IMarker marker = WorkspaceHelpers.assertMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID, -1, expectedErrorMessage,
@@ -77,7 +88,7 @@ public class MavenDiscoveryMarkerResolutionGeneratorTest extends AbstractLifecyc
     IProject project = facade.getProject();
 
     List<IMarker> errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals(1, errorMarkers.size(), "Error markers :" + toString(errorMarkers));
+    assertEquals(1, errorMarkers.size(), "Error markers :" + WorkspaceHelpers.toString(errorMarkers));
 
     String expectedErrorMessage = "Lifecycle mapping \"lifecycleId\" is not available. To enable full functionality, install the lifecycle mapping and run Maven->Update Project Configuration.";
     IMarker marker = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_LIFECYCLEMAPPING_ID,

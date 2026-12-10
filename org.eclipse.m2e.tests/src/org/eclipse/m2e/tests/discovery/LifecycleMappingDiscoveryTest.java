@@ -1,6 +1,9 @@
 
 package org.eclipse.m2e.tests.discovery;
 
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.loadLifecycleMappingMetadataSource;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -38,7 +41,8 @@ import org.eclipse.m2e.core.ui.internal.wizards.LifecycleMappingDiscoveryHelper;
 import org.eclipse.m2e.internal.discovery.InstallCatalogItemMavenDiscoveryProposal;
 import org.eclipse.m2e.internal.discovery.MavenDiscovery;
 import org.eclipse.m2e.internal.discovery.MavenDiscoveryService;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
+import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 
 
 /**
@@ -46,7 +50,9 @@ import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
  * 
  * @author Fred Bricon
  */
-public class LifecycleMappingDiscoveryTest extends AbstractLifecycleMappingJupiterTest {
+@MavenProjectTest
+@RequireMavenExecutionContext
+public class LifecycleMappingDiscoveryTest {
 
   private LifecycleMappingMetadataSource readLifecycleMappingMetadata(String pathname) throws Exception {
     if(pathname == null) {

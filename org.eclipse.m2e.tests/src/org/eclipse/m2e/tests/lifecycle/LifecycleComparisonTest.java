@@ -1,6 +1,9 @@
 
 package org.eclipse.m2e.tests.lifecycle;
 
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.calculateLifecycleMapping;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -13,10 +16,14 @@ import org.eclipse.m2e.core.internal.lifecyclemapping.LifecycleMappingFactory;
 import org.eclipse.m2e.core.internal.lifecyclemapping.LifecycleMappingResult;
 import org.eclipse.m2e.core.internal.project.LifecycleMappingConfiguration;
 import org.eclipse.m2e.core.internal.project.registry.MavenProjectFacade;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
+import org.eclipse.m2e.tests.common.LifecycleMappingHelpers;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
+import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 
 
-public class LifecycleComparisonTest extends AbstractLifecycleMappingJupiterTest {
+@MavenProjectTest
+@RequireMavenExecutionContext
+public class LifecycleComparisonTest {
   @Test
   public void testSameProject() throws Exception {
     IProject project = createExisting("LifecycleComparisonTest", "projects/lifecyclemapping/lifecyclecomparison");
@@ -47,8 +54,8 @@ public class LifecycleComparisonTest extends AbstractLifecycleMappingJupiterTest
     assertTrue(LifecycleMappingFactory.isLifecycleMappingChanged(facadeB, facadeA, monitor));
   }
 
-  protected MavenProjectFacade newMavenProjectFacade(IProject project, String path) throws CoreException {
-    MavenProjectFacade facade = super.newMavenProjectFacade(project.getFile(path));
+  private static MavenProjectFacade newMavenProjectFacade(IProject project, String path) throws CoreException {
+    MavenProjectFacade facade = LifecycleMappingHelpers.newMavenProjectFacade(project.getFile(path));
     LifecycleMappingResult mappingResult = calculateLifecycleMapping(facade);
     assertFalse(mappingResult.hasProblems(), mappingResult.getProblems().toString());
     facade.setLifecycleMappingId(mappingResult.getLifecycleMappingId());

@@ -13,6 +13,16 @@
 
 package org.eclipse.m2e.tests.lifecycle;
 
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.calculateLifecycleMapping;
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.getNotCoveredMojoExecutions;
+import static org.eclipse.m2e.tests.common.LifecycleMappingHelpers.importMavenProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProjects;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.withDefaultLifecycleMapping;
+import static org.eclipse.m2e.tests.common.WorkspaceHelpers.assertNoErrors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -49,7 +59,9 @@ import org.codehaus.plexus.util.xml.Xpp3DomBuilder;
 import org.apache.maven.plugin.MojoExecution;
 import org.apache.maven.project.MavenProject;
 
+import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.embedder.ArtifactKey;
+import org.eclipse.m2e.core.embedder.IMavenConfiguration;
 import org.eclipse.m2e.core.embedder.IMavenExecutionContext;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.internal.MavenPluginActivator;
@@ -72,6 +84,8 @@ import org.eclipse.m2e.core.internal.project.registry.ProjectRegistryManager;
 import org.eclipse.m2e.core.lifecyclemapping.model.IPluginExecutionMetadata;
 import org.eclipse.m2e.core.lifecyclemapping.model.PluginExecutionAction;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
+import org.eclipse.m2e.core.project.IMavenProjectRegistry;
+import org.eclipse.m2e.core.project.IProjectConfigurationManager;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.core.project.configurator.AbstractBuildParticipant;
 import org.eclipse.m2e.core.project.configurator.AbstractCustomizableLifecycleMapping;
@@ -83,7 +97,9 @@ import org.eclipse.m2e.core.project.configurator.MojoExecutionKey;
 import org.eclipse.m2e.core.project.configurator.NoopLifecycleMapping;
 import org.eclipse.m2e.jdt.internal.JarLifecycleMapping;
 import org.eclipse.m2e.jdt.internal.JavaProjectConfigurator;
-import org.eclipse.m2e.tests.common.AbstractLifecycleMappingJupiterTest;
+import org.eclipse.m2e.tests.common.LifecycleMappingHelpers;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
+import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 import org.eclipse.m2e.tests.configurators.TestBuildParticipant;
 import org.eclipse.m2e.tests.configurators.TestLifecycleMapping;
@@ -91,7 +107,14 @@ import org.eclipse.m2e.tests.configurators.TestProjectConfigurator;
 import org.eclipse.m2e.tests.configurators.TestProjectConfigurator2;
 
 
-public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
+@MavenProjectTest
+@RequireMavenExecutionContext
+public class LifecycleMappingTest {
+
+  private final IMavenConfiguration mavenConfiguration = MavenPlugin.getMavenConfiguration();
+  private final IMavenProjectRegistry mavenProjectManager = MavenPlugin.getMavenProjectRegistry();
+  private final IProjectConfigurationManager projectConfigurationManager = MavenPlugin.getProjectConfigurationManager();
+
   @Test
   public void testLifecycleMappingSpecifiedInMetadata() throws Exception {
     IMavenProjectFacade facade = importMavenProject("projects/lifecyclemapping/lifecycleMappingMetadata",
@@ -520,10 +543,10 @@ public class LifecycleMappingTest extends AbstractLifecycleMappingJupiterTest {
     // [2] Plugin execution not covered by lifecycle configuration: org.eclipse.m2e.test.lifecyclemapping:test-lifecyclemapping-plugin:1.0.0:test-goal-2 (execution: default-test-goal-2, phase: compile)
   }
 
-  private MavenProjectFacade newMavenProjectFacade(String dirName, String fileName) throws IOException, CoreException {
+  private static MavenProjectFacade newMavenProjectFacade(String dirName, String fileName) throws IOException, CoreException {
     File dir = new File(dirName);
     IProject project = createExisting(dir.getName(), dirName);
-    return newMavenProjectFacade(project.getFile(fileName));
+    return LifecycleMappingHelpers.newMavenProjectFacade(project.getFile(fileName));
   }
 
   @Test
