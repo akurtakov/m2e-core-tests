@@ -13,6 +13,8 @@
 
 package org.eclipse.m2e.tests.internal.project;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.getPomFiles;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -35,14 +37,15 @@ import org.eclipse.m2e.core.internal.project.ProjectConfigurationManager;
 import org.eclipse.m2e.core.internal.project.registry.ProjectRegistryManager;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.configurator.AbstractProjectConfigurator;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectHelpers;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class ImportSortOrderTestCase extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class ImportSortOrderTestCase {
 
-  @Override
-  protected IProject createProject(String projectName, String projectLocation) throws CoreException {
-    IProject project = super.createProject(projectName, projectLocation);
+  private static IProject createMavenProject(String projectName, String projectLocation) throws CoreException {
+    IProject project = MavenProjectHelpers.createProject(projectName, projectLocation);
     AbstractProjectConfigurator.addNature(project, IMavenConstants.NATURE_ID, monitor);
     return project;
   }
@@ -55,24 +58,24 @@ public class ImportSortOrderTestCase extends AbstractMavenProjectJupiterTestCase
 
     List<IProject> projects = new ArrayList<>();
 
-    projects.add(createProject("Pos", "projects/MNGECLIPSE-1028/pom.xml"));
-    projects.add(createProject("PosServers", "projects/MNGECLIPSE-1028/PosServers/pom.xml"));
-    projects.add(createProject("Order", "projects/MNGECLIPSE-1028/Order/pom.xml"));
-    projects.add(createProject("OrderEJB", "projects/MNGECLIPSE-1028/Order/OrderEJB/pom.xml"));
-    projects.add(createProject("Warehouse", "projects/MNGECLIPSE-1028/Warehouse/pom.xml"));
-    projects.add(createProject("WarehouseEJB", "projects/MNGECLIPSE-1028/Warehouse/WarehouseEJB/pom.xml"));
-    projects.add(createProject("WarehouseWeb", "projects/MNGECLIPSE-1028/Warehouse/WarehouseWeb/pom.xml"));
-    projects.add(createProject("PosJavaEE5Ear", "projects/MNGECLIPSE-1028/PosJavaEE5Ear/pom.xml"));
-    projects.add(createProject("PosGateway", "projects/MNGECLIPSE-1028/PosGateway/pom.xml"));
-    projects.add(createProject("PosGatewayJavaEE5EJB",
+    projects.add(createMavenProject("Pos", "projects/MNGECLIPSE-1028/pom.xml"));
+    projects.add(createMavenProject("PosServers", "projects/MNGECLIPSE-1028/PosServers/pom.xml"));
+    projects.add(createMavenProject("Order", "projects/MNGECLIPSE-1028/Order/pom.xml"));
+    projects.add(createMavenProject("OrderEJB", "projects/MNGECLIPSE-1028/Order/OrderEJB/pom.xml"));
+    projects.add(createMavenProject("Warehouse", "projects/MNGECLIPSE-1028/Warehouse/pom.xml"));
+    projects.add(createMavenProject("WarehouseEJB", "projects/MNGECLIPSE-1028/Warehouse/WarehouseEJB/pom.xml"));
+    projects.add(createMavenProject("WarehouseWeb", "projects/MNGECLIPSE-1028/Warehouse/WarehouseWeb/pom.xml"));
+    projects.add(createMavenProject("PosJavaEE5Ear", "projects/MNGECLIPSE-1028/PosJavaEE5Ear/pom.xml"));
+    projects.add(createMavenProject("PosGateway", "projects/MNGECLIPSE-1028/PosGateway/pom.xml"));
+    projects.add(createMavenProject("PosGatewayJavaEE5EJB",
         "projects/MNGECLIPSE-1028/PosGateway/PosGatewayJavaEE5EJB/pom.xml"));
-    projects.add(createProject("PosGatewayWeb", "projects/MNGECLIPSE-1028/PosGateway/PosGatewayWeb/pom.xml"));
-    projects.add(createProject("Client", "projects/MNGECLIPSE-1028/Client/pom.xml"));
-    projects.add(createProject("ClientSwing", "projects/MNGECLIPSE-1028/Client/ClientSwing/pom.xml"));
-    projects.add(createProject("ClientWeb", "projects/MNGECLIPSE-1028/Client/ClientWeb/pom.xml"));
-    projects.add(createProject("PosConfig", "projects/MNGECLIPSE-1028/PosConfig/pom.xml"));
-    projects.add(createProject("PosConfigJar", "projects/MNGECLIPSE-1028/PosConfig/PosConfigJar/pom.xml"));
-    projects.add(createProject("PosConfigWeb", "projects/MNGECLIPSE-1028/PosConfig/PosConfigWeb/pom.xml"));
+    projects.add(createMavenProject("PosGatewayWeb", "projects/MNGECLIPSE-1028/PosGateway/PosGatewayWeb/pom.xml"));
+    projects.add(createMavenProject("Client", "projects/MNGECLIPSE-1028/Client/pom.xml"));
+    projects.add(createMavenProject("ClientSwing", "projects/MNGECLIPSE-1028/Client/ClientSwing/pom.xml"));
+    projects.add(createMavenProject("ClientWeb", "projects/MNGECLIPSE-1028/Client/ClientWeb/pom.xml"));
+    projects.add(createMavenProject("PosConfig", "projects/MNGECLIPSE-1028/PosConfig/pom.xml"));
+    projects.add(createMavenProject("PosConfigJar", "projects/MNGECLIPSE-1028/PosConfig/PosConfigJar/pom.xml"));
+    projects.add(createMavenProject("PosConfigWeb", "projects/MNGECLIPSE-1028/PosConfig/PosConfigWeb/pom.xml"));
 
     Set<IFile> pomFiles = getPomFiles(projects.toArray(IProject[]::new));
     manager.refresh(pomFiles, monitor);

@@ -1,6 +1,12 @@
 
 package org.eclipse.m2e.tests.project;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.deserializeFromWorkspaceState;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.getPomFiles;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
+import static org.eclipse.m2e.tests.common.WorkspaceHelpers.assertNoErrors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -26,12 +32,13 @@ import org.eclipse.m2e.core.project.configurator.AbstractProjectConfigurator;
 import org.eclipse.m2e.core.project.configurator.ILifecycleMapping;
 import org.eclipse.m2e.core.project.configurator.MojoExecutionKey;
 import org.eclipse.m2e.jdt.internal.JavaProjectConfigurator;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 
 
 @RequireMavenExecutionContext
-public class MavenProjectFacadeTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MavenProjectFacadeTest {
   @Test
   public void testGetMojoExecution() throws Exception {
     IProject project = importProject("projects/getmojoexecution/pom.xml");

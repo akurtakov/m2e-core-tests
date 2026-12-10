@@ -13,6 +13,9 @@
 
 package org.eclipse.m2e.tests;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.getMavenContainerEntries;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.WorkspaceHelpers.assertNoErrors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.IOException;
@@ -26,7 +29,7 @@ import org.eclipse.jdt.core.IClasspathEntry;
 import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
 /**
@@ -34,7 +37,8 @@ import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
  * 
  * @author Fred Bricon
  */
-public class ProfileSupportTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class ProfileSupportTest {
 
   /**
    * Checks the ! prefix deactivates a default activated profile

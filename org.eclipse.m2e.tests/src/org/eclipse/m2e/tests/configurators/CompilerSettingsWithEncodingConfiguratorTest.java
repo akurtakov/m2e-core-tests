@@ -13,6 +13,9 @@
 
 package org.eclipse.m2e.tests.configurators;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.copyContent;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.File;
@@ -26,11 +29,12 @@ import org.eclipse.jdt.core.IJavaProject;
 import org.eclipse.jdt.core.JavaCore;
 
 import org.eclipse.m2e.core.MavenPlugin;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
-public class CompilerSettingsWithEncodingConfiguratorTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class CompilerSettingsWithEncodingConfiguratorTest {
   @Test
   public void test001_shouldSetEncodingForBasicProject() throws Exception {
     IProject project = importProject("projects/compilerSettingsWithEncoding/p001/pom.xml");

@@ -13,6 +13,9 @@
 
 package org.eclipse.m2e.tests.configurators;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.copyContent;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.File;
@@ -25,7 +28,7 @@ import org.eclipse.jdt.core.IJavaProject;
 import org.eclipse.jdt.core.JavaCore;
 
 import org.eclipse.m2e.core.MavenPlugin;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
@@ -33,7 +36,8 @@ import org.eclipse.m2e.tests.common.WorkspaceHelpers;
  * Tests of settings file encoding for Maven project resource folders based on encoding configuration of
  * maven-resources-plugin.
  */
-public class ResourcesEncodingConfiguratorTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class ResourcesEncodingConfiguratorTest {
   @Test
   public void test001_shouldConfigureEncodingForBasicProject() throws Exception {
     IProject project = importProject("projects/resourcesEncoding/p001/pom.xml");
