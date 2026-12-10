@@ -13,16 +13,22 @@
 
 package org.eclipse.m2e.tests.jdt;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
+import static org.eclipse.m2e.tests.common.WorkspaceHelpers.assertNoErrors;
+
 import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
 
 import org.eclipse.m2e.core.MavenPlugin;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.ClasspathHelpers;
 
 
-public class ProjectLayoutTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class ProjectLayoutTest {
   @Test
   public void test472726_basedirResources() throws Exception {
     IProject project = importProject("projects/472726_basedirResources/pom.xml");

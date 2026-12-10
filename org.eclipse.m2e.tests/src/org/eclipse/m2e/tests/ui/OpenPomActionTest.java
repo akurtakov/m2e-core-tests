@@ -13,6 +13,9 @@
 
 package org.eclipse.m2e.tests.ui;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -28,10 +31,11 @@ import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.ui.internal.actions.OpenPomAction;
 import org.eclipse.m2e.editor.pom.MavenPomEditor;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class OpenPomActionTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class OpenPomActionTest {
   @Test
   public void test454759_openEditor() throws Exception {
     IProject project = importProject("projects/454759_openEditor/pom.xml");

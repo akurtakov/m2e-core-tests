@@ -13,6 +13,8 @@
 
 package org.eclipse.m2e.tests.launch;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProjects;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -33,10 +35,11 @@ import org.eclipse.jdt.launching.IRuntimeClasspathEntry;
 import org.eclipse.m2e.actions.MavenLaunchConstants;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.jdt.internal.launch.MavenRuntimeClasspathProvider;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class MavenRuntimeClasspathProviderTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MavenRuntimeClasspathProviderTest {
 
   @Test
   public void testAddJUnit5DependenciesAggregator() throws Exception {

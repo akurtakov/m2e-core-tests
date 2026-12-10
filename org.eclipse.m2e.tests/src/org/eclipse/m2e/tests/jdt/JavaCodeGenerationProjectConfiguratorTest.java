@@ -15,6 +15,9 @@ package org.eclipse.m2e.tests.jdt;
 
 import static org.eclipse.m2e.tests.common.ClasspathHelpers.assertClasspath;
 import static org.eclipse.m2e.tests.common.ClasspathHelpers.getClasspathAttribute;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.WorkspaceHelpers.assertNoErrors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Map;
@@ -27,10 +30,11 @@ import org.eclipse.jdt.core.IClasspathEntry;
 
 import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class JavaCodeGenerationProjectConfiguratorTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class JavaCodeGenerationProjectConfiguratorTest {
   @Test
   public void test368333_generatedSourcesFoldersAreNotRemovedDuringConfigurationUpdate() throws Exception {
     IProject project = importProject("368333_missingGeneratedSourceFolders",

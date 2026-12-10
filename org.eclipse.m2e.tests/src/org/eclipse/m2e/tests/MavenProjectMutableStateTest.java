@@ -13,6 +13,10 @@
 
 package org.eclipse.m2e.tests;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
+import static org.eclipse.m2e.tests.common.WorkspaceHelpers.assertNoErrors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.ArrayList;
@@ -36,11 +40,12 @@ import org.eclipse.m2e.core.embedder.IMaven;
 import org.eclipse.m2e.core.embedder.IMavenExecutionContext;
 import org.eclipse.m2e.core.internal.embedder.AbstractRunnable;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.ClasspathHelpers;
 
 
-public class MavenProjectMutableStateTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MavenProjectMutableStateTest {
   @Test
   public void testImport() throws Exception {
     IProject project = importProject("projects/projectmodelchanges/projectimport/pom.xml");

@@ -13,14 +13,17 @@
 
 package org.eclipse.m2e.tests.internal.project;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import org.junit.jupiter.api.Test;
 
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class MavenProjectChangedListenerExtensionTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MavenProjectChangedListenerExtensionTest {
   @Test
   public void testExtension() throws Exception {
     TestMavenProjectChangedListener.events.clear();

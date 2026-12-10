@@ -13,6 +13,7 @@
 
 package org.eclipse.m2e.tests.ui;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProjects;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -23,12 +24,13 @@ import org.eclipse.core.resources.IProject;
 
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.core.ui.internal.actions.MavenPropertyTester;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 
 
 @RequireMavenExecutionContext
-public class MavenPropertyTesterTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MavenPropertyTesterTest {
 
   private static final String IS_BUILD_DIRECTORY = "isBuildDirectory"; //$NON-NLS-1$
 

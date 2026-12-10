@@ -13,6 +13,8 @@
 
 package org.eclipse.m2e.tests.launch;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
@@ -24,10 +26,11 @@ import org.eclipse.core.resources.IProject;
 import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.internal.launch.MavenLauncherConfigurationHandler;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class MavenLauncherConfigurationHandlerTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MavenLauncherConfigurationHandlerTest {
   @Test
   public void test421015_workspaceProjectLibraryClasspathEntries() throws Exception {
     IProject project = importProject("projects/421015_workspaceProjectLibraryClasspathEntries/pom.xml");

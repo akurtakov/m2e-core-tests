@@ -13,6 +13,7 @@
 
 package org.eclipse.m2e.tests.builder;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
@@ -23,12 +24,13 @@ import java.util.List;
 import org.codehaus.plexus.util.Scanner;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.m2e.core.internal.builder.plexusbuildapi.EclipseIncrementalBuildContext;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.mocks.ResourceDeltaStub;
 import org.junit.jupiter.api.Test;
 
 
-public class EclipseIncrementalBuildContextTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class EclipseIncrementalBuildContextTest {
   @Test
   public void testScanner() throws Exception {
     IProject project = importProject("projects/MNGECLIPSE-2144/pom.xml");

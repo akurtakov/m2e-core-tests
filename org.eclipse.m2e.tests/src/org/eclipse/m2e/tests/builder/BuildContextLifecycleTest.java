@@ -1,6 +1,8 @@
 
 package org.eclipse.m2e.tests.builder;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
@@ -9,10 +11,11 @@ import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
 import org.eclipse.core.resources.IncrementalProjectBuilder;
 
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class BuildContextLifecycleTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class BuildContextLifecycleTest {
 
   @Test
   public void testBuildContextRefreshProject() throws Exception {
