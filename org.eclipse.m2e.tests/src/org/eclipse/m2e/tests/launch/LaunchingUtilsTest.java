@@ -15,7 +15,6 @@ package org.eclipse.m2e.tests.launch;
 
 import static org.eclipse.m2e.tests.common.FileHelpers.copyDir;
 import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
-import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 
 import java.io.File;
 import java.io.IOException;

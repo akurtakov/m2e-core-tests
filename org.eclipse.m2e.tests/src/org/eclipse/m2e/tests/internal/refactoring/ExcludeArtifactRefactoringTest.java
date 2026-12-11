@@ -455,7 +455,6 @@ public class ExcludeArtifactRefactoringTest {
       editorInput = new FileEditorInput(file);
     }
 
-    @SuppressWarnings("synthetic-access")
     MavenPomEditor open() throws CoreException, InterruptedException {
       if(Display.getDefault().getThread() == Thread.currentThread()) {
         run();
