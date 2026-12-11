@@ -13,6 +13,8 @@
 
 package org.eclipse.m2e.tests;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -46,10 +48,11 @@ import org.eclipse.m2e.core.internal.project.registry.MutableProjectRegistry;
 import org.eclipse.m2e.core.internal.project.registry.ProjectRegistry;
 import org.eclipse.m2e.core.internal.project.registry.ProjectRegistryReader;
 import org.eclipse.m2e.core.project.MavenProjectChangedEvent;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class MutableProjectRegistryTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MutableProjectRegistryTest {
 
   private static final String WORKSPACE_STATE_SER = "workspaceState.ser";
   private IMaven maven = MavenPlugin.getMaven();
@@ -194,7 +197,7 @@ public class MutableProjectRegistryTest extends AbstractMavenProjectJupiterTestC
     delta.setProject(pom, newProjectFacade(pom));
     state.apply(delta);
 
-    File tmpDir = File.createTempFile("m2e-" + testName, "dir");
+    File tmpDir = File.createTempFile("m2e-testDetectNoLongerExistingProjectsInWorkspaceState", "dir");
     tmpDir.delete();
     tmpDir.mkdir();
     ProjectRegistryReader reader = new ProjectRegistryReader();
@@ -233,7 +236,7 @@ public class MutableProjectRegistryTest extends AbstractMavenProjectJupiterTestC
     delta.setCapabilities(pom, capabilities);
     state.apply(delta);
 
-    File tmpDir = File.createTempFile("m2e-" + testName, "dir");
+    File tmpDir = File.createTempFile("m2e-testForeignClassesInSerializedProjectRegistry", "dir");
     tmpDir.delete();
     tmpDir.mkdir();
     ProjectRegistryReader reader = new ProjectRegistryReader();

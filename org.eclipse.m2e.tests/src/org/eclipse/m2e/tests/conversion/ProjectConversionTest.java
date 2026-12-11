@@ -13,6 +13,11 @@
 
 package org.eclipse.m2e.tests.conversion;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.deleteProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
+import static org.eclipse.m2e.tests.common.WorkspaceHelpers.assertNoErrors;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;

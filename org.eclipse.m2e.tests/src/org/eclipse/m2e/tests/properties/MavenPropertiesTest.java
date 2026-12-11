@@ -13,6 +13,9 @@
 
 package org.eclipse.m2e.tests.properties;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Properties;
@@ -30,7 +33,7 @@ import org.eclipse.m2e.core.project.IProjectConfiguration;
 import org.eclipse.m2e.core.project.IProjectConfigurationManager;
 import org.eclipse.m2e.core.project.MavenUpdateRequest;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
@@ -39,7 +42,8 @@ import org.eclipse.m2e.tests.common.WorkspaceHelpers;
  *
  * @author rawagner
  */
-public class MavenPropertiesTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MavenPropertiesTest {
 
   private IProject project;
 
@@ -47,10 +51,8 @@ public class MavenPropertiesTest extends AbstractMavenProjectJupiterTestCase {
 
   private IProjectConfigurationManager configurationManager;
 
-  @Override
   @BeforeEach
   public void setUp() throws Exception {
-    super.setUp();
     manager = MavenPluginActivator.getDefault().getMavenProjectManagerImpl();
     configurationManager = MavenPlugin.getProjectConfigurationManager();
   }
@@ -102,7 +104,7 @@ public class MavenPropertiesTest extends AbstractMavenProjectJupiterTestCase {
     configurationManager.setResolverConfiguration(project, resolverConfiguration);
 
     MavenUpdateRequest request = new MavenUpdateRequest(project, false, false);
-    projectRefreshJob.refresh(request);
+    MavenPluginActivator.getDefault().getProjectManagerRefreshJob().refresh(request);
     waitForJobsToComplete();
   }
 

@@ -13,6 +13,8 @@
 
 package org.eclipse.m2e.tests.embedder;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProjects;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.ByteArrayInputStream;
@@ -43,12 +45,13 @@ import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.embedder.MavenModelManager;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 
 
 @RequireMavenExecutionContext
-public class MavenModelManagerTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MavenModelManagerTest {
 
   private static final String TEST_PROJECT_NAME = "editor-tests";
 
@@ -56,10 +59,8 @@ public class MavenModelManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   private IProject project;
 
-  @Override
   @BeforeEach
   public void setUp() throws Exception {
-    super.setUp();
 
     IWorkspace workspace = ResourcesPlugin.getWorkspace();
     IWorkspaceRoot root = workspace.getRoot();

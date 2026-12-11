@@ -1,6 +1,9 @@
 
 package org.eclipse.m2e.tests;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProjects;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -28,32 +31,26 @@ import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.IMavenProjectRegistry;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.core.project.configurator.MojoExecutionKey;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
-public class SourceLocationHelperTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class SourceLocationHelperTest {
   private IMavenProjectRegistry mavenProjectManager;
 
-  @Override
   @BeforeEach
   public void setUp() throws Exception {
-    super.setUp();
 
     mavenProjectManager = MavenPlugin.getMavenProjectRegistry();
     //projectConfigurationManager = MavenPlugin.getProjectConfigurationManager();
   }
 
-  @Override
   @AfterEach
   public void tearDown() throws Exception {
-    try {
-      //projectConfigurationManager = null;
-      mavenProjectManager = null;
-    } finally {
-      super.tearDown();
-    }
+    //projectConfigurationManager = null;
+    mavenProjectManager = null;
   }
 
   @Test

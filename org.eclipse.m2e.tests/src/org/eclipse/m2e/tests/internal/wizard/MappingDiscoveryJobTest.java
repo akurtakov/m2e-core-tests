@@ -13,6 +13,7 @@
 
 package org.eclipse.m2e.tests.internal.wizard;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Collection;
@@ -27,7 +28,7 @@ import org.eclipse.core.runtime.IProgressMonitor;
 
 import org.eclipse.m2e.core.internal.lifecyclemapping.discovery.LifecycleMappingDiscoveryRequest;
 import org.eclipse.m2e.core.ui.internal.wizards.MappingDiscoveryJob;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.JobHelpers;
 
 
@@ -36,15 +37,14 @@ import org.eclipse.m2e.tests.common.JobHelpers;
  *
  * @author Fred Bricon
  */
-public class MappingDiscoveryJobTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MappingDiscoveryJobTest {
 
   MappingDiscoveryJobNoUI discoveryJob;
 
-  @Override
   @AfterEach
   public void tearDown() throws Exception {
     discoveryJob = null;
-    super.tearDown();
   }
 
   @Test

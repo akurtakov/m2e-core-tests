@@ -13,6 +13,8 @@
 
 package org.eclipse.m2e.tests.internal.wizard;
 
+import static org.eclipse.m2e.tests.common.FileHelpers.copyDir;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.File;
@@ -21,17 +23,22 @@ import java.util.Collections;
 import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
+import org.eclipse.core.resources.IWorkspace;
 import org.eclipse.core.resources.IWorkspaceRoot;
+import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.jface.wizard.WizardDialog;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.ui.PlatformUI;
 
 import org.eclipse.m2e.core.project.ProjectImportConfiguration;
 import org.eclipse.m2e.core.ui.internal.wizards.MavenImportWizard;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class MavenImportWizardTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MavenImportWizardTest {
+
+  private final IWorkspace workspace = ResourcesPlugin.getWorkspace();
 
   /**
    * When importing a project using MavenImportWizard we should never not the directory we're importing from by default.

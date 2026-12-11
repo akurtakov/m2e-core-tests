@@ -13,6 +13,14 @@
 
 package org.eclipse.m2e.tests;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.copyContent;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.deleteProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.driveEvents;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.getMavenContainerEntries;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.refreshMavenProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -26,7 +34,9 @@ import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IProject;
+import org.eclipse.core.resources.IWorkspace;
 import org.eclipse.core.resources.IWorkspaceRunnable;
+import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.core.runtime.Status;
@@ -36,17 +46,18 @@ import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.project.IProjectConfigurationManager;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class ResourceChangeListenerTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class ResourceChangeListenerTest {
+
+  private final IWorkspace workspace = ResourcesPlugin.getWorkspace();
 
   IProject project;
 
-  @Override
   @BeforeEach
   public void setUp() throws Exception {
-    super.setUp();
     deleteProject("resourcechange");
     project = createProject("resourcechange", "projects/resourcechange/pom.xml");
 
@@ -57,14 +68,9 @@ public class ResourceChangeListenerTest extends AbstractMavenProjectJupiterTestC
     waitForJobsToComplete();
   }
 
-  @Override
   @AfterEach
   public void tearDown() throws Exception {
-    try {
-      deleteProject("resourcechange");
-    } finally {
-      super.tearDown();
-    }
+    deleteProject("resourcechange");
   }
 
   //TODO Does this test actually test anything?!

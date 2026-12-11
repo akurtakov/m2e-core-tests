@@ -13,6 +13,10 @@
 
 package org.eclipse.m2e.tests.launch;
 
+import static org.eclipse.m2e.tests.common.FileHelpers.copyDir;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+
 import java.io.File;
 import java.io.IOException;
 
@@ -22,15 +26,21 @@ import org.junit.jupiter.api.Test;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IProjectDescription;
 import org.eclipse.core.resources.IResource;
+import org.eclipse.core.resources.IWorkspace;
 import org.eclipse.core.resources.IWorkspaceRunnable;
+import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IPath;
 
 import org.eclipse.m2e.internal.launch.LaunchingUtils;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class LaunchingUtilsTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class LaunchingUtilsTest {
+
+  private final IWorkspace workspace = ResourcesPlugin.getWorkspace();
+
   @Test
   public void testGenerateProjectLocationVariableExpression() throws IOException, CoreException {
     IProject project = createExisting("simpleproject", "projects/simple-pom");

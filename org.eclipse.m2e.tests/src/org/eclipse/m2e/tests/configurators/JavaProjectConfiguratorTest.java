@@ -13,6 +13,7 @@
 
 package org.eclipse.m2e.tests.configurators;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -24,12 +25,13 @@ import org.eclipse.jdt.core.IClasspathEntry;
 import org.eclipse.jdt.core.IJavaProject;
 import org.eclipse.jdt.core.JavaCore;
 
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
 //TODO Re-enable it when we'll have support for secondary project configurators
-public abstract class JavaProjectConfiguratorTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public abstract class JavaProjectConfiguratorTest {
   @Test
   public void testMNGECLIPSE2313_markAllRawClasspathEntries() throws Exception {
     IProject project = importProject("projects/MNGECLIPSE-2313_markAllRawClasspathEntries/pom.xml");

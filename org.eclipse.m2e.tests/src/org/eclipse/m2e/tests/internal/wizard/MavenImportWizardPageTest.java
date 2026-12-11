@@ -13,6 +13,8 @@
 
 package org.eclipse.m2e.tests.internal.wizard;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -35,10 +37,11 @@ import org.eclipse.ui.PlatformUI;
 import org.eclipse.m2e.core.project.ProjectImportConfiguration;
 import org.eclipse.m2e.core.ui.internal.WorkingSets;
 import org.eclipse.m2e.core.ui.internal.wizards.MavenImportWizardPage;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class MavenImportWizardPageTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MavenImportWizardPageTest {
 
   private WizardDialog dialog;
 
@@ -46,10 +49,8 @@ public class MavenImportWizardPageTest extends AbstractMavenProjectJupiterTestCa
 
   private MavenImportWizardPage page;
 
-  @Override
   @BeforeEach
   public void setUp() throws Exception {
-    super.setUp();
 
     Shell shell = PlatformUI.getWorkbench().getActiveWorkbenchWindow().getShell();
     wizard = new Wizard() {
@@ -66,11 +67,9 @@ public class MavenImportWizardPageTest extends AbstractMavenProjectJupiterTestCa
     dialog.setBlockOnOpen(false);
   }
 
-  @Override
   @AfterEach
   public void tearDown() throws Exception {
     dialog.close();
-    super.tearDown();
   }
 
   private void scanProjects(String pathname) throws IOException {

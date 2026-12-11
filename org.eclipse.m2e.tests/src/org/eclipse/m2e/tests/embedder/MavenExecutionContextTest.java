@@ -13,6 +13,7 @@
 
 package org.eclipse.m2e.tests.embedder;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -36,17 +37,16 @@ import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.embedder.IMavenExecutionContext;
 import org.eclipse.m2e.core.internal.embedder.MavenExecutionContext;
 import org.eclipse.m2e.core.internal.embedder.MavenImpl;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class MavenExecutionContextTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MavenExecutionContextTest {
 
   MavenImpl maven;
 
-  @Override
-@BeforeEach
+  @BeforeEach
   public void setUp() throws Exception {
-    super.setUp();
     maven = (MavenImpl) MavenPlugin.getMaven();
   }
 

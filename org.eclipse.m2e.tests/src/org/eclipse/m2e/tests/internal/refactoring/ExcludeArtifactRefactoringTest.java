@@ -11,6 +11,9 @@ import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.VERSION;
 import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.childEquals;
 import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.findChild;
 import static org.eclipse.m2e.core.ui.internal.editing.PomEdits.performOnDOMDocument;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProjects;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -60,10 +63,11 @@ import org.eclipse.m2e.core.ui.internal.util.ParentGatherer;
 import org.eclipse.m2e.core.ui.internal.util.ParentHierarchyEntry;
 import org.eclipse.m2e.editor.pom.MavenPomEditor;
 import org.eclipse.m2e.refactoring.exclude.ExcludeArtifactRefactoring;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class ExcludeArtifactRefactoringTest {
 
   private static final String EXCLUDE_PATH = "projects/refactoring/exclude";
 
@@ -82,21 +86,16 @@ public class ExcludeArtifactRefactoringTest extends AbstractMavenProjectJupiterT
 
   private MavenPomEditor editor = null;
 
-  @Override
   @AfterEach
   public void tearDown() throws Exception {
-    try {
-      if(editor != null) {
-        Runnable syncCloseEditor = () -> editor.getSite().getPage().closeEditor(editor, false);
-        if(Display.getCurrent() != null) {
-          syncCloseEditor.run();
-        } else {
-          PlatformUI.getWorkbench().getDisplay().asyncExec(syncCloseEditor);
-        }
-        editor = null;
+    if(editor != null) {
+      Runnable syncCloseEditor = () -> editor.getSite().getPage().closeEditor(editor, false);
+      if(Display.getCurrent() != null) {
+        syncCloseEditor.run();
+      } else {
+        PlatformUI.getWorkbench().getDisplay().asyncExec(syncCloseEditor);
       }
-    } finally {
-      super.tearDown();
+      editor = null;
     }
   }
 

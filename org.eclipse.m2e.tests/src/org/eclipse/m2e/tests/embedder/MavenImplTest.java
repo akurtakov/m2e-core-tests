@@ -59,12 +59,13 @@ import org.eclipse.m2e.core.internal.MavenPluginActivator;
 import org.eclipse.m2e.core.internal.embedder.MavenExecutionContext;
 import org.eclipse.m2e.core.internal.embedder.MavenImpl;
 import org.eclipse.m2e.core.internal.repository.RepositoryRegistry;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.FileHelpers;
 import org.eclipse.m2e.tests.common.HttpServer;
 
 
-public class MavenImplTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MavenImplTest {
 
   private IProgressMonitor monitor = new NullProgressMonitor();
 

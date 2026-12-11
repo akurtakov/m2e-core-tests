@@ -29,17 +29,16 @@ import org.apache.maven.wagon.authentication.AuthenticationInfo;
 
 import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.internal.repository.RepositoryRegistry;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
-public class RepositoryRegistryTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class RepositoryRegistryTest {
 
   private RepositoryRegistry repositoryRegistry;
 
-  @Override
   @BeforeEach
   public void setUp() throws Exception {
-    super.setUp();
 
     File securityFile = new File("src/org/eclipse/m2e/tests/internal/repository/settings-security.xml");
     System.setProperty("settings.security", securityFile.getAbsolutePath());
@@ -47,14 +46,9 @@ public class RepositoryRegistryTest extends AbstractMavenProjectJupiterTestCase 
     repositoryRegistry = (RepositoryRegistry) MavenPlugin.getRepositoryRegistry();
   }
 
-  @Override
   @AfterEach
   public void tearDown() throws Exception {
-    try {
-      repositoryRegistry = null;
-    } finally {
-      super.tearDown();
-    }
+    repositoryRegistry = null;
   }
 
   private Server newServer(String id, String username, String password) {

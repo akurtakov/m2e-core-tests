@@ -13,6 +13,8 @@
 
 package org.eclipse.m2e.tests.conversion;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
+
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -32,7 +34,7 @@ import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.embedder.MavenModelManager;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 
 
 /**
@@ -40,7 +42,8 @@ import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
  * 
  * @author Fred Bricon
  */
-public abstract class AbstractProjectConversionTestCase extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public abstract class AbstractProjectConversionTestCase {
 
   /**
    * Instanciates a new default Maven Model, using the projectName as groupId and artifactId, having a default version

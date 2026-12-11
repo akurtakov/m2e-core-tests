@@ -13,6 +13,7 @@
 
 package org.eclipse.m2e.tests.conversion;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 

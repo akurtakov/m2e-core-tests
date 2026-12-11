@@ -13,6 +13,14 @@
 
 package org.eclipse.m2e.tests;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.copyContent;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.deserializeFromWorkspaceState;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.setAutoBuilding;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.withDefaultLifecycleMapping;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -29,7 +37,9 @@ import org.junit.jupiter.api.Test;
 import org.eclipse.core.resources.IMarker;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
+import org.eclipse.core.resources.IWorkspace;
 import org.eclipse.core.resources.IncrementalProjectBuilder;
+import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.ui.IMarkerResolution;
@@ -47,11 +57,14 @@ import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.editor.internal.lifecycle.LifecycleMappingResolution;
 import org.eclipse.m2e.editor.internal.lifecycle.WorkspaceLifecycleMappingResolution;
 import org.eclipse.m2e.internal.discovery.markers.DiscoveryWizardResolution;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
-public class MarkerTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class MarkerTest {
+
+  private final IWorkspace workspace = ResourcesPlugin.getWorkspace();
 
   @Test
   public void test() throws Exception {
@@ -289,9 +302,9 @@ public class MarkerTest extends AbstractMavenProjectJupiterTestCase {
     project.build(IncrementalProjectBuilder.INCREMENTAL_BUILD, monitor);
     waitForJobsToComplete();
     List<IMarker> errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals(2, errorMarkers.size(), toString(errorMarkers));
+    assertEquals(2, errorMarkers.size(), WorkspaceHelpers.toString(errorMarkers));
     List<IMarker> warningMarkers = WorkspaceHelpers.findWarningMarkers(project);
-    assertEquals(2, errorMarkers.size(), toString(warningMarkers));
+    assertEquals(2, errorMarkers.size(), WorkspaceHelpers.toString(warningMarkers));
     // Verify that the old markers for AddMarkersProjectConfiguratorFoo where not removed
     IMarker newErrorMarker = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_BUILD_PARTICIPANT_ID,
         AddMarkersProjectConfiguratorFoo.ERROR_MESSAGE, AddMarkersProjectConfiguratorFoo.ERROR_LINE_NUMBER,
@@ -327,9 +340,9 @@ public class MarkerTest extends AbstractMavenProjectJupiterTestCase {
     project.build(IncrementalProjectBuilder.FULL_BUILD, monitor);
     waitForJobsToComplete();
     List<IMarker> errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals(2, errorMarkers.size(), toString(errorMarkers));
+    assertEquals(2, errorMarkers.size(), WorkspaceHelpers.toString(errorMarkers));
     List<IMarker> warningMarkers = WorkspaceHelpers.findWarningMarkers(project);
-    assertEquals(2, errorMarkers.size(), toString(warningMarkers));
+    assertEquals(2, errorMarkers.size(), WorkspaceHelpers.toString(warningMarkers));
 
     String mojoExecutionKey0 = "org.apache.maven.plugins:maven-deploy-plugin:2.5:deploy:default-deploy";
     IMarker errorMarker0 = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_BUILD_PARTICIPANT_ID,
@@ -352,9 +365,9 @@ public class MarkerTest extends AbstractMavenProjectJupiterTestCase {
     project.build(IncrementalProjectBuilder.INCREMENTAL_BUILD, monitor);
     waitForJobsToComplete();
     errorMarkers = WorkspaceHelpers.findErrorMarkers(project);
-    assertEquals(2, errorMarkers.size(), toString(errorMarkers));
+    assertEquals(2, errorMarkers.size(), WorkspaceHelpers.toString(errorMarkers));
     warningMarkers = WorkspaceHelpers.findWarningMarkers(project);
-    assertEquals(2, errorMarkers.size(), toString(warningMarkers));
+    assertEquals(2, errorMarkers.size(), WorkspaceHelpers.toString(warningMarkers));
 
     IMarker newErrorMarker0 = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_BUILD_PARTICIPANT_ID,
         AddMarkersProjectConfigurator.ERROR_MESSAGE + " " + mojoExecutionKey0,
@@ -395,7 +408,7 @@ public class MarkerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testNoDuplicateMarker() throws CoreException {
-    final IProject p = workspace.getRoot().getProject(testName);
+    final IProject p = workspace.getRoot().getProject("testNoDuplicateMarker");
     p.create(new NullProgressMonitor());
     p.open(new NullProgressMonitor());
     MavenMarkerManager mmm = new MavenMarkerManager();
