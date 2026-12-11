@@ -13,6 +13,10 @@
 
 package org.eclipse.m2e.tests;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.deleteProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -29,7 +33,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import org.eclipse.core.resources.IProject;
+import org.eclipse.core.resources.IWorkspace;
 import org.eclipse.core.resources.IncrementalProjectBuilder;
+import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IPath;
 import org.eclipse.debug.core.DebugPlugin;
@@ -51,19 +57,17 @@ import org.eclipse.m2e.core.project.IProjectConfigurationManager;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.jdt.internal.launch.MavenRuntimeClasspathProvider;
 import org.eclipse.m2e.jdt.internal.launch.MavenSourcePathProvider;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
 @RequireMavenExecutionContext
-public class ClasspathProviderTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class ClasspathProviderTest {
 
-  @Override
-  @BeforeEach
-  public void setUp() throws Exception {
-    super.setUp();
-  }
+  private final IWorkspace workspace = ResourcesPlugin.getWorkspace();
+
 
   @Test
   public void test() throws Exception {

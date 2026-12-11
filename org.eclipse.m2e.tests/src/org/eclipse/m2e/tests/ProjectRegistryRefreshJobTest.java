@@ -13,6 +13,14 @@
 
 package org.eclipse.m2e.tests;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.copyContent;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.getProjectsFromEvents;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProjects;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.setAutoBuilding;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -32,17 +40,21 @@ import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IProjectDescription;
 import org.eclipse.core.resources.IResource;
 import org.eclipse.core.resources.IResourceChangeEvent;
+import org.eclipse.core.resources.IWorkspace;
 import org.eclipse.core.resources.IncrementalProjectBuilder;
 import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.NullProgressMonitor;
 
+import org.eclipse.m2e.core.MavenPlugin;
+import org.eclipse.m2e.core.embedder.IMavenConfiguration;
 import org.eclipse.m2e.core.internal.MavenPluginActivator;
 import org.eclipse.m2e.core.internal.project.registry.ProjectRegistryManager;
+import org.eclipse.m2e.core.internal.project.registry.ProjectRegistryRefreshJob;
 import org.eclipse.m2e.core.project.IMavenProjectChangedListener;
 import org.eclipse.m2e.core.project.MavenProjectChangedEvent;
 import org.eclipse.m2e.core.project.MavenUpdateRequest;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 import org.eclipse.m2e.tests.mocks.ResourceDeltaStub;
 
@@ -53,7 +65,12 @@ import org.eclipse.m2e.tests.mocks.ResourceDeltaStub;
  * should be reworked to "deploy" new artifact versions to the "remote" repository, in order to properly simulate
  * desired test scenario.
  */
-public class ProjectRegistryRefreshJobTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class ProjectRegistryRefreshJobTest {
+
+  private final ProjectRegistryRefreshJob projectRefreshJob = MavenPluginActivator.getDefault().getProjectManagerRefreshJob();
+  private final IWorkspace workspace = ResourcesPlugin.getWorkspace();
+  private final IMavenConfiguration mavenConfiguration = MavenPlugin.getMavenConfiguration();
 
   private static final String SETTINGS_ONE = "settings_updateRepo.xml";
 
@@ -72,10 +89,8 @@ public class ProjectRegistryRefreshJobTest extends AbstractMavenProjectJupiterTe
 
   IMavenProjectChangedListener listener = (event, monitor) -> events.addAll(event);
 
-  @Override
   @BeforeEach
   public void setUp() throws Exception {
-    super.setUp();
     // clear local repo
     delete(LOCAL_REPO);
     mavenConfiguration.setUserSettingsFile(new File(SETTINGS_ONE).getAbsolutePath());
@@ -86,17 +101,12 @@ public class ProjectRegistryRefreshJobTest extends AbstractMavenProjectJupiterTe
     manager.addMavenProjectChangedListener(listener);
   }
 
-  @Override
   @AfterEach
   public void tearDown() throws Exception {
-    try {
-      manager.removeMavenProjectChangedListener(listener);
-      listener = null;
-      events = null;
-      manager = null;
-    } finally {
-      super.tearDown();
-    }
+    manager.removeMavenProjectChangedListener(listener);
+    listener = null;
+    events = null;
+    manager = null;
   }
 
   @Test

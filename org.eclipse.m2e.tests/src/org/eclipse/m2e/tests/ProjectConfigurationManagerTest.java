@@ -13,6 +13,20 @@
 
 package org.eclipse.m2e.tests;
 
+import static org.eclipse.m2e.tests.common.FileHelpers.copyDir;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.copyContent;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createProjectsFromArchetype;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.deserializeFromWorkspaceState;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProjects;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.injectRedirectingWagons;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.setAutoBuilding;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.setAutomaticallyUpdateConfiguration;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.useSettings;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
+import static org.eclipse.m2e.tests.common.WorkspaceHelpers.assertNoErrors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -62,6 +76,7 @@ import org.apache.maven.model.Model;
 import org.apache.maven.model.Parent;
 
 import org.eclipse.m2e.core.MavenPlugin;
+import org.eclipse.m2e.core.embedder.IMavenConfiguration;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.internal.Messages;
 import org.eclipse.m2e.core.internal.preferences.MavenConfigurationImpl;
@@ -78,25 +93,19 @@ import org.eclipse.m2e.core.project.ProjectImportConfiguration;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.core.project.configurator.MojoExecutionKey;
 import org.eclipse.m2e.core.ui.internal.archetype.MavenArchetype;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.FilexWagon;
 import org.eclipse.m2e.tests.common.HttxWagon;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
-public class ProjectConfigurationManagerTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class ProjectConfigurationManagerTest {
 
-  @Override
-  @BeforeEach
-  public void setUp() throws Exception {
-    super.setUp();
-  }
+  private final IWorkspace workspace = ResourcesPlugin.getWorkspace();
+  private final IMavenConfiguration mavenConfiguration = MavenPlugin.getMavenConfiguration();
 
-  @Override
-  @AfterEach
-  public void tearDown() throws Exception {
-    super.tearDown();
-  }
+
 
   @Test
   public void testBasedirRenameRequired() throws Exception {

@@ -14,6 +14,20 @@
 package org.eclipse.m2e.tests;
 
 import static org.eclipse.m2e.tests.common.ClasspathHelpers.assertClasspath;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.assertMavenNature;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createExisting;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.createProjectsFromArchetype;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.deleteProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.deserializeFromWorkspaceState;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.getLocalRepository;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.getMavenContainerEntries;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProjects;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.useSettings;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
+import static org.eclipse.m2e.tests.common.WorkspaceHelpers.assertNoErrors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -65,6 +79,7 @@ import org.apache.maven.model.Plugin;
 import org.apache.maven.project.MavenProject;
 
 import org.eclipse.m2e.core.MavenPlugin;
+import org.eclipse.m2e.core.embedder.IMavenConfiguration;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.internal.MavenPluginActivator;
 import org.eclipse.m2e.core.internal.preferences.MavenConfigurationImpl;
@@ -78,35 +93,35 @@ import org.eclipse.m2e.core.ui.internal.archetype.MavenArchetype;
 import org.eclipse.m2e.jdt.MavenJdtPlugin;
 import org.eclipse.m2e.jdt.internal.BuildPathManager;
 import org.eclipse.m2e.jdt.internal.MavenClasspathHelpers;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.ClasspathHelpers;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 
 /**
  * @author Eugene Kuleshov
  */
-public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class BuildPathManagerTest {
+
+  private final IWorkspace workspace = ResourcesPlugin.getWorkspace();
+  private final IMavenConfiguration mavenConfiguration = MavenPlugin.getMavenConfiguration();
 
   private ProjectRegistryManager manager;
 
   private boolean initialDownloadSources;
 
-  @Override
   @BeforeEach
   public void setUp() throws Exception {
-    super.setUp();
     manager = MavenPluginActivator.getDefault().getMavenProjectManagerImpl();
     initialDownloadSources = mavenConfiguration.isDownloadSources();
     ((MavenConfigurationImpl) mavenConfiguration).setDownloadSources(false);
   }
 
-  @Override
   @AfterEach
   public void tearDown() throws Exception {
     ((MavenConfigurationImpl) mavenConfiguration).setDownloadSources(initialDownloadSources);
     manager = null;
-    super.tearDown();
   }
 
   @Test
@@ -355,8 +370,8 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testDownloadSources_001_basic() throws Exception {
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t001/0.0.1/"));
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t002/0.0.1/"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t001/0.0.1/"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t002/0.0.1/"));
 
     IProject project = createExisting("downloadsources-p001", "projects/downloadsources/p001");
     waitForJobsToComplete();
@@ -377,8 +392,8 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
     {
       // cleanup
-      deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t001/0.0.1/"));
-      deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t002/0.0.1/"));
+      deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t001/0.0.1/"));
+      deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t002/0.0.1/"));
       MavenPlugin.getMavenProjectRegistry().refresh(new MavenUpdateRequest(project, false /*offline*/, false));
       waitForJobsToComplete();
     }
@@ -393,8 +408,8 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
     {
       // cleanup
-      deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t001/0.0.1/"));
-      deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t002/0.0.1/"));
+      deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t001/0.0.1/"));
+      deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t002/0.0.1/"));
       MavenPlugin.getMavenProjectRegistry()
           .refresh(new MavenUpdateRequest(List.of(project), false /*offline*/, false));
       waitForJobsToComplete();
@@ -417,8 +432,8 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testDownloadSources_001_workspaceRestart() throws Exception {
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t001/0.0.1/"));
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t002/0.0.1/"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t001/0.0.1/"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t002/0.0.1/"));
 
     IProject project = createExisting("downloadsources-p001", "projects/downloadsources/p001");
     waitForJobsToComplete();
@@ -441,8 +456,8 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testDownloadSources_001_sourceAttachment() throws Exception {
-    new File(repo, "downloadsources/downloadsources-t001/0.0.1/downloadsources-t001-0.0.1-sources.jar").delete();
-    new File(repo, "downloadsources/downloadsources-t002/0.0.1/downloadsources-t002-0.0.1-sources.jar").delete();
+    new File(getLocalRepository(), "downloadsources/downloadsources-t001/0.0.1/downloadsources-t001-0.0.1-sources.jar").delete();
+    new File(getLocalRepository(), "downloadsources/downloadsources-t002/0.0.1/downloadsources-t002-0.0.1-sources.jar").delete();
 
     IProject project = createExisting("downloadsources-p001", "projects/downloadsources/p001");
     waitForJobsToComplete();
@@ -481,8 +496,8 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testDownloadSources_001_redownloadRelease() throws Exception {
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t001/0.0.1/"));
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t002/0.0.1/"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t001/0.0.1/"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t002/0.0.1/"));
 
     IProject project = createExisting("downloadsources-p001", "projects/downloadsources/p001");
     waitForJobsToComplete();
@@ -510,7 +525,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testDownloadSources_002_javadoconly() throws Exception {
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t003/0.0.1"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t003/0.0.1"));
 
     IProject project = createExisting("downloadsources-p002", "projects/downloadsources/p002");
     waitForJobsToComplete();
@@ -529,7 +544,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testDownloadSources_003_customRemoteRepository() throws Exception {
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t004/0.0.1"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t004/0.0.1"));
 
     IProject project = createExisting("downloadsources-p003", "projects/downloadsources/p003");
     waitForJobsToComplete();
@@ -553,7 +568,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testDownloadSources_004_testsClassifier() throws Exception {
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t005/0.0.1"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t005/0.0.1"));
 
     IProject project = createExisting("downloadsources-p004", "projects/downloadsources/p004");
     waitForJobsToComplete();
@@ -573,7 +588,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testDownloadSources_005_classifier() throws Exception {
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t006/0.0.1"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t006/0.0.1"));
 
     IProject project = createExisting("downloadsources-p005", "projects/downloadsources/p005");
     waitForJobsToComplete();
@@ -596,7 +611,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
   @Test
   public void testDownloadSources_007_missingTestsSources() throws Exception {
     // see MNGECLIPSE-1777
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t007/0.0.1"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t007/0.0.1"));
 
     IProject project = createExisting("downloadsources-p007", "projects/downloadsources/p007");
     waitForJobsToComplete();
@@ -629,7 +644,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
     try {
       ((MavenConfigurationImpl) mavenConfiguration).setDownloadSources(true);
       ((MavenConfigurationImpl) mavenConfiguration).setDownloadJavadoc(false);
-      deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t008/0.0.1"));
+      deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t008/0.0.1"));
 
       IProject project = createExisting("downloadsources-p008", "projects/downloadsources/p008");
       waitForJobsToComplete();
@@ -655,7 +670,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testDownloadSources_009_downloadSnapshot() throws Exception {
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t009/0.0.1-SNAPSHOT/"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t009/0.0.1-SNAPSHOT/"));
 
     IProject project = createExisting("downloadsources-t009", "projects/downloadsources/p009");
     waitForJobsToComplete();
@@ -674,7 +689,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testDownloadSources_009_redownloadSnapshot() throws Exception {
-    deleteSourcesAndJavadoc(new File(repo, "downloadsources/downloadsources-t009/0.0.1-SNAPSHOT/"));
+    deleteSourcesAndJavadoc(new File(getLocalRepository(), "downloadsources/downloadsources-t009/0.0.1-SNAPSHOT/"));
 
     IProject project = createExisting("downloadsources-t009", "projects/downloadsources/p009");
     waitForJobsToComplete();
@@ -700,7 +715,7 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
 
   @Test
   public void testDownloadSources_009_redownloadSnapshotWithOlderSources() throws Exception {
-    File localSnapshotRepoMirror = new File(repo, "downloadsources/downloadsources-t009/0.0.1-SNAPSHOT/");
+    File localSnapshotRepoMirror = new File(getLocalRepository(), "downloadsources/downloadsources-t009/0.0.1-SNAPSHOT/");
     deleteSourcesAndJavadoc(localSnapshotRepoMirror);
 
     IProject project = createExisting("downloadsources-t009", "projects/downloadsources/p009");
@@ -1087,10 +1102,10 @@ public class BuildPathManagerTest extends AbstractMavenProjectJupiterTestCase {
   }
 
   @Test
-  public void testMNGECLIPSE_1047_localRepoPath() {
+  public void testMNGECLIPSE_1047_localRepoPath() throws Exception {
     IPath m2_repo = JavaCore.getClasspathVariable(BuildPathManager.M2_REPO);
     //Local repo set by the BuildManager was based on a cached version of MavenEmbedder, not the one configured in setup.
-    assertEquals(repo.toString(), m2_repo.toOSString());
+    assertEquals(getLocalRepository().toString(), m2_repo.toOSString());
   }
 
   @Test

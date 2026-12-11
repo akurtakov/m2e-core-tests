@@ -13,6 +13,19 @@
 
 package org.eclipse.m2e.tests;
 
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.copyContent;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.deleteProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.deserializeFromWorkspaceState;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.getLocalRepository;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.getPomFiles;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.getProjectsFromEvents;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.importProjects;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.injectRedirectingWagons;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.monitor;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.refreshMavenProject;
+import static org.eclipse.m2e.tests.common.MavenProjectHelpers.waitForJobsToComplete;
+import static org.eclipse.m2e.tests.common.WorkspaceHelpers.assertNoErrors;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -38,7 +51,9 @@ import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IMarker;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
+import org.eclipse.core.resources.IWorkspace;
 import org.eclipse.core.resources.IncrementalProjectBuilder;
+import org.eclipse.core.resources.ResourcesPlugin;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.jobs.IJobChangeEvent;
 import org.eclipse.core.runtime.jobs.IJobChangeListener;
@@ -59,6 +74,7 @@ import org.apache.maven.project.MavenProject;
 
 import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.embedder.ArtifactRef;
+import org.eclipse.m2e.core.embedder.IMavenConfiguration;
 import org.eclipse.m2e.core.embedder.IMavenExecutionContext;
 import org.eclipse.m2e.core.internal.IMavenConstants;
 import org.eclipse.m2e.core.internal.MavenPluginActivator;
@@ -72,15 +88,20 @@ import org.eclipse.m2e.core.project.MavenProjectChangedEvent;
 import org.eclipse.m2e.core.project.MavenUpdateRequest;
 import org.eclipse.m2e.core.project.ResolverConfiguration;
 import org.eclipse.m2e.jdt.internal.BuildPathManager;
-import org.eclipse.m2e.tests.common.AbstractMavenProjectJupiterTestCase;
 import org.eclipse.m2e.tests.common.ClasspathHelpers;
 import org.eclipse.m2e.tests.common.FilexWagon;
 import org.eclipse.m2e.tests.common.HttxWagon;
+import org.eclipse.m2e.tests.common.MavenProjectHelpers;
+import org.eclipse.m2e.tests.common.MavenProjectTest;
 import org.eclipse.m2e.tests.common.RequireMavenExecutionContext;
 import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 
 @Disabled("MavenRunner never ran these tests and several fail; see https://github.com/eclipse-m2e/m2e-core-tests/pull/30")
-public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestCase {
+@MavenProjectTest
+public class ProjectRegistryManagerTest {
+
+  private final IWorkspace workspace = ResourcesPlugin.getWorkspace();
+  private final IMavenConfiguration mavenConfiguration = MavenPlugin.getMavenConfiguration();
 
   ProjectRegistryManager manager;
 
@@ -88,10 +109,8 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
 
   IMavenProjectChangedListener listener = (event, monitor) -> events.addAll(event);
 
-  @Override
   @BeforeEach
   public void setUp() throws Exception {
-    super.setUp();
 
     manager = MavenPluginActivator.getDefault().getMavenProjectManagerImpl();
 
@@ -99,24 +118,19 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
     manager.addMavenProjectChangedListener(listener);
   }
 
-  @Override
   @AfterEach
   public void tearDown() throws Exception {
-    try {
-      manager.removeMavenProjectChangedListener(listener);
-      listener = null;
-      events = null;
-      manager = null;
-    } finally {
-      super.tearDown();
-    }
+    manager.removeMavenProjectChangedListener(listener);
+    listener = null;
+    events = null;
+    manager = null;
   }
 
   private IProject createExisting(String name) throws Exception {
     String test = name.substring(0, name.indexOf('-'));
     File dir = new File("resources/" + test, name);
 
-    return createExisting(name, dir.getAbsolutePath());
+    return MavenProjectHelpers.createExisting(name, dir.getAbsolutePath());
   }
 
   private MavenProjectChangedEvent[] getEvents() {
@@ -266,7 +280,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
 
   @Test
   public void test001_missingParent() throws Exception {
-    FileUtils.deleteDirectory(new File(repo, "t001"));
+    FileUtils.deleteDirectory(new File(getLocalRepository(), "t001"));
 
     IProject p2 = createExisting("t001-p2");
     waitForJobsToComplete();
@@ -338,7 +352,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
       Artifact a = artifacts1.iterator().next();
       assertTrue(a.isResolved());
       // assertTrue(a.getFile().getAbsolutePath().startsWith(repo.getAbsolutePath()));
-      assertStartWith(repo.getAbsolutePath(), a.getFile().getAbsolutePath());
+      assertStartWith(getLocalRepository().getAbsolutePath(), a.getFile().getAbsolutePath());
     }
   }
 
@@ -354,7 +368,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
       Artifact a = artifacts.iterator().next();
       assertTrue(a.isResolved());
       // assertTrue(a.getFile().getAbsolutePath().startsWith(repo.getAbsolutePath()));
-      assertStartWith(repo.getAbsolutePath(), a.getFile().getAbsolutePath());
+      assertStartWith(getLocalRepository().getAbsolutePath(), a.getFile().getAbsolutePath());
     }
 
     IProject p2 = createExisting("t005-p4");
@@ -389,7 +403,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
     f1 = manager.create(p1, monitor);
     getParentProject(f1);
     // assertTrue(f1.getMavenProject().getParent().getFile().getAbsolutePath().startsWith(repo.getAbsolutePath()));
-    assertStartWith(repo.getAbsolutePath(), f1.getMavenProject(monitor).getParentArtifact().getFile().getAbsolutePath());
+    assertStartWith(getLocalRepository().getAbsolutePath(), f1.getMavenProject(monitor).getParentArtifact().getFile().getAbsolutePath());
     assertEquals("repository", f1.getMavenProject(monitor).getProperties().get("property"));
   }
 
@@ -499,7 +513,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
     f1 = manager.create(p1, monitor);
     a1 = new ArrayList<>(f1.getMavenProject(monitor).getArtifacts());
     assertEquals(1, f1.getMavenProject(monitor).getArtifacts().size());
-    assertStartWith(repo.getAbsolutePath(), a1.get(0).getFile().getAbsolutePath());
+    assertStartWith(getLocalRepository().getAbsolutePath(), a1.get(0).getFile().getAbsolutePath());
 
     // update p2 back to the original version
     copyContent(p2, "pom_original.xml", "pom.xml");
@@ -617,7 +631,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
       assertEquals(1, f2.getMavenProjectArtifacts().size());
       Artifact a2 = getMavenProjectArtifacts(f2).iterator().next();
       // assertTrue(a2.getFile().getAbsolutePath().startsWith(repo.getAbsolutePath()));
-      assertStartWith(repo.getAbsolutePath(), a2.getFile().getAbsolutePath());
+      assertStartWith(getLocalRepository().getAbsolutePath(), a2.getFile().getAbsolutePath());
     }
 
     this.events.clear();
@@ -633,13 +647,13 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
       assertEquals(2, f1.getMavenProjectArtifacts().size());
       Artifact[] a1 = getMavenProjectArtifacts(f1).toArray(new Artifact[0]);
       // assertTrue(a1[0].getFile().getAbsolutePath().startsWith(repo.getAbsolutePath()));
-      assertStartWith(repo.getAbsolutePath(), a1[0].getFile().getAbsolutePath());
+      assertStartWith(getLocalRepository().getAbsolutePath(), a1[0].getFile().getAbsolutePath());
       assertEquals(p2.getFile("pom.xml").getLocation().toFile(), a1[1].getFile());
 
       assertEquals(1, f2.getMavenProjectArtifacts().size());
       Artifact a2 = getMavenProjectArtifacts(f1).iterator().next();
       // assertTrue(a2.getFile().getAbsolutePath().startsWith(repo.getAbsolutePath()));
-      assertStartWith(repo.getAbsolutePath(), a2.getFile().getAbsolutePath());
+      assertStartWith(getLocalRepository().getAbsolutePath(), a2.getFile().getAbsolutePath());
     }
 
     MavenProjectChangedEvent[] events = getEvents();
@@ -658,7 +672,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
 
       Artifact[] a1 = getMavenProjectArtifacts(f1).toArray(new Artifact[0]);
       // assertTrue(a1[0].getFile().getAbsolutePath().startsWith(repo.getAbsolutePath()));
-      assertStartWith(repo.getAbsolutePath(), a1[0].getFile().getAbsolutePath());
+      assertStartWith(getLocalRepository().getAbsolutePath(), a1[0].getFile().getAbsolutePath());
       assertFalse(a1[1].isResolved());
     }
 
@@ -673,7 +687,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
     IProject p1 = createExisting("t012-p1");
     waitForJobsToComplete();
 
-    File jar = new File(repo + "/org/apache/logging/log4j/log4j-core/2.26.1", "log4j-core-2.26.1.jar").getAbsoluteFile();
+    File jar = new File(getLocalRepository() + "/org/apache/logging/log4j/log4j-core/2.26.1", "log4j-core-2.26.1.jar").getAbsoluteFile();
 //    assertTrue(jar.exists());
 
     jar.delete();
@@ -741,7 +755,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
     IProject p1 = createExisting("t015-p1");
     waitForJobsToComplete();
 
-    File file = new File(repo, "junit/junit/4.13.1/junit-4.13.1.jar");
+    File file = new File(getLocalRepository(), "junit/junit/4.13.1/junit-4.13.1.jar");
     assertTrue(!file.exists() || file.delete(), "Can't delete file " + file.getAbsolutePath());
 
     manager.refresh(getPomFiles(p1), monitor);
@@ -902,7 +916,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
 
   @Test
   public void testRepositoryMetadataCacheUsed() throws Exception {
-    FileUtils.deleteDirectory(new File(repo, "mngeclipse1996"));
+    FileUtils.deleteDirectory(new File(getLocalRepository(), "mngeclipse1996"));
     String oldSettings = mavenConfiguration.getUserSettingsFile();
     try {
       injectRedirectingWagons();
@@ -912,7 +926,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
           if(event.getJob() instanceof ProjectRegistryRefreshJob) {
             // cancel all those concurrent refresh jobs, we want to monitor the main thread only
             event.getJob().cancel();
-            System.out.println(testName + ": ProjectRegistryRefreshJob was cancelled");
+            System.out.println("testRepositoryMetadataCacheUsed: ProjectRegistryRefreshJob was cancelled");
           }
         }
       };
@@ -990,7 +1004,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
     MavenProjectFacade f1 = manager.create(p1, monitor);
     List<Artifact> a1 = new ArrayList<>(f1.getMavenProject(monitor).getArtifacts());
     assertEquals(1, a1.size());
-    assertStartWith(repo.getAbsolutePath(), a1.get(0).getFile().getAbsolutePath());
+    assertStartWith(getLocalRepository().getAbsolutePath(), a1.get(0).getFile().getAbsolutePath());
 
     IProject p2 = importProject("resources/t021_dependencyVersionRange/t021-p2/pom.xml");
     waitForJobsToComplete();
@@ -1004,7 +1018,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
   @Test
   public void testGlobalUpdatePolicyNever() throws Exception {
     // clean local repo
-    FileUtils.deleteDirectory(new File(repo, "updateTest/b"));
+    FileUtils.deleteDirectory(new File(getLocalRepository(), "updateTest/b"));
 
     // reset/setup "remote" repo
     File updatepolicyrepoDir = new File("target/updatepolicynever-repo");
@@ -1048,7 +1062,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
   @Test
   public void testCorrelatedMissingDependency() throws Exception {
     // clean local repo
-    FileUtils.deleteDirectory(new File(repo, "updateTest/b"));
+    FileUtils.deleteDirectory(new File(getLocalRepository(), "updateTest/b"));
 
     // reset/setup "remote" repo
     File updatepolicyrepoDir = new File("target/correlatedMissingDependency-repo");
@@ -1190,7 +1204,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
   @Test
   public void test418674_ChecksumPolicyFail() throws Exception {
     // clean local repo
-    FileUtils.deleteDirectory(new File(repo, "org/eclipse/m2e/test/bad-checksum"));
+    FileUtils.deleteDirectory(new File(getLocalRepository(), "org/eclipse/m2e/test/bad-checksum"));
 
     // import two projects with the same missing dependency
 
@@ -1227,13 +1241,13 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
         return;
       }
     }
-    fail("Expected markers not found, found messages " + toString(markers));
+    fail("Expected markers not found, found messages " + WorkspaceHelpers.toString(markers));
   }
 
   @Test
   public void test418674_ChecksumPolicyWarn() throws Exception {
     // clean local repo
-    FileUtils.deleteDirectory(new File(repo, "org/eclipse/m2e/test/bad-checksum"));
+    FileUtils.deleteDirectory(new File(getLocalRepository(), "org/eclipse/m2e/test/bad-checksum"));
 
     // import two projects with the same missing dependency
 
@@ -1373,7 +1387,7 @@ public class ProjectRegistryManagerTest extends AbstractMavenProjectJupiterTestC
     events.clear();
 
     // force download of deps3 from repo
-    FileUtils.deleteDirectory(new File(repo, "test/436929-deps3"));
+    FileUtils.deleteDirectory(new File(getLocalRepository(), "test/436929-deps3"));
     Set<IFile> pomFiles = getPomFiles(p1);
     manager.refresh(pomFiles, monitor);
     // both p1 and p2 reference deps2
