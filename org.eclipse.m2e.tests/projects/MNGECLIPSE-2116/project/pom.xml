@@ -16,7 +16,7 @@
         <!-- This must not be resolved from the other workspace project or we get screwed -->
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-resources-plugin</artifactId>
-        <version>2.4.1</version>
+        <version>3.4.0</version>
       </plugin>
     </plugins>
   </build>

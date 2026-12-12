@@ -26,7 +26,7 @@
   <packaging>maven-plugin</packaging>
 
   <properties>
-    <maven-version>2.0.10</maven-version>
+    <maven-version>3.9.16</maven-version>
   </properties>
 
   <dependencies>

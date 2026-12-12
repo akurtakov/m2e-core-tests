@@ -161,7 +161,7 @@ public class MarkerTest {
     IMarker marker = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_BUILD_ID, expectedErrorMessage,
         56 /*lineNumber*/, project);
     assertTrue(marker.getAttribute(IMarker.MESSAGE).toString()
-        .contains(" (org.apache.maven.plugins:maven-deploy-plugin:2.5:deploy:default-deploy:deploy)"));
+        .contains(" (org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy:default-deploy:deploy)"));
 
     // Verify that the marker is removed by a new build
     project.build(IncrementalProjectBuilder.FULL_BUILD, monitor);
@@ -222,12 +222,12 @@ public class MarkerTest {
         AddMarkersProjectConfiguratorFoo.ERROR_MESSAGE, AddMarkersProjectConfiguratorFoo.ERROR_LINE_NUMBER,
         AddMarkersProjectConfiguratorFoo.FILE_NAME, project);
     assertTrue(errorMarker.getAttribute(IMarker.MESSAGE).toString()
-        .endsWith(" (org.apache.maven.plugins:maven-deploy-plugin:2.5:deploy:default-deploy:deploy)"));
+        .endsWith(" (org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy:default-deploy:deploy)"));
     IMarker warningMarker = WorkspaceHelpers.assertWarningMarker(IMavenConstants.MARKER_BUILD_PARTICIPANT_ID,
         AddMarkersProjectConfiguratorFoo.WARNING_MESSAGE, AddMarkersProjectConfiguratorFoo.WARNING_LINE_NUMBER,
         AddMarkersProjectConfiguratorFoo.FILE_NAME, project);
     assertTrue(warningMarker.getAttribute(IMarker.MESSAGE).toString()
-        .endsWith(" (org.apache.maven.plugins:maven-deploy-plugin:2.5:deploy:default-deploy:deploy)"));
+        .endsWith(" (org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy:default-deploy:deploy)"));
 
     // An incremental build without interesting changes should not remove the markers
     copyContent(project, AddMarkersProjectConfiguratorFoo.FILE_NAME, "x.txt");
@@ -344,7 +344,7 @@ public class MarkerTest {
     List<IMarker> warningMarkers = WorkspaceHelpers.findWarningMarkers(project);
     assertEquals(2, errorMarkers.size(), WorkspaceHelpers.toString(warningMarkers));
 
-    String mojoExecutionKey0 = "org.apache.maven.plugins:maven-deploy-plugin:2.5:deploy:default-deploy";
+    String mojoExecutionKey0 = "org.apache.maven.plugins:maven-deploy-plugin:3.1.4:deploy:default-deploy";
     IMarker errorMarker0 = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_BUILD_PARTICIPANT_ID,
         AddMarkersProjectConfigurator.ERROR_MESSAGE + " " + mojoExecutionKey0,
         AddMarkersProjectConfigurator.ERROR_LINE_NUMBER, AddMarkersProjectConfigurator.FILE_NAME, project);
@@ -352,7 +352,7 @@ public class MarkerTest {
         AddMarkersProjectConfigurator.WARNING_MESSAGE + " " + mojoExecutionKey0,
         AddMarkersProjectConfigurator.WARNING_LINE_NUMBER, AddMarkersProjectConfigurator.FILE_NAME, project);
 
-    String mojoExecutionKey1 = "org.apache.maven.plugins:maven-install-plugin:2.4:install:default-install";
+    String mojoExecutionKey1 = "org.apache.maven.plugins:maven-install-plugin:3.1.4:install:default-install";
     IMarker errorMarker1 = WorkspaceHelpers.assertErrorMarker(IMavenConstants.MARKER_BUILD_PARTICIPANT_ID,
         AddMarkersProjectConfigurator.ERROR_MESSAGE + " " + mojoExecutionKey1,
         AddMarkersProjectConfigurator.ERROR_LINE_NUMBER, AddMarkersProjectConfigurator.FILE_NAME, project);

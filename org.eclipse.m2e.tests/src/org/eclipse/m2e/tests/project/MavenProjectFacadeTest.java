@@ -57,7 +57,7 @@ public class MavenProjectFacadeTest {
     assertNotNull(compileKey);
     MojoExecution compileMojo = facade.getMojoExecution(compileKey, monitor);
 
-    assertEquals("1.5", facade.getMojoParameterValue(compileMojo, "source", String.class, monitor));
+    assertEquals("1.8", facade.getMojoParameterValue(compileMojo, "source", String.class, monitor));
     assertEquals("1.6", facade.getMojoParameterValue(compileMojo, "target", String.class, monitor));
   }
 
@@ -80,7 +80,7 @@ public class MavenProjectFacadeTest {
     assertNotNull(compileKey);
     MojoExecution compileMojo = facade.getMojoExecution(compileKey, monitor);
 
-    assertEquals("1.5", facade.getMojoParameterValue(compileMojo, "source", String.class, monitor));
+    assertEquals("1.8", facade.getMojoParameterValue(compileMojo, "source", String.class, monitor));
     assertEquals("1.6", facade.getMojoParameterValue(compileMojo, "target", String.class, monitor));
   }
 
@@ -95,7 +95,7 @@ public class MavenProjectFacadeTest {
         monitor, "compile");
     assertEquals(1, executions.size(), executions.toString());
 
-    assertEquals("1.5", facade.getMojoParameterValue(executions.get(0), "source", String.class, monitor));
+    assertEquals("1.8", facade.getMojoParameterValue(executions.get(0), "source", String.class, monitor));
     assertEquals("1.6", facade.getMojoParameterValue(executions.get(0), "target", String.class, monitor));
   }
 
@@ -127,7 +127,7 @@ public class MavenProjectFacadeTest {
         monitor, "compile");
     assertEquals(1, executions.size(), executions.toString());
 
-    assertEquals("1.5", facade.getMojoParameterValue(executions.get(0), "source", String.class, monitor));
+    assertEquals("1.8", facade.getMojoParameterValue(executions.get(0), "source", String.class, monitor));
     assertEquals("1.6", facade.getMojoParameterValue(executions.get(0), "target", String.class, monitor));
   }
 

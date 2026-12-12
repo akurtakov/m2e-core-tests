@@ -794,7 +794,7 @@ public class BuildPathManagerTest {
     assertEquals("/simple-project/src/test/java", rawClasspath[2].getPath().toString());
     assertEquals("/simple-project/src/test/resources", rawClasspath[3].getPath().toString());
     assertEquals(
-        "org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/J2SE-1.5",
+        "org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-1.8",
         rawClasspath[4].getPath().toString());
     assertEquals("org.eclipse.m2e.MAVEN2_CLASSPATH_CONTAINER", rawClasspath[5].getPath().toString());
 
@@ -1000,7 +1000,7 @@ public class BuildPathManagerTest {
       // used to derive the source/target options so lock it down
       Plugin buildPlugin = new Plugin();
       buildPlugin.setArtifactId("maven-compiler-plugin");
-      buildPlugin.setVersion("2.3");
+      buildPlugin.setVersion("3.15.0");
 
       model.setBuild(new Build());
       model.getBuild().addPlugin(buildPlugin);

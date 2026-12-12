@@ -16,8 +16,9 @@
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>2.3.2</version>
-        <configuration>
+        <version>3.15.0</version>
+        <!-- the parent's release would take precedence over source and target -->
+        <configuration combine.self="override">
           <source>6</source>
           <target>5</target>
         </configuration>

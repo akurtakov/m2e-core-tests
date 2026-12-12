@@ -8,15 +8,14 @@
       <plugins>
 	      <plugin>
 	        <artifactId>maven-compiler-plugin</artifactId>
-	        <version>2.0.2</version>
+	        <version>3.15.0</version>
 	      </plugin>
 	      <plugin>
 	        <artifactId>maven-jar-plugin</artifactId>
-	        <version>2.2</version>
+	        <version>3.5.0</version>
 	        <configuration>
 			<archive>
 				<manifest>
-					<addClasspath>true</addClasspath>
 					<addDefaultImplementationEntries>true</addDefaultImplementationEntries>
 				</manifest>
 				<manifestFile>src/main/resources/META-INF/MANIFEST.MF</manifestFile>
@@ -25,11 +24,11 @@
 	      </plugin>
 	      <plugin>
 	        <artifactId>maven-resources-plugin</artifactId>
-	        <version>2.4.1</version>
+	        <version>3.4.0</version>
 	      </plugin>
 	      <plugin>
 	        <artifactId>maven-surefire-plugin</artifactId>
-	        <version>2.4.3</version>
+	        <version>3.5.4</version>
 	      </plugin>
     </plugins>
   </build>

@@ -490,7 +490,7 @@ public class ProjectConfigurationManagerTest {
   public void test397251_forcePluginResolutionUpdate() throws Exception {
     FileUtils.deleteDirectory(new File("target/397251localrepo"));
 
-    MojoExecutionKey key = new MojoExecutionKey("org.apache.maven.plugins", "maven-compiler-plugin", "2.0.2",
+    MojoExecutionKey key = new MojoExecutionKey("org.apache.maven.plugins", "maven-compiler-plugin", "3.15.0",
         "compile", "compile", "default-compile");
 
     mavenConfiguration.setUserSettingsFile("projects/397251_forcePluginResolutionUpdate/settings.xml");

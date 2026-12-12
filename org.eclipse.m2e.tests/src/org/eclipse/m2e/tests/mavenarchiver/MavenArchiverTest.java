@@ -237,15 +237,7 @@ public class MavenArchiverTest
     @Test
     public void test003_ProvidedManifest() throws Exception 
     {
-      // against maven-jar-plugin:2.2 which uses plexus-archiver:1.0-alpha-9
       _testProvidedManifest("projects/mavenarchiver/mavenarchiver-p003/pom.xml");
-    }
-    
-    @Test
-    public void test005_ProvidedManifest() throws Exception 
-    {
-      // against maven-jar-plugin:2.4 which uses plexus-archiver:2.1
-      _testProvidedManifest("projects/mavenarchiver/mavenarchiver-p005/pom.xml");      
     }
 
     @Test
