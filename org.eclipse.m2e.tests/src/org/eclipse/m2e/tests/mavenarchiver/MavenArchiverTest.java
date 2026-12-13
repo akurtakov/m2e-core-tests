@@ -41,6 +41,9 @@ import org.eclipse.m2e.tests.conversion.AbstractProjectConversionTestCase;
 public class MavenArchiverTest
 {
 
+  @SuppressWarnings("unused") // Ensure dependency to m2e.mavenarchiver is retained.
+  private static final org.eclipse.m2e.mavenarchiver.internal.MavenArchiverConstants REFERENCE = null;
+
   private final IWorkspace workspace = ResourcesPlugin.getWorkspace();
 
   @Test

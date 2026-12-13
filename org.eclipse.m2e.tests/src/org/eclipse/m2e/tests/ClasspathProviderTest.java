@@ -65,6 +65,9 @@ import org.eclipse.m2e.tests.common.WorkspaceHelpers;
 @MavenProjectTest
 public class ClasspathProviderTest {
 
+  @SuppressWarnings("unused") // Ensure dependency to org.eclipse.jdt.junit is retained.
+  private static final org.eclipse.jdt.junit.launcher.JUnitLaunchShortcut REFERENCE = null;
+
   private final IWorkspace workspace = ResourcesPlugin.getWorkspace();
 
 
